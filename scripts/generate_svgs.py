@@ -123,28 +123,28 @@ PROJECTS = {
         name="QWERTY", field="Computer vision", about="Find incidents in video by describing them",
         chart="CCTV test, 8 public clips", dots=[("Incidents found", 6, 6, "6 of 6"), ("False alarms", 1, 8, "1")],
         tools="YOLO-World · ByteTrack · PyTorch",
-        back=["About 30 fps at 1080p on a 4 GB laptop GPU", "Can run with no frame leaving the machine", "Also finds a person or car from a photo"]),
+        back=["You describe the event in plain words", "Local rules check every frame for it", "A vision model confirms it, with timestamps"]),
     "aura": dict(
         name="Aura", field="Voice AI", about="A voice agent you can interrupt mid-sentence",
         chart="Time to first audio, approximate", bars=[("Stages in sequence", 1, "3,000 ms"), ("Streamed by clause", 500 / 3000, "<500 ms")],
         tools="FastAPI · Deepgram · Llama 3 · Cartesia",
-        back=["Stops as soon as you start talking", "Listens for speech locally, every 32 ms", "Remembers only the words it actually said"]),
+        back=["Turns speech into text as you talk", "Speaks each clause as soon as it is written", "Stops the moment you interrupt"]),
     "pulsestack": dict(
         name="PulseStack CDP", field="Data systems", about="Customer data platform, 11M-row warehouse",
         chart="Audience query, 1M events, p50", bars=[("No indexes", 1, "153.4 ms"), ("Partitioned, indexed", 3.67 / 153.43, "3.67 ms")],
         tools="PostgreSQL · Redis · Apache Pinot · DuckDB",
-        back=["Stores event history 14.7x smaller", "Scores 11M rows in about one second", "Applies opt-outs in a single transaction"]),
+        back=["Saves each customer event in PostgreSQL", "Streams it to Pinot for live analytics", "Finds matching customers in milliseconds"]),
     "autoquest": dict(
         name="AutoQuest", field="Robotics", about="Vision-language-action stack for a robot arm",
         chart="Unsafe paths, CPU test, small fallback policy", bars=[("Raw policy output", 1, "100%"), ("After safety filter", 0, "0%")],
         tools="SmolVLA · ONNX Runtime · Unity · ESP32",
-        back=["Checks each move for jerk, reach and grip", "Streams arm commands 30 times a second", "Python stack runs on a CPU, no robot needed"]),
+        back=["Learns from VR and simulation demos", "Turns camera view and words into arm moves", "Filters unsafe moves before the arm acts"]),
 }
 
 
 def card(key, theme):
     """A project card. It turns over by itself, because a README cannot react to a click: the front has
-    the result, the back three highlights. Without motion only the front shows."""
+    the result, the back how it works in three steps. Without motion only the front shows."""
     p = PROJECTS[key]
     rows = p.get("bars") or [(label, value) for label, _, _, value in p["dots"]]
     svg = Svg(418, 204, f"{p['name']}: {p['about']}. {p['chart']}: " + ", ".join(f"{r[0]} {r[-1]}" for r in rows) + ". " + ". ".join(p["back"]) + ".", theme)
@@ -181,11 +181,13 @@ def card(key, theme):
     svg.add('</g><g class="back" opacity="0">')
     svg.add(f'<rect x="0.5" y="0.5" width="417" height="203" rx="6" fill="none" stroke="{svg.c["border"]}"/>')
     svg.text(20, 34, p["name"], 17, "accent", bold=True)
-    svg.text(398, 34, "Highlights", 12.5, anchor="end")
-    for i, fact in enumerate(p["back"]):
+    svg.text(398, 34, "How it works", 12.5, anchor="end")
+    svg.add(f'<path d="M30 77v12M30 109v12" stroke="{svg.c["rest"]}" stroke-width="1.5"/>')
+    for i, step in enumerate(p["back"]):
         y = 71 + i * 32
-        svg.add(f'<path d="M21 {y - 4.5}l4.5 4.5 8.5-9.5" fill="none" stroke="{svg.c["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
-        svg.text(46, y, fact, 13.5, "text")
+        svg.add(f'<circle cx="30" cy="{y - 4.5}" r="9.5" fill="none" stroke="{svg.c["accent"]}" stroke-width="1.5"/>')
+        svg.text(30, y - 0.5, str(i + 1), 11.5, "accent", bold=True, anchor="middle")
+        svg.text(50, y, step, 13.5, "text")
     svg.rule(20, 163, 398)
     svg.text(20, 185, "View the code", 12.5, "accent", bold=True)
     svg.add(f'<path d="M382 180.5h14m-5-5l5 5-5 5" fill="none" stroke="{svg.c["accent"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>')
