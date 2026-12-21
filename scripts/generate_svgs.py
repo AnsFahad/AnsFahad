@@ -520,9 +520,10 @@ PREVIEW = """<!DOCTYPE html>
 </main></div>
 <script>
   const root = document.documentElement, button = document.querySelector("body > button");
+  const dark = [...document.querySelectorAll('source[media="(prefers-color-scheme: dark)"]')];
   const show = (theme) => {
     root.dataset.theme = theme;
-    document.querySelectorAll('source[srcset*="-dark"]').forEach((s) => { s.media = theme === "dark" ? "all" : "not all"; });
+    dark.forEach((s) => { s.media = theme === "dark" ? "all" : "not all"; });
     button.textContent = theme === "dark" ? "Switch to GitHub Light" : "Switch to GitHub Dark";
   };
   button.onclick = () => show(root.dataset.theme === "dark" ? "light" : "dark");
@@ -538,6 +539,8 @@ def main():
         (ASSETS / f"{file}.svg").write_text(build().render(), encoding="utf-8", newline="\n")
         print(f"wrote assets/{file}.svg")
     html = (ROOT / "README.md").read_text(encoding="utf-8")
+    if (ROOT / "_snake-dark.svg").exists():  # a local copy, to review colors before the workflow has run
+        html = html.replace("https://raw.githubusercontent.com/AnsFahad/AnsFahad/output/github-snake", "./_snake")
     (ROOT / "_preview.html").write_text(PREVIEW.replace("{{README}}", html), encoding="utf-8", newline="\n")
     print("wrote _preview.html")
 
