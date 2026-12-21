@@ -10,16 +10,22 @@ GitHub shows these files through <img>, so there are no scripts, hover states or
 web fonts. The markup is always the finished frame and keyframes only describe
 where an element comes from, so nothing depends on an animation having run.
 
+The 3D pictures are ray traced by scripts/render (see the README there) and
+embedded, because an SVG shown through <img> cannot load other files. Moving
+parts are film strips: all frames side by side, stepped with CSS.
+
 Every panel also has a "-sm" version with larger type. The README picks it with
 <picture> on narrow screens, where the wide one would be too small to read.
 """
-from contextlib import contextmanager
+import json
+from base64 import b64encode
 from pathlib import Path
 from textwrap import wrap
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+IMAGES = ROOT / "scripts" / "render" / "images"
 
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 MONO = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
@@ -28,32 +34,19 @@ CARD, PANEL, BORDER, HAIRLINE = "#090B0E", "#0D1117", "#1F242D", "#1B222C"
 TEXT, BODY, MUTED = "#F8FAFC", "#94A3B8", "#64748B"
 SKY, LIVE = "#38BDF8", "#10B981"
 
-# Isometric materials: top face, left face, right face.
-SLAB = ("#151C25", "#0B1016", "#10161E")
-STEEL = ("#475569", "#1E293B", "#2B384A")
-DEEP = ("#0EA5E9", "#0C4A6E", "#0369A1")
-GLOW = ("#BAE6FD", "#0284C7", "#38BDF8")
-SNOW = ("#F8FAFC", "#94A3B8", "#CBD5E1")
-
 EDGE = 24                       # minimum clear space at the right of a card
 BUDGET = {SANS: 0.60, MONO: 0.64}  # worst-case advance in em, for overflow checks
 MONO_ADVANCE = 0.6              # advance that textLength pins monospace text to
 
 MOTION = {
-    "voxel": """.voxel { animation: voxel 4.8s ease-in-out infinite both; }
-    @keyframes voxel { 0%, 32%, 100% { transform: translate(0, 0); } 14% { transform: translate(-3px, 3px); } }""",
-    "enter": """.enter { animation: enter 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
-    @keyframes enter { from { opacity: 0; transform: translateY(16px); } }""",
     "live": """.live { animation: pulse 1.8s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }""",
     "float": """.float { animation: float 1.6s ease-in-out infinite alternate; }
     @keyframes float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }""",
-    "beam": """.beam { animation: beam 2.6s ease-in-out infinite alternate; }
-    @keyframes beam { from { opacity: 0.12; } to { opacity: 0.42; } }""",
-    "led": """.led { animation: led 1.6s steps(1, end) infinite both; }
-    @keyframes led { 0% { opacity: 1; } 45% { opacity: 0.15; } }""",
-    "arm": """.arm { animation: arm 3.2s ease-in-out infinite alternate; }
-    @keyframes arm { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }""",
+    "scan": """.scan { animation: scan 3s ease-in-out infinite; }
+    @keyframes scan { 0%, 100% { opacity: 0.15; } 20%, 80% { opacity: 1; } }""",
+    "led": """.led { animation: led 1.6s steps(1, end) infinite; }
+    @keyframes led { 0% { opacity: 0.85; } 45% { opacity: 0; } }""",
     "press": """.press { animation: press 2.4s ease-in-out infinite; }
     @keyframes press { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(3px); } }""",
 }
@@ -69,16 +62,44 @@ class Svg:
     def __init__(self, width, height, label, rx=10, edge=EDGE):
         self.width, self.height, self.label, self.rx = width, height, label, rx
         self.limit = width - edge
-        self.parts, self.defs, self.css = [], [], []
+        self.parts, self.defs, self.css, self.sprites = [], [], [], set()
 
     def add(self, markup):
         self.parts.append(markup)
 
-    @contextmanager
-    def enter(self, delay):
-        self.add(f'<g class="enter" style="animation-delay:{num(delay)}s">')
-        yield
+    def image(self, name, x, y, w, h, extra=""):
+        data = b64encode((IMAGES / f"{name}.webp").read_bytes()).decode()
+        self.add(f'<image x="{num(x)}" y="{num(y)}" width="{num(w)}" height="{num(h)}"{extra} '
+                 f'href="data:image/webp;base64,{data}"/>')
+
+    def photo(self, name):
+        """A render that fills the card, with its moving parts. Returns the named points in it."""
+        info = json.loads((IMAGES / f"{name}.json").read_text(encoding="utf-8"))
+        w, h = self.width, self.height
+        self.defs.append(f'<clipPath id="card"><rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{self.rx - 0.5}"/></clipPath>')
+        self.add('<g clip-path="url(#card)">')
+        self.image(name, 0, 0, w, h)
+        for clip in info["clips"]:
+            (x, y, cw, ch), n, part = clip["crop"], clip["frames"], clip["name"]
+            # A loop steps past its last frame back to the first. A swing stops on both ends and reverses.
+            last, steps, mode = (n, f"steps({n})", "") if clip["loop"] else (n - 1, f"steps({n}, jump-none)", " alternate")
+            self.css.append(f".film-{part} {{ animation: film-{part} 2.2s {steps} infinite{mode}; }}\n"
+                            f"    @keyframes film-{part} {{ to {{ transform: translateX(-{last * cw}px); }} }}")
+            self.add(f'<svg x="{x}" y="{y}" width="{cw}" height="{ch}" viewBox="0 0 {cw} {ch}"><g class="film-{part}">')
+            self.image(f"{name}.{part}", 0, 0, cw * n, ch, ' preserveAspectRatio="none"')
+            self.add("</g></svg>")
         self.add("</g>")
+        return info["marks"]
+
+    def cube(self, cx, cy, size, tone="sky"):
+        """A small rendered cube, about `size` wide, centered on a point."""
+        name = f"cube-{tone}"
+        box = size * 1.2
+        if name not in self.sprites:
+            self.sprites.add(name)
+            data = b64encode((IMAGES / f"{name}.webp").read_bytes()).decode()
+            self.defs.append(f'<symbol id="{name}" viewBox="0 0 40 40"><image width="40" height="40" href="data:image/webp;base64,{data}"/></symbol>')
+        self.add(f'<use href="#{name}" x="{num(cx - box / 2)}" y="{num(cy - box / 2)}" width="{num(box)}" height="{num(box)}"/>')
 
     def text(self, x, y, runs, size, fill=BODY, font=SANS, bold=False, anchor="start",
              limit=None, spacing=0, pin=None):
@@ -129,8 +150,11 @@ class Svg:
         """A keycap that presses down now and then. Its right edge is at `right`."""
         w, h = len(label) * size * BUDGET[MONO] + 24, size + 16
         box = f'x="{num(right - w)}" width="{num(w)}" height="{h}" rx="6"'
-        self.add(f'<rect {box} y="{num(y + 4)}" fill="{GLOW[1]}"/>')
-        self.add(f'<g class="press"><rect {box} y="{num(y)}" fill="{SKY}"/>')
+        self.defs.append('<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#9BE1FF"/><stop offset="0.12" stop-color="#4CC4FA"/>'
+                         '<stop offset="1" stop-color="#22A6E6"/></linearGradient><linearGradient id="skirt" x2="0" y2="1">'
+                         '<stop offset="0.6" stop-color="#0A6EA3"/><stop offset="1" stop-color="#064A70"/></linearGradient>')
+        self.add(f'<rect {box} y="{num(y + 4)}" fill="url(#skirt)"/>')
+        self.add(f'<g class="press"><rect {box} y="{num(y)}" fill="url(#cap)"/>')
         self.text(right - w / 2, y + h / 2 + size * 0.36, label, size, CARD, MONO, bold=True,
                   anchor="middle", limit=right - 6)
         self.add("</g>")
@@ -162,179 +186,48 @@ class Svg:
 """
 
 
-# --- isometric world --------------------------------------------------------
+# --- overlays on the renders ------------------------------------------------
 
-class Iso:
-    """Draws boxes on a 2:1 isometric grid. x runs down-right, y down-left, z up."""
-
-    def __init__(self, svg, ox, oy, unit):
-        self.svg, self.ox, self.oy, self.u = svg, ox, oy, unit
-
-    def at(self, x, y, z=0):
-        return self.ox + (x - y) * self.u, self.oy + (x + y) * self.u / 2 - z * self.u
-
-    def path(self, *points):
-        return "M" + "L".join(f"{num(px)} {num(py)}" for px, py in (self.at(*p) for p in points))
-
-    def face(self, points, fill, extra=""):
-        self.svg.add(f'<path d="{self.path(*points)}z" fill="{fill}"{extra}/>')
-
-    def box(self, x, y, z, w, d, h, tone):
-        t, x1, y1 = z + h, x + w, y + d
-        self.face([(x, y, t), (x1, y, t), (x1, y1, t), (x, y1, t)], tone[0])
-        self.face([(x, y1, t), (x1, y1, t), (x1, y1, z), (x, y1, z)], tone[1])
-        self.face([(x1, y1, t), (x1, y, t), (x1, y, z), (x1, y1, z)], tone[2])
-
-    def shifted(self, dx, dy):
-        ox, oy = self.at(dx, dy)
-        return Iso(self.svg, ox, oy, self.u)
+def detection(svg, marks):
+    """Corner brackets around the car, like an object detector draws."""
+    xs, ys = zip(*(marks[f"car{i}"] for i in range(4)))
+    x0, x1, y0, y1 = min(xs) - 1, max(xs) + 1, min(ys) - 1, max(ys) + 3
+    k = (x1 - x0) * 0.22
+    svg.add(f'<path class="scan" d="M{num(x0)} {num(y0 + k)}v-{num(k)}h{num(k)}M{num(x1 - k)} {num(y0)}h{num(k)}v{num(k)}'
+            f'M{num(x1)} {num(y1 - k)}v{num(k)}h-{num(k)}M{num(x0 + k)} {num(y1)}h-{num(k)}v-{num(k)}" '
+            f'fill="none" stroke="{LIVE}" stroke-width="1.4"/>')
 
 
-def cube(svg, cx, top, size, tone=GLOW):
-    """A single cube: `top` is the y of its far corner."""
-    Iso(svg, cx, top, size).box(0, 0, -1, 1, 1, 1, tone)
+def blinking(svg, marks, r):
+    """Switch some of the rendered rack lights off and on."""
+    spots = [p for name, p in sorted(marks.items()) if name.startswith("led")]
+    for i, (x, y) in enumerate(spots):
+        svg.add(f'<circle class="led" style="animation-delay:-{num(i * 5 % 8 * 0.2)}s" cx="{x}" cy="{y}" r="{num(r)}" fill="#05070A"/>')
 
 
-def vision(iso):
-    """QWERTY: a camera tower watching a car."""
-    iso.box(0.6, 0.6, 0, 0.9, 0.9, 2.7, STEEL)
-    iso.box(0.3, 0.3, 2.7, 1.5, 1.5, 0.8, GLOW)
-    iso.face([(1.8, 1.1, 3.1), (3.8, 1.3, 0), (3.6, 3.7, 0), (1.5, 3.7, 0)], SKY, ' class="beam"')
-    iso.box(2.3, 2.1, 0, 1.1, 0.7, 0.35, SNOW)
-    iso.box(2.5, 2.15, 0.35, 0.6, 0.6, 0.25, STEEL)
+def traffic(svg, marks, r):
+    """Points of light that run along the roads into the hub."""
+    svg.defs.append(f'<radialGradient id="spark"><stop stop-color="#F0FBFF"/><stop offset="0.25" stop-color="#7DD3FC"/>'
+                    f'<stop offset="1" stop-color="{SKY}" stop-opacity="0"/></radialGradient>')
+    for i, road in enumerate(("north", "east", "south")):
+        (x0, y0), (x1, y1) = marks[f"{road}0"], marks[f"{road}1"]
+        svg.css.append(f".{road} {{ animation: {road} 2.4s ease-in infinite; }}\n    @keyframes {road} {{ 0% {{ opacity: 0; }} 15%, 85% {{ opacity: 1; }} "
+                       f"100% {{ transform: translate({num(x1 - x0)}px, {num(y1 - y0)}px); opacity: 0; }} }}")
+        svg.add(f'<circle class="{road}" style="animation-delay:-{num(i * 0.8)}s" cx="{x0}" cy="{y0}" r="{r}" fill="url(#spark)"/>')
 
 
-def voice(iso):
-    """Aura: equalizer bars that rise out of the floor."""
-    u, svg = iso.u, iso.svg
-    svg.css.append(
-        ".piston { animation: piston 1.1s ease-in-out infinite alternate both; }\n"
-        f"    @keyframes piston {{ from {{ transform: translateY(0); }} to {{ transform: translateY({num(u)}px); }} }}"
-    )
-    for i, h in enumerate([1.5, 2.4, 3.2, 2.2, 1.4]):
-        x, y, w = 0.25 + i * 0.74, 1.65, 0.56
-        left, front, right = iso.at(x, y + w), iso.at(x + w, y + w), iso.at(x + w, y)
-        top = left[1] - 5 * u
-        svg.defs.append(
-            f'<clipPath id="bar{i}"><path d="M{num(left[0])} {num(top)}V{num(left[1])}'
-            f'L{num(front[0])} {num(front[1])}L{num(right[0])} {num(right[1])}V{num(top)}z"/></clipPath>'
-        )
-        svg.add(f'<g clip-path="url(#bar{i})"><g class="piston" style="animation-delay:-{num(i * 0.43)}s">')
-        iso.box(x, y, 0, w, w, h, GLOW if i == 2 else DEEP)
-        svg.add("</g></g>")
-
-
-def data(iso):
-    """PulseStack: server racks with activity lights."""
-    for n, (x, y, floors) in enumerate([(0.3, 0.3, 6), (2.2, 0.3, 4), (0.3, 2.2, 4), (2.2, 2.2, 2)]):
-        for f in range(floors):
-            z, x1 = f * 0.52, x + 1.5
-            iso.box(x, y, z, 1.5, 1.5, 0.42, GLOW if (n, f) == (0, 5) else STEEL)
-            delay = (n * 5 + f * 3) % 8 * 0.2
-            iso.face([(x1, y + 1.2, z + 0.28), (x1, y + 0.7, z + 0.28), (x1, y + 0.7, z + 0.14), (x1, y + 1.2, z + 0.14)],
-                     SKY, f' class="led" style="animation-delay:-{num(delay)}s"')
-
-
-def robot(iso):
-    """AutoQuest: a robot arm holding a block."""
-    u, svg = iso.u, iso.svg
-    iso.box(2.9, 0.3, 0, 0.8, 0.8, 0.8, DEEP)
-    iso.box(0.9, 0.9, 0, 2.0, 2.0, 0.45, STEEL)
-    iso.box(1.4, 1.4, 0.45, 1.0, 1.0, 0.7, SNOW)
-    # The arm turns about its own origin, which sits on the shoulder joint.
-    sx, sy = iso.at(1.9, 1.9, 1.35)
-    svg.add(f'<g transform="translate({num(sx)} {num(sy)})"><g class="arm">')
-    limb = f"M0 0L{num(-0.7 * u)} {num(-1.9 * u)}L{num(1.5 * u)} {num(-2.3 * u)}"
-    grip = f"M{num(1.5 * u)} {num(-2.3 * u)}v{num(0.55 * u)}"
-    round_line = 'stroke-linecap="round" stroke-linejoin="round"'
-    svg.add(f'<path d="{limb}" fill="none" stroke="{STEEL[0]}" stroke-width="{num(0.52 * u)}" {round_line}/>')
-    svg.add(f'<path d="{limb}{grip}" fill="none" stroke="{SKY}" stroke-width="{num(0.14 * u)}" {round_line}/>')
-    Iso(svg, 1.5 * u, -1.75 * u, u * 0.55).box(-0.5, -0.5, -1, 1, 1, 1, GLOW)
-    svg.add("</g></g>")
-
-
-STATIONS = [("QWERTY", vision, 0, 0), ("AURA", voice, 6, 0), ("PULSESTACK", data, 0, 6), ("AUTOQUEST", robot, 6, 6)]
-PAD = ("#1B2530", "#0F151C", "#151D26")
-
-
-def world(svg, cx, top, u, tag=9.5):
-    """An island with one station per project and traffic on the roads between them."""
-    iso = Iso(svg, cx, top, u)
-    iso.box(0, 0, -0.7, 10, 10, 0.7, SLAB)
-    for _, _, x, y in STATIONS:
-        iso.box(x + 0.1, y + 0.1, 0, 3.8, 3.8, 0.14, PAD)
-    svg.add(f'<path d="{iso.path((0.3, 5), (9.7, 5))}{iso.path((5, 0.3), (5, 9.7))}" stroke="{SKY}" '
-            f'stroke-width="1.2" stroke-dasharray="5 6" opacity="0.4"/>')
-    dx, dy = num(8.6 * u), num(4.3 * u)
-    for name, sign in (("east", ""), ("west", "-")):
-        svg.css.append(
-            f".{name} {{ animation: {name} 5s linear infinite both; }}\n"
-            f"    @keyframes {name} {{ 0% {{ transform: translate(0, 0); opacity: 0; }} 8%, 92% {{ opacity: 1; }} "
-            f"100% {{ transform: translate({sign}{dx}px, {dy}px); opacity: 0; }} }}"
-        )
-
-    def station(index):
-        _, draw, x, y = STATIONS[index]
-        with svg.enter(0.15 + index * 0.18):
-            draw(iso.shifted(x, y))
-
-    # Back to front, so nearer things cover farther ones.
-    station(0)
-    for name, x, y, delay in (("east", 0.4, 4.8, 0), ("east", 0.4, 4.8, 2.5), ("west", 4.8, 0.4, 1.2), ("west", 4.8, 0.4, 3.7)):
-        svg.add(f'<g class="{name}" style="animation-delay:-{delay}s">')
-        iso.box(x, y, 0, 0.5, 0.5, 0.35, SNOW)
-        svg.add("</g>")
-    station(2)
-    station(1)
-    svg.add('<g class="float">')
-    iso.box(4.5, 4.5, 1.7, 1, 1, 1, GLOW)
-    svg.add("</g>")
-    station(3)
-
-    signs = [(cx, top - 4.1 * u), (cx + 7.3 * u, top + 1.0 * u), (cx - 6 * u, top - 0.8 * u), (cx, top + 11.7 * u)]
-    for (name, *_), (x, y) in zip(STATIONS, signs):
-        w = len(name) * tag * BUDGET[MONO] + 18
-        svg.add(f'<rect x="{num(x - w / 2)}" y="{num(y - 10)}" width="{num(w)}" height="20" rx="5" '
-                f'fill="{CARD}" stroke="{BORDER}"/>')
-        svg.text(x, y + tag * 0.36, name, tag, TEXT, MONO, bold=True, anchor="middle", limit=x + w / 2 - 6)
+def sign(svg, x, y, name, size):
+    w = len(name) * size * BUDGET[MONO] + 18
+    svg.add(f'<rect x="{num(x - w / 2)}" y="{num(y - 10)}" width="{num(w)}" height="20" rx="5" '
+            f'fill="{CARD}" fill-opacity="0.85" stroke="{BORDER}"/>')
+    svg.text(x, y + size * 0.36, name, size, TEXT, MONO, bold=True, anchor="middle", limit=x + w / 2 - 6)
 
 
 # --- hero -------------------------------------------------------------------
 
-GLYPHS = {
-    "F": ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
-    "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
-    "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
-    "D": ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
-}
-
-
-def wordmark(svg, word, x, y, pitch, depth=5):
-    """Extruded voxel letters. Lower rows come first, so each front hides the top below it."""
-    rows = ["0".join(GLYPHS[c][r] for c in word) for r in range(7)]
-    s = pitch - 1
-    svg.defs.append(
-        f'<g id="voxel"><path d="M0 0l{depth}-{depth}h{s}l-{depth} {depth}z" fill="{GLOW[2]}"/>'
-        f'<path d="M{s} 0l{depth}-{depth}v{s}l-{depth} {depth}z" fill="{GLOW[1]}"/>'
-        f'<path d="M0 0h{s}v{s}H0z" fill="{TEXT}"/></g>'
-    )
-    for r in range(6, -1, -1):
-        for c, bit in enumerate(rows[r]):
-            if bit == "1":
-                svg.add(f'<g class="voxel" style="animation-delay:{c * 0.045 + r * 0.06:.3f}s">'
-                        f'<use href="#voxel" x="{x + c * pitch}" y="{y + r * pitch}"/></g>')
-
-
 KPIS = [("2.54 ms", "Redis Cache p50"), ("100", "Voice Sessions"), ("AIR 2,415", "JEE Main (0.2%)")]
 HERO_LABEL = ("Abu Fahad Ansari. Real-time computer vision, streaming voice AI and low-latency data engines. "
               "An isometric world with one station for each project.")
-
-
-def dot_grid(svg):
-    svg.defs.append(f'<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">'
-                    f'<circle cx="8" cy="8" r="1" fill="{BODY}"/></pattern>')
-    svg.add(f'<rect x="1.5" y="1.5" width="{svg.width - 3}" height="{svg.height - 3}" rx="9.5" '
-            f'fill="url(#grid)" opacity="0.10"/>')
 
 
 def status_pill(svg, x, y, size):
@@ -347,29 +240,30 @@ def status_pill(svg, x, y, size):
 
 
 def hero(small=False):
+    svg = Svg(432, 634, HERO_LABEL) if small else Svg(880, 360, HERO_LABEL)
+    marks = svg.photo("hero-sm" if small else "hero")
+    traffic(svg, marks, 7 if small else 6)
+    detection(svg, marks)
+    blinking(svg, marks, 1.2)
     if small:
-        svg = Svg(432, 634, HERO_LABEL)
-        dot_grid(svg)
-        wordmark(svg, "FAHAD", 28, 40, 12, 6)
         status_pill(svg, 28, 146, 12)
         svg.text(28, 216, "Abu Fahad Ansari", 34, TEXT, bold=True)
-        svg.text(28, 248, "Real-time computer vision, voice AI", 17)
-        svg.text(28, 272, "and low-latency data engines.", 17)
-        world(svg, 216, 378, 18.5, 12)
+        svg.text(28, 246, "Real-time computer vision, voice AI", 17)
+        svg.text(28, 270, "and low-latency data engines.", 17)
+        for x, y, name in ((262, 330, "QWERTY"), (84, 316, "PULSESTACK"), (350, 362, "AURA"), (216, 607, "AUTOQUEST")):
+            sign(svg, x, y, name, 12)
         return svg
-    svg = Svg(880, 360, HERO_LABEL)
-    dot_grid(svg)
-    wordmark(svg, "FAHAD", 28, 46, 9)
-    status_pill(svg, 28, 132, 10)
-    svg.text(28, 198, "Abu Fahad Ansari", 30, TEXT, bold=True)
-    svg.text(28, 224, "Building real-time computer vision,", 13.5)
-    svg.text(28, 244, "streaming voice AI, and low-latency data engines.", 13.5, limit=470)
+    status_pill(svg, 28, 138, 10)
+    svg.text(28, 202, "Abu Fahad Ansari", 30, TEXT, bold=True)
+    svg.text(28, 227, "Building real-time computer vision,", 13.5)
+    svg.text(28, 246, "streaming voice AI, and low-latency data engines.", 13.5, limit=470)
     for i, (value, label) in enumerate(KPIS):
         x = 28 + i * 138
-        svg.panel(x, 268, 128, 54)
-        svg.text(x + 12, 291, value, 17, SKY, MONO, bold=True, limit=x + 124)
-        svg.text(x + 12, 309, label, 10, MUTED, MONO, limit=x + 124)
-    world(svg, 662, 122, 18)
+        svg.panel(x, 270, 128, 54)
+        svg.text(x + 12, 293, value, 17, SKY, MONO, bold=True, limit=x + 124)
+        svg.text(x + 12, 311, label, 10, BODY, MONO, limit=x + 124)
+    for x, y, name in ((700, 34, "QWERTY"), (500, 70, "PULSESTACK"), (806, 84, "AURA"), (672, 314, "AUTOQUEST")):
+        sign(svg, x, y, name, 9.5)
     return svg
 
 
@@ -401,7 +295,7 @@ def button(width, icon, label, label_width):
 
 PROJECTS = {
     "qwerty": dict(
-        name="QWERTY", width=83, art=vision, field="COMPUTER VISION",
+        name="QWERTY", width=83, field="COMPUTER VISION",
         tagline="search video by describing what happened",
         stat=("30 FPS", "1080p on a laptop GPU"), about="Finds incidents in video from a prompt or a photo.",
         tools=["YOLO-World", "ByteTrack", "OpenCLIP", "PyTorch"],
@@ -410,7 +304,7 @@ PROJECTS = {
         scores=[("30 FPS", "1080p on an RTX 3050 laptop"), ("6 / 6", "CCTV incidents found, 8 clips"),
                 ("IN TRAINING", "Dashcam search, not reliable yet")]),
     "aura": dict(
-        name="Aura", width=45, art=voice, field="VOICE AI",
+        name="Aura", width=45, field="VOICE AI",
         tagline="a voice agent you can interrupt",
         stat=("<500 ms", "to first audio"), about="A voice agent you can interrupt mid-sentence.",
         tools=["FastAPI", "Deepgram", "Llama 3", "Cartesia"],
@@ -419,7 +313,7 @@ PROJECTS = {
         scores=[("<500 ms", "to first audio"), ("100", "concurrent voice sessions"),
                 ("32 ms", "voice checks, so you can cut in")]),
     "pulsestack": dict(
-        name="PulseStack CDP", width=145, art=data, field="DATA SYSTEMS",
+        name="PulseStack CDP", width=145, field="DATA SYSTEMS",
         tagline="audience queries that stay fast as events grow",
         stat=("41.8x", "faster audience query"), about="Customer data platform with an 11M-row warehouse.",
         tools=["PostgreSQL", "Redis", "Apache Pinot", "DuckDB"],
@@ -428,7 +322,7 @@ PROJECTS = {
         scores=[("41.8x", "faster: 153.43 ms to 3.67 ms p50"), ("2.54 ms", "cached preview, was 144.33 ms"),
                 ("14.7x", "smaller: 2.42 GiB to 168 MiB")]),
     "autoquest": dict(
-        name="AutoQuest", width=101, art=robot, field="ROBOTICS",
+        name="AutoQuest", width=101, field="ROBOTICS",
         tagline="from VR teleoperation to robot arm control",
         stat=("30 FPS", "arm control over UDP"), about="Vision-language-action stack for a 6-DoF arm.",
         tools=["SmolVLA", "ONNX Runtime", "Unity", "ESP32"],
@@ -443,32 +337,34 @@ def level(key):
     return list(PROJECTS).index(key) + 1
 
 
-def plinth(svg, cx, top, u, art):
-    iso = Iso(svg, cx, top, u)
-    iso.box(0, 0, -0.45, 4, 4, 0.45, SLAB)
-    art(iso)
+def station(svg, key, small=False):
+    marks = svg.photo(f"card-{key}-sm" if small else f"card-{key}")
+    if key == "qwerty":
+        detection(svg, marks)
+    if key == "pulsestack":
+        blinking(svg, marks, 1.8 if small else 1.1)
 
 
 def card(key, small=False):
     p = PROJECTS[key]
     if small:
         svg = Svg(432, 330, f"{p['name']}: {p['about']}")
-        plinth(svg, 216, 72, 18, p["art"])
+        station(svg, key, small=True)
         svg.label_text(28, 192, p["field"], SKY, 22)
         svg.text(28, 236, p["name"].split()[0], 42, TEXT, bold=True)
         svg.text(28, 280, p["stat"][0], 34, SKY, MONO, bold=True)
         svg.text(28, 309, p["stat"][1], 24, limit=420)
         return svg
-    svg = Svg(432, 190, f"{p['name']}: {p['about']}")
-    plinth(svg, 350, 60, 12, p["art"])
+    svg = Svg(432, 210, f"{p['name']}: {p['about']}")
+    station(svg, key)
     svg.label_text(28, 40, f"LEVEL {level(key):02} · {p['field']}", SKY, 10)
     svg.text(28, 70, p["name"], 20, TEXT, bold=True, pin=p["width"])
     svg.arrow(28 + p["width"] + 11, 67, size=9)
     value, unit = p["stat"]
-    svg.text(28, 101, value, 17, TEXT, MONO, bold=True)
-    svg.text(28 + len(value) * 17 * MONO_ADVANCE + 9, 101, unit, 11.5, limit=292)
-    svg.text(28, 131, p["about"], 12.5)
-    svg.pills(28, 146, p["tools"])
+    svg.text(28, 106, value, 17, TEXT, MONO, bold=True)
+    svg.text(28 + len(value) * 17 * MONO_ADVANCE + 9, 106, unit, 11.5, limit=275)
+    svg.text(28, 153, p["about"], 12.5)
+    svg.pills(28, 166, p["tools"])
     return svg
 
 
@@ -477,14 +373,14 @@ def tab(kicker, title, action, small=False):
     if small:
         lines = wrap(title, 33)
         svg = Svg(432, 62 + 24 * len(lines), f"{kicker}. {title}", rx=8)
-        cube(svg, 40, 18, 12)
+        svg.cube(42, 31, 24)
         svg.label_text(64, 36, kicker, SKY, 15)
         for i, line in enumerate(lines):
             svg.text(28, 68 + i * 24, line, 19, TEXT, bold=True, limit=426)
         return svg
     svg = Svg(880, 62, f"{kicker}. {title}", rx=8)
     svg.add('<g class="float">')
-    cube(svg, 44, 19, 12)
+    svg.cube(44, 32, 27)
     svg.add("</g>")
     svg.label_text(72, 35.5, kicker, SKY, 11)
     svg.text(172, 36, title, 14, TEXT, bold=True, limit=790)
@@ -505,7 +401,7 @@ def mission(key, small=False):
                        "    @keyframes drop { 0% { transform: translateY(0); } 90%, 100% { transform: translateY(190px); } }")
         for i, (step, note) in enumerate(p["steps"]):
             y = 84 + i * 38
-            cube(svg, 44, y - 11, 11, STEEL)
+            svg.cube(44, y, 24, "gun")
             svg.text(68, y + 6, step, 18, TEXT, bold=True, limit=250)
             svg.text(404, y + 6, note, 14, BODY, MONO, anchor="end")
         svg.add(f'<circle class="drop" cx="44" cy="84" r="5" fill="{SKY}"/>')
@@ -517,33 +413,33 @@ def mission(key, small=False):
         return svg
 
     svg = Svg(880, 288, label)
-    dot_grid(svg)
+    marks = svg.photo("stage")
     svg.label_text(28, 36, title, SKY, 11)
-    u, half, dx, dy, loop = 12, 1.8, 140, 7, 8
-    spots = [(90 + i * dx, 126 - i * dy) for i in range(6)]
-    trail = "M" + "L".join(f"{x} {y}" for x, y in spots)
-    svg.add(f'<path d="{trail}" fill="none" stroke="{SKY}" stroke-width="1.4" stroke-dasharray="4 6" opacity="0.4"/>')
+    dx, dy, loop = 140, 7, 8
+    spots = [(90 + i * dx, 128 - i * dy) for i in range(6)]
     svg.css.append(f".lit {{ animation: lit {loop}s linear infinite; }}\n"
-                   "    @keyframes lit { 0% { opacity: 0.9; } 14%, 100% { opacity: 0; } }")
+                   "    @keyframes lit { 0% { opacity: 0.75; } 14%, 100% { opacity: 0; } }")
+    svg.defs.append('<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>')
     for i, ((x, y), (step, note)) in enumerate(zip(spots, p["steps"])):
-        iso = Iso(svg, x, y, u)
-        iso.box(-half, -half, -0.7, 2 * half, 2 * half, 0.7, DEEP if i == 5 else STEEL)
-        iso.face([(-half, -half, 0), (half, -half, 0), (half, half, 0), (-half, half, 0)], SKY,
-                 f' class="lit" opacity="0" style="animation-delay:{num(i * 0.16 * loop)}s"')
+        tile = "L".join("{} {}".format(*marks[f"tile{i}_{n}"]) for n in range(4))
+        svg.add(f'<path class="lit" opacity="0" style="animation-delay:{num(i * 0.16 * loop)}s" d="M{tile}z" fill="{SKY}" filter="url(#soft)"/>')
         svg.text(x, y + 50, step, 12.5, TEXT, bold=True, anchor="middle", limit=x + 68)
         svg.text(x, y + 66, note, 9.5, BODY, MONO, anchor="middle", limit=x + 68)
 
-    # One cube hops from platform to platform, then fades and starts again.
+    # One cube hops from platform to platform, then fades and starts again. Its shadow stays on the ground.
     end = f"transform: translate({5 * dx}px, {-5 * dy}px);"
-    frames = ["0% { transform: translate(0, 0); opacity: 1; }"]
-    for i in range(5):
-        mid = i + 0.5
-        frames += [f"{i * 16 + 6}% {{ transform: translate({i * dx}px, {-i * dy}px); }}",
-                   f"{i * 16 + 11}% {{ transform: translate({num(mid * dx)}px, {num(-mid * dy - 24)}px); }}"]
-    frames += [f"80% {{ {end} }}", f"92% {{ {end} opacity: 1; }}", f"98%, 100% {{ {end} opacity: 0; }}"]
-    svg.css.append(f".hop {{ animation: hop {loop}s ease-in-out infinite; }}\n    @keyframes hop {{ {' '.join(frames)} }}")
+    for name, lift in (("hop", 26), ("shade", 0)):
+        frames = ["0% { transform: translate(0, 0); opacity: 1; }"]
+        for i in range(5):
+            mid = i + 0.5
+            frames += [f"{i * 16 + 6}% {{ transform: translate({i * dx}px, {-i * dy}px); opacity: 1; }}",
+                       f"{i * 16 + 11}% {{ transform: translate({num(mid * dx)}px, {num(-mid * dy - lift)}px); opacity: {1 if lift else 0.25}; }}"]
+        frames += [f"80%, 92% {{ {end} opacity: 1; }}", f"98%, 100% {{ {end} opacity: 0; }}"]
+        svg.css.append(f".{name} {{ animation: {name} {loop}s ease-in-out infinite; }}\n    @keyframes {name} {{ {' '.join(frames)} }}")
+    x, y = spots[0]
+    svg.add(f'<g class="shade"><ellipse cx="{x + 5}" cy="{y + 2}" rx="17" ry="8" fill="#000" fill-opacity="0.7" filter="url(#soft)"/></g>')
     svg.add('<g class="hop">')
-    Iso(svg, *spots[0], u).box(-0.55, -0.55, 0, 1.1, 1.1, 1.1, SNOW)
+    svg.cube(x, y - 10, 33, "shell")
     svg.add("</g>")
 
     for i, (value, text) in enumerate(p["scores"]):
@@ -568,32 +464,25 @@ def game(small=False):
     title, line = "THINK LIKE AN ENGINEER", "Four real problems from these projects. Pick what you would do."
     if small:
         svg = Svg(432, 206, f"{title}. {line}")
-        dot_grid(svg)
-        x0, y0, u = 216, 34, 17
-        svg.text(216, 122, title, 23, TEXT, MONO, bold=True, anchor="middle", limit=426)
-        svg.text(216, 152, "Four real problems from my projects.", 17, anchor="middle")
-        svg.text(216, 176, "Pick what you would do.", 17, anchor="middle")
-    else:
-        svg = Svg(880, 128, f"{title}. {line}")
-        dot_grid(svg)
-        x0, y0, u = 730, 44, 19
-        svg.label_text(28, 40, "PLAYABLE · NO SIGN-IN", SKY, 10)
-        svg.text(28, 74, title, 24, TEXT, MONO, bold=True, limit=440)
-        svg.text(28, 100, line, 13.5, limit=560)
-    for i, letter in enumerate("ABC?"):
-        cx = x0 + (i - 1.5) * u * 2.5
-        svg.add(f'<g class="float" style="animation-delay:-{num(i * 0.7)}s">')
-        cube(svg, cx, y0, u, GLOW if letter == "?" else DEEP)
-        svg.text(cx, y0 + u * 0.76, letter, u * 0.8, CARD, MONO, bold=True, anchor="middle")
-        svg.add("</g>")
+        svg.photo("game-sm")
+        svg.text(216, 132, title, 23, TEXT, MONO, bold=True, anchor="middle", limit=426)
+        svg.text(216, 160, "Four real problems from my projects.", 17, anchor="middle")
+        svg.text(216, 183, "Pick what you would do.", 17, anchor="middle")
+        return svg
+    svg = Svg(880, 128, f"{title}. {line}")
+    svg.photo("game")
+    svg.dot(32, 36.5)
+    svg.label_text(44, 40, "PLAYABLE · NO SIGN-IN", SKY, 10)
+    svg.text(28, 74, title, 24, TEXT, MONO, bold=True, limit=440)
+    svg.text(28, 100, line, 13.5, limit=560)
     return svg
 
 
 def verdict(won):
-    text, tone, color = ("LEVEL CLEARED", GLOW, LIVE) if won else ("TRY ANOTHER", STEEL, BODY)
+    text, tone, color = ("LEVEL CLEARED", "sky", LIVE) if won else ("TRY ANOTHER", "gun", BODY)
     svg = Svg(210 if won else 186, 44, text.capitalize(), rx=8, edge=14)
     svg.add('<g class="float">')
-    cube(svg, 28, 12, 10, tone)
+    svg.cube(28, 23, 24, tone)
     svg.add("</g>")
     svg.text(52, 27, text, 13, color, MONO, bold=True)
     return svg
@@ -624,7 +513,7 @@ def experience(small=False):
         svg.label_text(28, 42, "EXPERIENCE", SKY, 16)
         for i, (when, where, role, _, short) in enumerate(JOBS):
             y = 82 + i * 86
-            cube(svg, 38, y - 16, 9)
+            svg.cube(39, y - 7, 21)
             svg.text(58, y, where, 20, TEXT, bold=True)
             svg.text(404, y, when, 14, MUTED, MONO, anchor="end")
             svg.text(58, y + 24, role, 16)
@@ -647,14 +536,14 @@ def experience(small=False):
     svg.add(f'<path d="M37 68v112" stroke="{SKY}" stroke-width="1.4" opacity="0.4"/>')
     for i, (when, where, role, what, _) in enumerate(JOBS):
         y = 74 + i * 54
-        cube(svg, 37, y - 13, 8, GLOW if i == 0 else DEEP)
+        svg.cube(37, y - 4, 19, "sky" if i == 0 else "gun")
         svg.text(58, y, [(where, TEXT, True), (f" · {role}", BODY, False)], 13, limit=350)
         svg.text(432, y, when, 10.5, MUTED, MONO, anchor="end", limit=432)
         svg.text(58, y + 19, what, 11.5, limit=432)
     svg.label_text(480, 36, "HONORS · ACHIEVEMENTS UNLOCKED", SKY)
     for i, (name, result, _) in enumerate(HONORS):
         y = 66 + i * 22
-        cube(svg, 487, y - 9.5, 5.5)
+        svg.cube(487, y - 4, 13)
         svg.text(504, y, [(name, TEXT, True), (f" · {result}", BODY, False)], 11.5)
     svg.add(f'<path d="M480 171h372" stroke="{BORDER}"/>')
     svg.dot(487, 189)
