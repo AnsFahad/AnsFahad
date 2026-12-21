@@ -121,17 +121,16 @@ def intro(theme):
     the results have their own cards below, so they are not repeated here."""
     role, status = "AI/ML and backend engineer", "Open to 2027 SWE and AI/ML roles"
     pitch = ["I build AI systems that respond in real time,", "from the model to the backend around it."]
-    svg = Svg(418, 164, f"{role}. {' '.join(pitch)} {status}.", theme)
+    svg = Svg(418, 164, f"{role}. {' '.join(pitch)} {status}.", theme, pad=0)
     c = svg.c
-    svg.add(f'<rect x="0.5" y="0.5" width="417" height="163" rx="6" fill="none" stroke="{c["border"]}"/>')
-    svg.text(20, 40, role, 20, "text", bold=True)
+    # No box, so it does not look like one more project. The text runs from the top to the foot of FAHAD.
+    svg.text(1, 51, role, 24, "text", bold=True)
     for i, line in enumerate(pitch):
-        svg.text(20, 70 + i * 21, line, 14)
-    svg.rule(20, 115, 398)
-    svg.add(f'<circle class="ping" cx="25" cy="139" r="4.5" fill="{c["open"]}" opacity="0"/><circle cx="25" cy="139" r="4.5" fill="{c["open"]}"/>')
-    svg.text(39, 143.7, status, 13.5, "text", bold=True)
+        svg.text(1, 79 + i * 22, line, 15)
+    svg.add(f'<circle class="ping" cx="8" cy="125.5" r="4" fill="{c["open"]}" opacity="0"/><circle cx="8" cy="125.5" r="4" fill="{c["open"]}"/>')
+    svg.text(22, 130, status, 14, "text", bold=True)
     svg.css = (".ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; } "
-               "@keyframes ping { 0% { opacity: 0.6; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } } "
+               "@keyframes ping { 0% { opacity: 0.6; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2); } } "
                "@media (prefers-reduced-motion: reduce) { .ping { animation: none; } }")
     return svg
 
