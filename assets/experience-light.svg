@@ -1,29 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="418" height="304" viewBox="0 0 418 304" role="img" aria-label="Experience. Next: Open to 2027 roles, SWE or AI/ML. 2026: AVEVA, AI/ML Intern, memory decay engine. 2025: Amazon ML Summer School, Selected, top 3,000 nationwide. 2024: Software Development Club, Executive Member, ongoing. 2023: NIT Warangal, Computer science, class of 2027.">
+<svg xmlns="http://www.w3.org/2000/svg" width="418" height="322" viewBox="0 0 418 322" role="img" aria-label="Experience. Next: Open to 2027 roles, SWE or AI/ML. 2026: AVEVA, AI/ML Intern, RAG memory scoring, +20% context accuracy. 2025: Amazon ML Summer School, Selected, top 3,000 nationwide. 2024: Software Development Club, Executive Member, ongoing. 2023: NIT Warangal, Computer science, class of 2027.">
   <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; } </style>
-  <rect x="0.5" y="0.5" width="417" height="303" rx="6" fill="none" stroke="#D1D9E0"/>
-  <path d="M54 260V71" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#8C96A2"/><path d="M54 64V52" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 6" stroke="#8C96A2"/>
-  <path d="M54 234C54 218 32 222 32 206V82" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#2C6CB8"/>
-  <path d="M32 75C32 58 36 58 45 51" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 6" stroke="#2C6CB8"/>
-  <path d="M54 123C54 108 76 113 76 98C76 83 54 88 54 73" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#2C6CB8"/>
-  <path d="M54 177C54 162 76 167 76 152C76 137 54 142 54 127" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#2C6CB8"/>
-  <circle cx="54" cy="44" r="6" fill="none" stroke="#2C6CB8" stroke-width="2.5"/>
-  <text x="104" y="43" font-size="15" fill="#2C6CB8" font-weight="600">Open to 2027 roles</text>
-  <text x="104" y="62" font-size="12.5" fill="#59636E">SWE or AI/ML</text>
-  <text x="398" y="43" font-size="12.5" fill="#59636E" text-anchor="end">Next</text>
-  <circle cx="76" cy="98" r="6" fill="#2C6CB8"/>
-  <text x="104" y="97" font-size="15" fill="#1F2328" font-weight="600">AVEVA</text>
-  <text x="104" y="116" font-size="12.5" fill="#59636E">AI/ML Intern, memory decay engine</text>
-  <text x="398" y="97" font-size="12.5" fill="#59636E" text-anchor="end">2026</text>
-  <circle cx="76" cy="152" r="6" fill="#2C6CB8"/>
-  <text x="104" y="151" font-size="15" fill="#1F2328" font-weight="600">Amazon ML Summer School</text>
-  <text x="104" y="170" font-size="12.5" fill="#59636E">Selected, top 3,000 nationwide</text>
-  <text x="398" y="151" font-size="12.5" fill="#59636E" text-anchor="end">2025</text>
-  <circle cx="32" cy="206" r="6" fill="#2C6CB8"/>
-  <text x="104" y="205" font-size="15" fill="#1F2328" font-weight="600">Software Development Club</text>
-  <text x="104" y="224" font-size="12.5" fill="#59636E">Executive Member, ongoing</text>
-  <text x="398" y="205" font-size="12.5" fill="#59636E" text-anchor="end">2024</text>
-  <circle cx="54" cy="260" r="6" fill="#8C96A2"/>
-  <text x="104" y="259" font-size="15" fill="#1F2328" font-weight="600">NIT Warangal</text>
-  <text x="104" y="278" font-size="12.5" fill="#59636E">Computer science, class of 2027</text>
-  <text x="398" y="259" font-size="12.5" fill="#59636E" text-anchor="end">2023</text>
+  <rect x="0.5" y="0.5" width="417" height="321" rx="6" fill="none" stroke="#D1D9E0"/>
+  <path d="M54 277V69" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#8C96A2"/><path d="M54 62V50" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 6" stroke="#8C96A2"/>
+  <path d="M54 251C54 235 32 239 32 223V80" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#2C6CB8"/>
+  <path d="M32 73C32 56 36 56 45 49" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 6" stroke="#2C6CB8"/>
+  <path d="M54 121C54 106 76 111 76 96C76 81 54 86 54 71" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#2C6CB8"/>
+  <path d="M54 194C54 179 76 184 76 169C76 154 54 159 54 144" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#2C6CB8"/>
+  <circle cx="54" cy="42" r="6" fill="none" stroke="#2C6CB8" stroke-width="2.5"/>
+  <text x="104" y="41" font-size="15" fill="#2C6CB8" font-weight="600">Open to 2027 roles</text>
+  <text x="104" y="60" font-size="12.5" fill="#59636E">SWE or AI/ML</text>
+  <text x="398" y="41" font-size="12.5" fill="#59636E" text-anchor="end">Next</text>
+  <circle cx="76" cy="96" r="6" fill="#2C6CB8"/>
+  <text x="104" y="95" font-size="15" fill="#1F2328" font-weight="600">AVEVA</text>
+  <text x="104" y="114" font-size="12.5" fill="#59636E">AI/ML Intern</text>
+  <text x="104" y="133" font-size="12" fill="#1F2328">RAG memory scoring, +20% context accuracy</text>
+  <text x="398" y="95" font-size="12.5" fill="#59636E" text-anchor="end">2026</text>
+  <circle cx="76" cy="169" r="6" fill="#2C6CB8"/>
+  <text x="104" y="168" font-size="15" fill="#1F2328" font-weight="600">Amazon ML Summer School</text>
+  <text x="104" y="187" font-size="12.5" fill="#59636E">Selected, top 3,000 nationwide</text>
+  <text x="398" y="168" font-size="12.5" fill="#59636E" text-anchor="end">2025</text>
+  <circle cx="32" cy="223" r="6" fill="#2C6CB8"/>
+  <text x="104" y="222" font-size="15" fill="#1F2328" font-weight="600">Software Development Club</text>
+  <text x="104" y="241" font-size="12.5" fill="#59636E">Executive Member, ongoing</text>
+  <text x="398" y="222" font-size="12.5" fill="#59636E" text-anchor="end">2024</text>
+  <circle cx="54" cy="277" r="6" fill="#8C96A2"/>
+  <text x="104" y="276" font-size="15" fill="#1F2328" font-weight="600">NIT Warangal</text>
+  <text x="104" y="295" font-size="12.5" fill="#59636E">Computer science, class of 2027</text>
+  <text x="398" y="276" font-size="12.5" fill="#59636E" text-anchor="end">2023</text>
 </svg>

@@ -15,15 +15,15 @@ Computer science at NIT Warangal, class of 2027. <b>Open to 2027 SWE and AI/ML r
 <a href="https://github.com/AnsFahad/AutoQuest"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/autoquest-dark.svg" /><img src="./assets/autoquest-light.svg" width="418" alt="AutoQuest: vision-language-action stack for a robot arm. Unsafe paths from 100% to 0% in a CPU test." /></picture></a></p>
 
 <details>
-<summary><b>See how each project works</b></summary>
+<summary><b>How each project works</b></summary>
 <br />
 <p><picture><source media="(max-width: 640px)" srcset="./assets/flows-small.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/flows-dark.svg" /><img src="./assets/flows-light.svg" width="840" alt="QWERTY: video, YOLO-World, ByteTrack, depth, fast rules, VLM check. Aura: microphone, Silero VAD, Deepgram, Llama 3, clause buffer, Cartesia. PulseStack: events, PostgreSQL, outbox relay, Redpanda, Apache Pinot, Next.js. AutoQuest: Quest VR, Unity, SmolVLA, ONNX Runtime, safety filter, ESP32." /></picture></p>
-<p>Proof: <a href="https://github.com/AnsFahad/QWERTY-Autonomous-Vision-Framework#accuracy-and-limitations">QWERTY accuracy</a> · <a href="https://github.com/AnsFahad/Aura-Live-Streaming-Voice-Agent#how-sentence-boundary-buffering-sbb-achieves-500ms-latency">Aura latency</a> · <a href="https://github.com/AnsFahad/customer-audience-engine/blob/main/docs/benchmark-report.md">PulseStack benchmark</a> · <a href="https://github.com/AnsFahad/AutoQuest#2-verified-cpu-benchmark--telemetry">AutoQuest tests</a></p>
+<p>Check the numbers: &nbsp;<a href="https://github.com/AnsFahad/QWERTY-Autonomous-Vision-Framework#accuracy-and-limitations"><kbd>QWERTY accuracy</kbd></a> <a href="https://github.com/AnsFahad/Aura-Live-Streaming-Voice-Agent#how-sentence-boundary-buffering-sbb-achieves-500ms-latency"><kbd>Aura latency</kbd></a> <a href="https://github.com/AnsFahad/customer-audience-engine/blob/main/docs/benchmark-report.md"><kbd>PulseStack benchmark</kbd></a> <a href="https://github.com/AnsFahad/AutoQuest#2-verified-cpu-benchmark--telemetry"><kbd>AutoQuest tests</kbd></a></p>
 </details>
 
 <h3>Experience and honors</h3>
 
-<p><a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/experience-dark.svg" /><img src="./assets/experience-light.svg" width="418" alt="2026: AVEVA, AI/ML Intern. 2025: Amazon ML Summer School, top 3,000 nationwide. Since 2024: Software Development Club, NIT Warangal, Executive Member. NIT Warangal computer science, class of 2027." /></picture></a>
+<p><a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/experience-dark.svg" /><img src="./assets/experience-light.svg" width="418" alt="2026: AVEVA, AI/ML Intern, RAG memory scoring, 20% better contextual accuracy. 2025: Amazon ML Summer School, top 3,000 nationwide. Since 2024: Software Development Club, NIT Warangal, Executive Member. NIT Warangal computer science, class of 2027." /></picture></a>
 <a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/honors-dark.svg" /><img src="./assets/honors-light.svg" width="418" alt="All India Ranks: JEE Main 2023 2,415 of 1.2M+, JEE Advanced 2023 9,684, GS India Hackathon 231." /></picture></a></p>
 
 <h3>Stack</h3>

@@ -25,10 +25,10 @@ SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, A
 BUDGET = 0.60  # worst-case advance in em, for overflow checks
 
 THEMES = {
-    "dark": dict(text="#F0F6FC", muted="#9198A1", border="#3D444D", accent="#6CA4E8", rest="#626C78"),
-    "light": dict(text="#1F2328", muted="#59636E", border="#D1D9E0", accent="#2C6CB8", rest="#8C96A2"),
+    "dark": dict(text="#F0F6FC", muted="#9198A1", border="#3D444D", accent="#6CA4E8", rest="#626C78", on="#0D1117"),
+    "light": dict(text="#1F2328", muted="#59636E", border="#D1D9E0", accent="#2C6CB8", rest="#8C96A2", on="#FFFFFF"),
     # Readable on both backgrounds, for the one picture that is chosen by screen width.
-    "any": dict(text="#6E7781", muted="#6E7781", border="#6E778180", accent="#2F7AD9", rest="#6E7781"),
+    "any": dict(text="#768390", muted="#768390", border="#6E778180", accent="#2F7AD9", rest="#6E7781", on="#FFFFFF"),
 }
 
 
@@ -49,10 +49,10 @@ class Svg:
         """One line of text. Raises if it could leave the card in the widest fallback font.
         `pin` fixes the rendered width instead."""
         width = pin or len(text) * BUDGET * size
-        left = {"start": x, "end": x - width}[anchor]
+        left = {"start": x, "middle": x - width / 2, "end": x - width}[anchor]
         if left < 0 or left + width > self.width - self.pad / 2 + 0.01:
             raise ValueError(f"{self.label}: {text!r} needs {left:.0f}-{left + width:.0f} of {self.width}")
-        extra = (' font-weight="600"' if bold else "") + (' text-anchor="end"' if anchor == "end" else "")
+        extra = (' font-weight="600"' if bold else "") + (f' text-anchor="{anchor}"' if anchor != "start" else "")
         extra += f' textLength="{num(pin)}"' if pin else ""
         self.add(f'<text x="{num(x)}" y="{num(y)}" font-size="{num(size)}" fill="{self.c[color]}"{extra}>{escape(text)}</text>')
 
@@ -176,53 +176,63 @@ def card(key, theme):
 
 # --- how each project works -------------------------------------------------
 
-# The steps of each project, and which one makes the difference.
+# name, what it is, its steps, and which step makes the difference
 FLOWS = [
-    ("QWERTY", ["Video", "YOLO-World", "ByteTrack", "Depth", "Fast rules", "VLM check"], 4),
-    ("Aura", ["Microphone", "Silero VAD", "Deepgram", "Llama 3", "Clause buffer", "Cartesia"], 4),
-    ("PulseStack", ["Events", "PostgreSQL", "Outbox relay", "Redpanda", "Apache Pinot", "Next.js"], 1),
-    ("AutoQuest", ["Quest VR", "Unity", "SmolVLA", "ONNX Runtime", "Safety filter", "ESP32"], 4),
+    ("QWERTY", "Video search", ["Video", "YOLO-World", "ByteTrack", "Depth", "Fast rules", "VLM check"], 4),
+    ("Aura", "Voice agent", ["Microphone", "Silero VAD", "Deepgram", "Llama 3", "Clause buffer", "Cartesia"], 4),
+    ("PulseStack", "Data platform", ["Events", "PostgreSQL", "Outbox relay", "Redpanda", "Apache Pinot", "Next.js"], 1),
+    ("AutoQuest", "Robot arm", ["Quest VR", "Unity", "SmolVLA", "ONNX Runtime", "Safety filter", "ESP32"], 4),
 ]
 
 
 def flows(theme, small=False):
-    """One line per project, with the steps in columns. A light runs along each line.
-    The small version is for phones: it wraps the steps and has room for larger type."""
-    width, head, row = (418, 44, 88) if small else (840, 44, 46)
+    """A pipeline diagram per project. The links between the steps light up in order.
+    The small version is for phones: it wraps the steps onto two rows."""
+    width, head, row = (418, 46, 134) if small else (840, 46, 66)
+    w, h, gap = (114, 30, 18) if small else (103, 30, 15)
     height = head + row * len(FLOWS)
-    svg = Svg(width, height, "How each project works. " + " ".join(f"{name}: {', '.join(steps)}." for name, steps, _ in FLOWS), theme)
+    svg = Svg(width, height, "How each project works. " + " ".join(f"{name}: {', '.join(steps)}." for name, _, steps, _ in FLOWS), theme)
     c = svg.c
-    svg.add(f'<clipPath id="in"><rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="5.5"/></clipPath>')
-    svg.text(20, 27, "From input to output", 12.5)
-    svg.text(width - 20, 27, "Blue: the key step", 12.5, "accent", anchor="end")
-    for n, (name, steps, star) in enumerate(FLOWS):
-        y = head + n * row
-        svg.add(f'<path d="M0 {y}H{width}" stroke="{c["border"]}"/>')
-        svg.add(f'<g clip-path="url(#in)"><path class="run" style="animation-delay:{num(n * 0.5)}s" d="M-90 {y}h90" stroke="{c["accent"]}" stroke-width="2"/></g>')
-        svg.text(20, y + (26 if small else 28), name, 15 if small else 14, "text", bold=True)
-        for i, step in enumerate(steps):
-            if small:
-                x, base = 20 + i % 3 * 129, y + 49 + i // 3 * 23
-            else:
-                x, base = 134 + i * 116, y + 28
-            if i:
-                at = x - 13 if i % 3 or not small else x
-                x += 13 if small and i % 3 == 0 else 0
-                svg.add(f'<path d="M{at} {base - 8}l3.5 3.5-3.5 3.5" fill="none" stroke="{c["rest"]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>')
-            hot = i == star
-            svg.text(x, base, step, 13 if small else 12.5, "accent" if hot else "muted" if small else "text", bold=hot)
     svg.add(f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="6" fill="none" stroke="{c["border"]}"/>')
-    svg.css = (f".run {{ animation: run 5s ease-in-out infinite; }} @keyframes run {{ 60%, 100% {{ transform: translateX({width + 90}px); }} }} "
-               "@media (prefers-reduced-motion: reduce) { .run { animation: none; } }")
+    svg.text(20, 28, "From input to output", 12.5)
+    svg.add(f'<rect x="{width - 88}" y="18" width="12" height="12" rx="3" fill="{c["accent"]}"/>')
+    svg.text(width - 69, 28, "Key step", 12.5, pin=49)
+    for n, (name, kind, steps, star) in enumerate(FLOWS):
+        y = head + n * row
+        svg.rule(0.5, y, width - 0.5)
+        if small:
+            svg.text(20, y + 28, name, 15, "text", bold=True)
+            svg.text(398, y + 28, kind, 12.5, anchor="end")
+            spots = [(20 + i % 3 * (w + gap), y + 42 + i // 3 * (h + 16)) for i in range(6)]
+        else:
+            svg.text(20, y + 30, name, 14, "text", bold=True)
+            svg.text(20, y + 48, kind, 11.5)
+            spots = [(820 - 6 * w - 5 * gap + i * (w + gap), y + (row - h) / 2) for i in range(6)]
+        for i in range(5):
+            (x0, y0), (x1, y1) = spots[i], spots[i + 1]
+            if y0 == y1:
+                link = f"M{num(x0 + w + 1)} {num(y0 + h / 2)}H{num(x1 - 1)}"
+            else:  # wrap: down, back to the left, down
+                link = f"M{num(x0 + w / 2)} {num(y0 + h + 1)}v7H{num(x1 + w / 2)}V{num(y1 - 1)}"
+            svg.add(f'<path d="{link}" fill="none" stroke="{c["rest"]}" stroke-width="1.5"/>'
+                    f'<path class="lit" style="animation-delay:{num(i * 0.35 + n * 0.2)}s" d="{link}" fill="none" stroke="{c["accent"]}" stroke-width="3" opacity="0"/>')
+        for i, (step, (x, top)) in enumerate(zip(steps, spots)):
+            hot = i == star
+            solid = c["accent"] if hot else "#57606A" if small else None  # solid blocks read well on any background
+            look = f'fill="{solid}"' if solid else f'fill="{c["rest"]}" fill-opacity="0.12" stroke="{c["border"]}"'
+            svg.add(f'<rect x="{num(x)}" y="{num(top)}" width="{w}" height="{h}" rx="6" {look}/>')
+            svg.text(x + w / 2, top + 19.5, step, 12.5, "on" if solid else "text", bold=hot, anchor="middle")
+    svg.css = (".lit { animation: lit 4s linear infinite; } @keyframes lit { 0%, 18%, 100% { opacity: 0; } 5%, 10% { opacity: 1; } } "
+               "@media (prefers-reduced-motion: reduce) { .lit { animation: none; } }")
     return svg
 
 
 # --- experience and honors --------------------------------------------------
 
-# Newest first: (year, lane, title, detail). Lane 0 is the degree. The club branches off to its left, jobs to its right.
+# Newest first: (year, lane, title, detail, optional line about the work). Lane 0 is the degree. The club branches off to its left, jobs to its right.
 ROLES = [
     ("Next", 0, "Open to 2027 roles", "SWE or AI/ML"),
-    ("2026", 2, "AVEVA", "AI/ML Intern, memory decay engine"),
+    ("2026", 2, "AVEVA", "AI/ML Intern", "RAG memory scoring, +20% context accuracy"),
     ("2025", 2, "Amazon ML Summer School", "Selected, top 3,000 nationwide"),
     ("2024", 1, "Software Development Club", "Executive Member, ongoing"),
     ("2023", 0, "NIT Warangal", "Computer science, class of 2027"),
@@ -231,26 +241,30 @@ ROLES = [
 
 def experience(theme):
     """Experience drawn like a git graph."""
-    svg = Svg(418, 304, "Experience. " + ". ".join(f"{year}: {title}, {detail}" for year, _, title, detail in ROLES) + ".", theme)
-    c, lanes, top, step = svg.c, (54, 32, 76), 44, 54
-    svg.add(f'<rect x="0.5" y="0.5" width="417" height="303" rx="6" fill="none" stroke="{c["border"]}"/>')
-    rows = [top + i * step for i in range(len(ROLES))]
+    svg = Svg(418, 322, "Experience. " + ". ".join(f"{role[0]}: {', '.join(role[2:])}" for role in ROLES) + ".", theme)
+    c, lanes = svg.c, (54, 32, 76)
+    svg.add(f'<rect x="0.5" y="0.5" width="417" height="321" rx="6" fill="none" stroke="{c["border"]}"/>')
+    rows, y = [], 42
+    for role in ROLES:
+        rows.append(y)
+        y += 54 + 19 * (len(role) - 4)  # a role with a line about the work is taller
     main, club, work = lanes
     line = 'fill="none" stroke-width="2.5" stroke-linecap="round"'
     ahead = f'{line} stroke-dasharray="0.1 6"'  # dotted: still to come
-    svg.add(f'<path d="M{main} {rows[4]}V71" {line} stroke="{c["rest"]}"/><path d="M{main} 64V52" {ahead} stroke="{c["rest"]}"/>')
-    svg.add(f'<path d="M{main} {rows[3] + 28}C{main} {rows[3] + 12} {club} {rows[3] + 16} {club} {rows[3]}V82" {line} stroke="{c["accent"]}"/>')
-    svg.add(f'<path d="M{club} 75C{club} 58 {main - 18} 58 {main - 9} 51" {ahead} stroke="{c["accent"]}"/>')
+    svg.add(f'<path d="M{main} {rows[4]}V69" {line} stroke="{c["rest"]}"/><path d="M{main} 62V50" {ahead} stroke="{c["rest"]}"/>')
+    svg.add(f'<path d="M{main} {rows[3] + 28}C{main} {rows[3] + 12} {club} {rows[3] + 16} {club} {rows[3]}V80" {line} stroke="{c["accent"]}"/>')
+    svg.add(f'<path d="M{club} 73C{club} 56 {main - 18} 56 {main - 9} 49" {ahead} stroke="{c["accent"]}"/>')
     for y in rows[1:3]:
         svg.add(f'<path d="M{main} {y + 25}C{main} {y + 10} {work} {y + 15} {work} {y}C{work} {y - 15} {main} {y - 10} {main} {y - 25}" {line} stroke="{c["accent"]}"/>')
-    for (year, lane, title, detail), y in zip(ROLES, rows):
+    for (year, lane, title, *details), y in zip(ROLES, rows):
         x = lanes[lane]
         if year == "Next":
             svg.add(f'<circle cx="{x}" cy="{y}" r="6" fill="none" stroke="{c["accent"]}" stroke-width="2.5"/>')
         else:
             svg.add(f'<circle cx="{x}" cy="{y}" r="6" fill="{c["accent" if lane else "rest"]}"/>')
         svg.text(104, y - 1, title, 15, "accent" if year == "Next" else "text", bold=True)
-        svg.text(104, y + 18, detail, 12.5)
+        for i, detail in enumerate(details):
+            svg.text(104, y + 18 + i * 19, detail, 12.5 if i == 0 else 12, "muted" if i == 0 else "text")
         svg.text(398, y - 1, year, 12.5, anchor="end")
     return svg
 
@@ -260,10 +274,10 @@ HONORS = [("JEE Main 2023", "2,415"), ("JEE Advanced 2023", "9,684"), ("GS India
 
 def honors(theme):
     """Rank 2,415 of 1.2M+ is about 1 in 500, so: 500 dots, one of them lit."""
-    svg = Svg(418, 304, "Honors. All India Ranks: " + ", ".join(f"{n} {r}" for n, r in HONORS)
+    svg = Svg(418, 322, "Honors. All India Ranks: " + ", ".join(f"{n} {r}" for n, r in HONORS)
               + ". The JEE Main rank is about 1 in every 500 of 1.2 million candidates.", theme)
-    c, pitch, x0, y0 = svg.c, 7.56, 20, 74
-    svg.add(f'<rect x="0.5" y="0.5" width="417" height="303" rx="6" fill="none" stroke="{c["border"]}"/>')
+    c, pitch, x0, y0 = svg.c, 7.56, 20, 76
+    svg.add(f'<rect x="0.5" y="0.5" width="417" height="321" rx="6" fill="none" stroke="{c["border"]}"/>')
     svg.text(20, 34, "About 1 in 500", 17, "accent", bold=True)
     svg.text(20, 56, "JEE Main 2023, rank 2,415 of 1.2M+ candidates", 12.5)
     svg.add(f'<pattern id="d" x="{x0}" y="{y0}" width="{pitch}" height="{pitch}" patternUnits="userSpaceOnUse">'
@@ -272,11 +286,11 @@ def honors(theme):
     x, y = x0 + pitch * 36.5, y0 + pitch * 3.5
     svg.add(f'<circle cx="{num(x)}" cy="{num(y)}" r="4.6" fill="{c["accent"]}"/>'
             f'<circle cx="{num(x)}" cy="{num(y)}" r="9.5" fill="none" stroke="{c["accent"]}" stroke-width="1.5"/>')
-    svg.rule(20, 172, 398)
-    svg.text(398, 196, "All India Rank", 12, anchor="end")
+    svg.rule(20, 178, 398)
+    svg.text(398, 204, "All India Rank", 12, anchor="end")
     for i, (title, rank) in enumerate(HONORS):
-        svg.text(20, 222 + i * 29, title, 15, "text", bold=True)
-        svg.text(398, 222 + i * 29, rank, 15, "text", bold=True, anchor="end")
+        svg.text(20, 233 + i * 31, title, 15, "text", bold=True)
+        svg.text(398, 233 + i * 31, rank, 15, "text", bold=True, anchor="end")
     return svg
 
 
@@ -368,6 +382,7 @@ PREVIEW = """<!DOCTYPE html>
   @media (max-width: 767px) { aside { display: none; } main { padding: 16px; } }
   p, table, details { margin: 0 0 16px; } h3 { margin: 24px 0 16px; font-size: 20px; line-height: 1.25; font-weight: 600; }
   img { max-width: 100%; } a { color: var(--link); } summary { cursor: pointer; }
+  kbd { display: inline-block; padding: 4px 7px; font: 12px/14px ui-monospace, Consolas, monospace; vertical-align: middle; background: var(--stripe); border: 1px solid var(--line); border-radius: 6px; box-shadow: inset 0 -1px 0 var(--line); }
   table { border-spacing: 0; border-collapse: collapse; display: block; width: max-content; max-width: 100%; overflow: auto; }
   td { padding: 6px 13px; border: 1px solid var(--line); } tr:nth-child(2n) { background: var(--stripe); }
 </style>

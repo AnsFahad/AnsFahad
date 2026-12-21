@@ -1,63 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="228" viewBox="0 0 840 228" role="img" aria-label="How each project works. QWERTY: Video, YOLO-World, ByteTrack, Depth, Fast rules, VLM check. Aura: Microphone, Silero VAD, Deepgram, Llama 3, Clause buffer, Cartesia. PulseStack: Events, PostgreSQL, Outbox relay, Redpanda, Apache Pinot, Next.js. AutoQuest: Quest VR, Unity, SmolVLA, ONNX Runtime, Safety filter, ESP32.">
-  <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; } .run { animation: run 5s ease-in-out infinite; } @keyframes run { 60%, 100% { transform: translateX(930px); } } @media (prefers-reduced-motion: reduce) { .run { animation: none; } }</style>
-  <clipPath id="in"><rect x="1" y="1" width="838" height="226" rx="5.5"/></clipPath>
-  <text x="20" y="27" font-size="12.5" fill="#59636E">From input to output</text>
-  <text x="820" y="27" font-size="12.5" fill="#2C6CB8" text-anchor="end">Blue: the key step</text>
-  <path d="M0 44H840" stroke="#D1D9E0"/>
-  <g clip-path="url(#in)"><path class="run" style="animation-delay:0s" d="M-90 44h90" stroke="#2C6CB8" stroke-width="2"/></g>
-  <text x="20" y="72" font-size="14" fill="#1F2328" font-weight="600">QWERTY</text>
-  <text x="134" y="72" font-size="12.5" fill="#1F2328">Video</text>
-  <path d="M237 64l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="250" y="72" font-size="12.5" fill="#1F2328">YOLO-World</text>
-  <path d="M353 64l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="366" y="72" font-size="12.5" fill="#1F2328">ByteTrack</text>
-  <path d="M469 64l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="482" y="72" font-size="12.5" fill="#1F2328">Depth</text>
-  <path d="M585 64l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="598" y="72" font-size="12.5" fill="#2C6CB8" font-weight="600">Fast rules</text>
-  <path d="M701 64l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="714" y="72" font-size="12.5" fill="#1F2328">VLM check</text>
-  <path d="M0 90H840" stroke="#D1D9E0"/>
-  <g clip-path="url(#in)"><path class="run" style="animation-delay:0.5s" d="M-90 90h90" stroke="#2C6CB8" stroke-width="2"/></g>
-  <text x="20" y="118" font-size="14" fill="#1F2328" font-weight="600">Aura</text>
-  <text x="134" y="118" font-size="12.5" fill="#1F2328">Microphone</text>
-  <path d="M237 110l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="250" y="118" font-size="12.5" fill="#1F2328">Silero VAD</text>
-  <path d="M353 110l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="366" y="118" font-size="12.5" fill="#1F2328">Deepgram</text>
-  <path d="M469 110l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="482" y="118" font-size="12.5" fill="#1F2328">Llama 3</text>
-  <path d="M585 110l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="598" y="118" font-size="12.5" fill="#2C6CB8" font-weight="600">Clause buffer</text>
-  <path d="M701 110l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="714" y="118" font-size="12.5" fill="#1F2328">Cartesia</text>
-  <path d="M0 136H840" stroke="#D1D9E0"/>
-  <g clip-path="url(#in)"><path class="run" style="animation-delay:1s" d="M-90 136h90" stroke="#2C6CB8" stroke-width="2"/></g>
-  <text x="20" y="164" font-size="14" fill="#1F2328" font-weight="600">PulseStack</text>
-  <text x="134" y="164" font-size="12.5" fill="#1F2328">Events</text>
-  <path d="M237 156l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="250" y="164" font-size="12.5" fill="#2C6CB8" font-weight="600">PostgreSQL</text>
-  <path d="M353 156l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="366" y="164" font-size="12.5" fill="#1F2328">Outbox relay</text>
-  <path d="M469 156l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="482" y="164" font-size="12.5" fill="#1F2328">Redpanda</text>
-  <path d="M585 156l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="598" y="164" font-size="12.5" fill="#1F2328">Apache Pinot</text>
-  <path d="M701 156l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="714" y="164" font-size="12.5" fill="#1F2328">Next.js</text>
-  <path d="M0 182H840" stroke="#D1D9E0"/>
-  <g clip-path="url(#in)"><path class="run" style="animation-delay:1.5s" d="M-90 182h90" stroke="#2C6CB8" stroke-width="2"/></g>
-  <text x="20" y="210" font-size="14" fill="#1F2328" font-weight="600">AutoQuest</text>
-  <text x="134" y="210" font-size="12.5" fill="#1F2328">Quest VR</text>
-  <path d="M237 202l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="250" y="210" font-size="12.5" fill="#1F2328">Unity</text>
-  <path d="M353 202l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="366" y="210" font-size="12.5" fill="#1F2328">SmolVLA</text>
-  <path d="M469 202l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="482" y="210" font-size="12.5" fill="#1F2328">ONNX Runtime</text>
-  <path d="M585 202l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="598" y="210" font-size="12.5" fill="#2C6CB8" font-weight="600">Safety filter</text>
-  <path d="M701 202l3.5 3.5-3.5 3.5" fill="none" stroke="#8C96A2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="714" y="210" font-size="12.5" fill="#1F2328">ESP32</text>
-  <rect x="0.5" y="0.5" width="839" height="227" rx="6" fill="none" stroke="#D1D9E0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="310" viewBox="0 0 840 310" role="img" aria-label="How each project works. QWERTY: Video, YOLO-World, ByteTrack, Depth, Fast rules, VLM check. Aura: Microphone, Silero VAD, Deepgram, Llama 3, Clause buffer, Cartesia. PulseStack: Events, PostgreSQL, Outbox relay, Redpanda, Apache Pinot, Next.js. AutoQuest: Quest VR, Unity, SmolVLA, ONNX Runtime, Safety filter, ESP32.">
+  <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; } .lit { animation: lit 4s linear infinite; } @keyframes lit { 0%, 18%, 100% { opacity: 0; } 5%, 10% { opacity: 1; } } @media (prefers-reduced-motion: reduce) { .lit { animation: none; } }</style>
+  <rect x="0.5" y="0.5" width="839" height="309" rx="6" fill="none" stroke="#D1D9E0"/>
+  <text x="20" y="28" font-size="12.5" fill="#59636E">From input to output</text>
+  <rect x="752" y="18" width="12" height="12" rx="3" fill="#2C6CB8"/>
+  <text x="771" y="28" font-size="12.5" fill="#59636E" textLength="49">Key step</text>
+  <path d="M0.5 46H839.5" stroke="#D1D9E0"/>
+  <text x="20" y="76" font-size="14" fill="#1F2328" font-weight="600">QWERTY</text>
+  <text x="20" y="94" font-size="11.5" fill="#59636E">Video search</text>
+  <path d="M231 79H244" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:0s" d="M231 79H244" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M349 79H362" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:0.35s" d="M349 79H362" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M467 79H480" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:0.7s" d="M467 79H480" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M585 79H598" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:1.05s" d="M585 79H598" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M703 79H716" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:1.4s" d="M703 79H716" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <rect x="127" y="64" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="178.5" y="83.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Video</text>
+  <rect x="245" y="64" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="296.5" y="83.5" font-size="12.5" fill="#1F2328" text-anchor="middle">YOLO-World</text>
+  <rect x="363" y="64" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="414.5" y="83.5" font-size="12.5" fill="#1F2328" text-anchor="middle">ByteTrack</text>
+  <rect x="481" y="64" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="532.5" y="83.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Depth</text>
+  <rect x="599" y="64" width="103" height="30" rx="6" fill="#2C6CB8"/>
+  <text x="650.5" y="83.5" font-size="12.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">Fast rules</text>
+  <rect x="717" y="64" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="768.5" y="83.5" font-size="12.5" fill="#1F2328" text-anchor="middle">VLM check</text>
+  <path d="M0.5 112H839.5" stroke="#D1D9E0"/>
+  <text x="20" y="142" font-size="14" fill="#1F2328" font-weight="600">Aura</text>
+  <text x="20" y="160" font-size="11.5" fill="#59636E">Voice agent</text>
+  <path d="M231 145H244" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:0.2s" d="M231 145H244" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M349 145H362" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:0.55s" d="M349 145H362" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M467 145H480" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:0.9s" d="M467 145H480" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M585 145H598" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:1.25s" d="M585 145H598" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M703 145H716" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:1.6s" d="M703 145H716" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <rect x="127" y="130" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="178.5" y="149.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Microphone</text>
+  <rect x="245" y="130" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="296.5" y="149.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Silero VAD</text>
+  <rect x="363" y="130" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="414.5" y="149.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Deepgram</text>
+  <rect x="481" y="130" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="532.5" y="149.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Llama 3</text>
+  <rect x="599" y="130" width="103" height="30" rx="6" fill="#2C6CB8"/>
+  <text x="650.5" y="149.5" font-size="12.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">Clause buffer</text>
+  <rect x="717" y="130" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="768.5" y="149.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Cartesia</text>
+  <path d="M0.5 178H839.5" stroke="#D1D9E0"/>
+  <text x="20" y="208" font-size="14" fill="#1F2328" font-weight="600">PulseStack</text>
+  <text x="20" y="226" font-size="11.5" fill="#59636E">Data platform</text>
+  <path d="M231 211H244" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:0.4s" d="M231 211H244" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M349 211H362" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:0.75s" d="M349 211H362" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M467 211H480" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:1.1s" d="M467 211H480" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M585 211H598" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:1.45s" d="M585 211H598" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M703 211H716" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:1.8s" d="M703 211H716" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <rect x="127" y="196" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="178.5" y="215.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Events</text>
+  <rect x="245" y="196" width="103" height="30" rx="6" fill="#2C6CB8"/>
+  <text x="296.5" y="215.5" font-size="12.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">PostgreSQL</text>
+  <rect x="363" y="196" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="414.5" y="215.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Outbox relay</text>
+  <rect x="481" y="196" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="532.5" y="215.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Redpanda</text>
+  <rect x="599" y="196" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="650.5" y="215.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Apache Pinot</text>
+  <rect x="717" y="196" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="768.5" y="215.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Next.js</text>
+  <path d="M0.5 244H839.5" stroke="#D1D9E0"/>
+  <text x="20" y="274" font-size="14" fill="#1F2328" font-weight="600">AutoQuest</text>
+  <text x="20" y="292" font-size="11.5" fill="#59636E">Robot arm</text>
+  <path d="M231 277H244" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:0.6s" d="M231 277H244" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M349 277H362" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:0.95s" d="M349 277H362" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M467 277H480" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:1.3s" d="M467 277H480" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M585 277H598" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:1.65s" d="M585 277H598" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <path d="M703 277H716" fill="none" stroke="#8C96A2" stroke-width="1.5"/><path class="lit" style="animation-delay:2s" d="M703 277H716" fill="none" stroke="#2C6CB8" stroke-width="3" opacity="0"/>
+  <rect x="127" y="262" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="178.5" y="281.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Quest VR</text>
+  <rect x="245" y="262" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="296.5" y="281.5" font-size="12.5" fill="#1F2328" text-anchor="middle">Unity</text>
+  <rect x="363" y="262" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="414.5" y="281.5" font-size="12.5" fill="#1F2328" text-anchor="middle">SmolVLA</text>
+  <rect x="481" y="262" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="532.5" y="281.5" font-size="12.5" fill="#1F2328" text-anchor="middle">ONNX Runtime</text>
+  <rect x="599" y="262" width="103" height="30" rx="6" fill="#2C6CB8"/>
+  <text x="650.5" y="281.5" font-size="12.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">Safety filter</text>
+  <rect x="717" y="262" width="103" height="30" rx="6" fill="#8C96A2" fill-opacity="0.12" stroke="#D1D9E0"/>
+  <text x="768.5" y="281.5" font-size="12.5" fill="#1F2328" text-anchor="middle">ESP32</text>
 </svg>
