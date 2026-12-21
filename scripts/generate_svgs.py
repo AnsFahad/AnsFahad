@@ -11,13 +11,15 @@ Most of the profile is plain Markdown. Only the name and the cards are images. E
 size, so the text inside is as large as the text around it.
 
 GitHub shows these files through <img>, so there are no scripts, hover states or
-web fonts.
+web fonts. The logos in icons.json are from Simple Icons (CC0).
 """
+import json
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+ICONS = json.loads((ROOT / "scripts" / "icons.json").read_text(encoding="utf-8"))
 
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 BUDGET = 0.60  # worst-case advance in em, for overflow checks
@@ -233,10 +235,37 @@ def honors(theme):
     return svg
 
 
+# --- stack ------------------------------------------------------------------
+
+STACK = {
+    "ai": [("Languages", [("python", "Python"), ("cplusplus", "C++"), ("typescript", "TypeScript")]),
+           ("AI and vision", [("pytorch", "PyTorch"), ("opencv", "OpenCV"), ("onnx", "ONNX Runtime")])],
+    "backend": [("Backend", [("fastapi", "FastAPI"), ("docker", "Docker"), ("nextdotjs", "Next.js")]),
+                ("Data", [("redis", "Redis"), ("duckdb", "DuckDB"), ("postgresql", "PostgreSQL")])],
+}
+
+
+def stack(key, theme):
+    """Two groups of three tools, each with its logo in the text color."""
+    svg = Svg(418, 176, ". ".join(f"{group}: " + ", ".join(n for _, n in tools) for group, tools in STACK[key]) + ".", theme)
+    svg.add(f'<rect x="0.5" y="0.5" width="417" height="175" rx="6" fill="none" stroke="{svg.c["border"]}"/>')
+    for g, (group, tools) in enumerate(STACK[key]):
+        y = 32 + g * 80
+        svg.text(20, y, group, 12.5)
+        for i, (icon, title) in enumerate(tools):
+            x = 20 + i * 116
+            svg.add(f'<path transform="translate({x} {y + 16}) scale(0.8333)" d="{ICONS[icon]}" fill="{svg.c["text"]}"/>')
+            svg.text(x + 29, y + 31, title, 14, "text", bold=True)
+    svg.rule(20, 88, 398)
+    return svg
+
+
 BUILDERS = {}
 for _theme in THEMES:
     BUILDERS[f"name-{_theme}"] = lambda t=_theme: name(t)
     BUILDERS[f"experience-{_theme}"] = lambda t=_theme: experience(t)
+    BUILDERS[f"stack-ai-{_theme}"] = lambda t=_theme: stack("ai", t)
+    BUILDERS[f"stack-backend-{_theme}"] = lambda t=_theme: stack("backend", t)
     BUILDERS[f"honors-{_theme}"] = lambda t=_theme: honors(t)
     for _key in PROJECTS:
         BUILDERS[f"{_key}-{_theme}"] = lambda k=_key, t=_theme: card(k, t)
