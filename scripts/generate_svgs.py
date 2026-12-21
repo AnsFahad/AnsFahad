@@ -238,25 +238,40 @@ def honors(theme):
 # --- stack ------------------------------------------------------------------
 
 STACK = {
-    "ai": [("Languages", [("python", "Python"), ("cplusplus", "C++"), ("typescript", "TypeScript")]),
-           ("AI and vision", [("pytorch", "PyTorch"), ("opencv", "OpenCV"), ("onnx", "ONNX Runtime")])],
-    "backend": [("Backend", [("fastapi", "FastAPI"), ("docker", "Docker"), ("nextdotjs", "Next.js")]),
-                ("Data", [("redis", "Redis"), ("duckdb", "DuckDB"), ("postgresql", "PostgreSQL")])],
+    "ai": [("Languages", [("python", "Python"), ("cplusplus", "C++"), ("typescript", "TypeScript"),
+                          ("javascript", "JavaScript"), ("c#", "C#"), ("sql", "SQL")]),
+           ("AI and vision", [("pytorch", "PyTorch"), ("opencv", "OpenCV"), ("onnx", "ONNX Runtime"),
+                              ("ultralytics", "YOLO"), ("numpy", "NumPy"), ("huggingface", "Hugging Face")])],
+    "backend": [("Backend and web", [("fastapi", "FastAPI"), ("docker", "Docker"), ("nodedotjs", "Node.js"),
+                                     ("nextdotjs", "Next.js"), ("react", "React"), (".net", ".NET")]),
+                ("Data", [("redis", "Redis"), ("duckdb", "DuckDB"), ("postgresql", "PostgreSQL"),
+                          ("snowflake", "Snowflake"), ("apacheparquet", "Parquet"), ("apache", "Apache Pinot")])],
+}
+# Drawn here on the same 24 x 24 grid: C# and SQL have no logo in the set, and .NET's is only its name.
+DRAWN = {
+    ".net": '<mask id="net"><rect width="24" height="24" fill="#fff"/><path transform="translate(1.8 6.4) scale(0.85)" d="' + ICONS["dotnet"] + '" fill="#000" stroke="#000" stroke-width="0.5"/></mask>'
+            '<rect width="24" height="24" rx="2" fill="{ink}" mask="url(#net)"/>',
+    "c#": '<path d="M12 1.2l9.4 5.4v10.8L12 22.8l-9.4-5.4V6.6z" fill="none" stroke="{ink}" stroke-width="2" stroke-linejoin="round"/>'
+          '<path d="M11.3 9.6a3.3 3.3 0 1 0 0 4.8M14.2 8.8v6.4M17 8.8v6.4M12.9 10.9h5.4M12.9 13.1h5.4" fill="none" stroke="{ink}" stroke-width="1.3"/>',
+    "sql": '<path d="M3.5 5v14c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5V5M3.5 12c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5" fill="none" stroke="{ink}" stroke-width="2"/>'
+           '<ellipse cx="12" cy="5" rx="8.5" ry="3.5" fill="none" stroke="{ink}" stroke-width="2"/>',
 }
 
 
 def stack(key, theme):
-    """Two groups of three tools, each with its logo in the text color."""
-    svg = Svg(418, 176, ". ".join(f"{group}: " + ", ".join(n for _, n in tools) for group, tools in STACK[key]) + ".", theme)
-    svg.add(f'<rect x="0.5" y="0.5" width="417" height="175" rx="6" fill="none" stroke="{svg.c["border"]}"/>')
+    """Two groups of six tools, each with its logo in the text color."""
+    svg = Svg(418, 246, ". ".join(f"{group}: " + ", ".join(n for _, n in tools) for group, tools in STACK[key]) + ".", theme)
+    ink = svg.c["text"]
+    svg.add(f'<rect x="0.5" y="0.5" width="417" height="245" rx="6" fill="none" stroke="{svg.c["border"]}"/>')
     for g, (group, tools) in enumerate(STACK[key]):
-        y = 32 + g * 80
-        svg.text(20, y, group, 12.5)
+        top = 32 + g * 116
+        svg.text(20, top, group, 12.5)
         for i, (icon, title) in enumerate(tools):
-            x = 20 + i * 116
-            svg.add(f'<path transform="translate({x} {y + 16}) scale(0.8333)" d="{ICONS[icon]}" fill="{svg.c["text"]}"/>')
-            svg.text(x + 29, y + 31, title, 14, "text", bold=True)
-    svg.rule(20, 88, 398)
+            x, y = 20 + i % 3 * 116, top + 15 + i // 3 * 34
+            art = DRAWN[icon].format(ink=ink) if icon in DRAWN else f'<path d="{ICONS[icon]}" fill="{ink}"/>'
+            svg.add(f'<g transform="translate({x} {y}) scale(0.8333)">{art}</g>')
+            svg.text(x + 29, y + 15, title, 14, "text", bold=True)
+    svg.rule(20, 121, 398)
     return svg
 
 

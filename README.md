@@ -30,5 +30,5 @@ Computer science at NIT Warangal, class of 2027. <b>Open to 2027 SWE and AI/ML r
 
 <h3>Stack</h3>
 
-<p><a href="https://github.com/AnsFahad?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-ai-dark.svg" /><img src="./assets/stack-ai-light.svg" width="418" alt="Languages: Python, C++, TypeScript. AI and vision: PyTorch, OpenCV, ONNX Runtime." /></picture></a>
-<a href="https://github.com/AnsFahad?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-backend-dark.svg" /><img src="./assets/stack-backend-light.svg" width="418" alt="Backend: FastAPI, Docker, Next.js. Data: Redis, DuckDB, PostgreSQL." /></picture></a></p>
+<p><a href="https://github.com/AnsFahad?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-ai-dark.svg" /><img src="./assets/stack-ai-light.svg" width="418" alt="Languages: Python, C++, TypeScript, JavaScript, C#, SQL. AI and vision: PyTorch, OpenCV, ONNX Runtime, YOLO, NumPy, Hugging Face." /></picture></a>
+<a href="https://github.com/AnsFahad?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-backend-dark.svg" /><img src="./assets/stack-backend-light.svg" width="418" alt="Backend and web: FastAPI, Docker, Node.js, Next.js, React, .NET. Data: Redis, DuckDB, PostgreSQL, Snowflake, Parquet, Apache Pinot." /></picture></a></p>
