@@ -283,23 +283,35 @@ def honors(theme):
 # --- stack ------------------------------------------------------------------
 
 STACK = {
-    "ai": [("Languages", [("python", "Python"), ("cplusplus", "C++"), ("typescript", "TypeScript"),
-                          ("javascript", "JavaScript"), ("c#", "C#"), ("sql", "SQL")]),
-           ("AI and vision", [("pytorch", "PyTorch"), ("opencv", "OpenCV"), ("onnx", "ONNX Runtime"),
-                              ("ultralytics", "YOLO"), ("numpy", "NumPy"), ("huggingface", "Hugging Face")])],
-    "backend": [("Backend and web", [("fastapi", "FastAPI"), ("docker", "Docker"), ("nodedotjs", "Node.js"),
-                                     ("nextdotjs", "Next.js"), ("react", "React"), (".net", ".NET")]),
-                ("Data", [("redis", "Redis"), ("duckdb", "DuckDB"), ("postgresql", "PostgreSQL"),
-                          ("snowflake", "Snowflake"), ("apacheparquet", "Parquet"), ("apache", "Apache Pinot")])],
+    "ai": [("LLMs and agents", [("llm", "LLMs"), ("rag", "RAG"), ("search", "Vector search"),
+                                ("eye", "VLMs"), ("agent", "AI agents"), ("vectors", "Embeddings")]),
+           ("Deep learning and vision", [("pytorch", "PyTorch"), ("opencv", "OpenCV"), ("onnx", "ONNX Runtime"),
+                                         ("ultralytics", "YOLO"), ("picture", "OpenCLIP"), ("huggingface", "Hugging Face")])],
+    "backend": [("Languages and backend", [("python", "Python"), ("cplusplus", "C++"), ("c#", "C#"),
+                                           ("fastapi", "FastAPI"), ("docker", "Docker"), (".net", ".NET")]),
+                ("Data", [("sql", "SQL"), ("redis", "Redis"), ("postgresql", "PostgreSQL"),
+                          ("duckdb", "DuckDB"), ("snowflake", "Snowflake"), ("apache", "Apache Pinot")])],
 }
-# Drawn here on the same 24 x 24 grid: C# and SQL have no logo in the set, and .NET's is only its name.
-DRAWN = {
+# Drawn here on the same 24 x 24 grid, because they have no usable logo.
+# Outlines are pairs: the part drawn as a line, the part filled in.
+OUTLINES = {
+    "llm": ("M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4.5v-4.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 8h10M7 12h6", ""),
+    "rag": ("M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5", ""),
+    "search": ("M10.5 2.5a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM16.3 16.3l5.7 5.7", "M8 10.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"),
+    "eye": ("M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z", "M8.8 12a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0"),
+    "agent": ("M5 8h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM12 8V4M9.5 17.5h5",
+              "M7.3 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M13.7 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M10.2 3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"),
+    "vectors": ("M3 2v19h19M3 21L16 8", "M14 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M7 7.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M15.5 15.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"),
+    "picture": ("M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM2.5 18l6-6 5 5 3-3 5 5", "M14.5 8a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0"),
+    "sql": ("M3.5 5v14c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5V5M3.5 12c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5M3.5 5a8.5 3.5 0 1 0 17 0a8.5 3.5 0 1 0-17 0", ""),
+}
+DRAWN = {name: f'<path d="{line}" fill="none" stroke="{{ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+               + (f'<path d="{solid}" fill="{{ink}}"/>' if solid else "") for name, (line, solid) in OUTLINES.items()}
+DRAWN |= {
     ".net": '<mask id="net"><rect width="24" height="24" fill="#fff"/><path transform="translate(1.8 6.4) scale(0.85)" d="' + ICONS["dotnet"] + '" fill="#000" stroke="#000" stroke-width="0.5"/></mask>'
             '<rect width="24" height="24" rx="2" fill="{ink}" mask="url(#net)"/>',
     "c#": '<path d="M12 1.2l9.4 5.4v10.8L12 22.8l-9.4-5.4V6.6z" fill="none" stroke="{ink}" stroke-width="2" stroke-linejoin="round"/>'
           '<path d="M11.3 9.6a3.3 3.3 0 1 0 0 4.8M14.2 8.8v6.4M17 8.8v6.4M12.9 10.9h5.4M12.9 13.1h5.4" fill="none" stroke="{ink}" stroke-width="1.3"/>',
-    "sql": '<path d="M3.5 5v14c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5V5M3.5 12c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5" fill="none" stroke="{ink}" stroke-width="2"/>'
-           '<ellipse cx="12" cy="5" rx="8.5" ry="3.5" fill="none" stroke="{ink}" stroke-width="2"/>',
 }
 
 
