@@ -36,7 +36,7 @@ for (const name of names) {
   }, name);
   writeFileSync(path.join(out, `${name}.json`), JSON.stringify(info));
   await save(name, shot({ t: 0, samples: 3600 }));
-  for (const clip of info.clips) {
+  for (const clip of process.env.STILL ? [] : info.clips) {
     for (let i = 0; i < clip.frames; i++) {
       const t = clip.loop ? i / clip.frames : i / (clip.frames - 1);
       await save(`${name}.${clip.name}.${String(i).padStart(2, "0")}`, shot({ t, samples: 900, crop: clip.crop }));

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="194" viewBox="0 0 880 194" role="img" aria-label="PulseStack CDP pipeline: Events, PostgreSQL, Outbox relay, Redpanda, Apache Pinot, Next.js. Results: 41.8x faster: 153.43 ms to 3.67 ms p50; 2.54 ms cached preview, was 144.33 ms; 14.7x smaller: 2.42 GiB to 168 MiB">
+  <style><![CDATA[
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1" y="1" width="878" height="192" rx="10" fill="#0F1113" stroke="#25282D" stroke-width="1"/>
+  <text x="28" y="38" font-size="14"><tspan fill="#F3F2EF" font-weight="700">PulseStack CDP</tspan><tspan fill="#7F848C"> · Data systems</tspan></text>
+  <path d="M34 69h700" stroke="#33373D" stroke-width="1.4"/>
+  <circle cx="34" cy="69" r="4" fill="#0F1113" stroke="#8FB0D3" stroke-width="1.6"/>
+  <text x="28" y="93" font-size="12.5"><tspan fill="#F3F2EF" font-weight="700">Events</tspan></text>
+  <text x="28" y="109" font-size="11"><tspan fill="#7F848C">SDK, webhooks</tspan></text>
+  <circle cx="174" cy="69" r="4" fill="#0F1113" stroke="#8FB0D3" stroke-width="1.6"/>
+  <text x="168" y="93" font-size="12.5"><tspan fill="#F3F2EF" font-weight="700">PostgreSQL</tspan></text>
+  <text x="168" y="109" font-size="11"><tspan fill="#7F848C">partitioned</tspan></text>
+  <circle cx="314" cy="69" r="4" fill="#0F1113" stroke="#8FB0D3" stroke-width="1.6"/>
+  <text x="308" y="93" font-size="12.5"><tspan fill="#F3F2EF" font-weight="700">Outbox relay</tspan></text>
+  <text x="308" y="109" font-size="11"><tspan fill="#7F848C">no dual writes</tspan></text>
+  <circle cx="454" cy="69" r="4" fill="#0F1113" stroke="#8FB0D3" stroke-width="1.6"/>
+  <text x="448" y="93" font-size="12.5"><tspan fill="#F3F2EF" font-weight="700">Redpanda</tspan></text>
+  <text x="448" y="109" font-size="11"><tspan fill="#7F848C">event stream</tspan></text>
+  <circle cx="594" cy="69" r="4" fill="#0F1113" stroke="#8FB0D3" stroke-width="1.6"/>
+  <text x="588" y="93" font-size="12.5"><tspan fill="#F3F2EF" font-weight="700">Apache Pinot</tspan></text>
+  <text x="588" y="109" font-size="11"><tspan fill="#7F848C">real-time OLAP</tspan></text>
+  <circle cx="734" cy="69" r="4" fill="#0F1113" stroke="#8FB0D3" stroke-width="1.6"/>
+  <text x="728" y="93" font-size="12.5"><tspan fill="#F3F2EF" font-weight="700">Next.js</tspan></text>
+  <text x="728" y="109" font-size="11"><tspan fill="#7F848C">live funnels</tspan></text>
+  <path d="M28 126H852" stroke="#33373D"/>
+  <text x="28" y="154" font-size="16"><tspan fill="#8FB0D3" font-weight="700">41.8x</tspan></text>
+  <text x="28" y="171" font-size="11.5"><tspan fill="#A9ADB4">faster: 153.43 ms to 3.67 ms p50</tspan></text>
+  <text x="308" y="154" font-size="16"><tspan fill="#8FB0D3" font-weight="700">2.54 ms</tspan></text>
+  <text x="308" y="171" font-size="11.5"><tspan fill="#A9ADB4">cached preview, was 144.33 ms</tspan></text>
+  <text x="588" y="154" font-size="16"><tspan fill="#8FB0D3" font-weight="700">14.7x</tspan></text>
+  <text x="588" y="171" font-size="11.5"><tspan fill="#A9ADB4">smaller: 2.42 GiB to 168 MiB</tspan></text>
+</svg>

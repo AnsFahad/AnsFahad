@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 
 OUT = Path(__file__).parent / "images"
-CARD = np.array([0x09, 0x0B, 0x0E]) / 255
+CARD = np.array([0x0F, 0x11, 0x13]) / 255
 EXPOSURE = 1.05
 
 
