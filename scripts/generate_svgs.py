@@ -117,16 +117,16 @@ def name(theme):
 # --- the intro and its links -------------------------------------------------
 
 def intro(theme):
-    """Beside the name: the role, what the work is about, and what is open. The fields, the college and
-    the results have their own cards below, so they are not repeated here."""
-    role, status = "AI/ML and backend engineer", "Open to 2027 SWE and AI/ML roles"
-    pitch = ["I build AI systems that respond in real time,", "from the model to the backend around it."]
-    svg = Svg(418, 164, f"{role}. {' '.join(pitch)} {status}.", theme, pad=0)
+    """Beside the name: the role, what the work is about, and what is open. The fields and the results
+    have their own cards below, so they are not repeated here."""
+    role, status = "AI/ML and backend developer", "Open to 2027 SWE and AI/ML roles"
+    pitch = ["Final-year computer science student, NIT Warangal", "I build AI systems that respond in real time"]
+    svg = Svg(418, 164, f"{role}. {'. '.join(pitch)}. {status}.", theme, pad=0)
     c = svg.c
     # No box, so it does not look like one more project. The text runs from the top to the foot of FAHAD.
     svg.text(1, 51, role, 24, "text", bold=True)
     for i, line in enumerate(pitch):
-        svg.text(1, 79 + i * 22, line, 15)
+        svg.text(1, 78 + i * 22, line, 14)
     svg.add(f'<circle class="ping" cx="8" cy="125.5" r="4" fill="{c["open"]}" opacity="0"/><circle cx="8" cy="125.5" r="4" fill="{c["open"]}"/>')
     svg.text(22, 130, status, 14, "text", bold=True)
     svg.css = (".ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; } "
