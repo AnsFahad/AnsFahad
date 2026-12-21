@@ -116,29 +116,23 @@ def name(theme):
 
 # --- the intro and its links -------------------------------------------------
 
-FOCUS = [("eye", "Real-time vision"), ("mic", "Voice AI"), ("sql", "Low-latency data")]
-
-
 def intro(theme):
-    """Beside the name: the role, three fields that light up in turn, and what is open."""
-    role, study, status = "AI/ML and backend engineer", "Computer science at NIT Warangal, class of 2027", "Open to 2027 SWE and AI/ML roles"
-    svg = Svg(418, 164, f"{role}. {', '.join(label for _, label in FOCUS)}. {study}. {status}.", theme)
+    """Beside the name: the role, what the work is about, and what is open. The fields, the college and
+    the results have their own cards below, so they are not repeated here."""
+    role, status = "AI/ML and backend engineer", "Open to 2027 SWE and AI/ML roles"
+    pitch = ["I build AI systems that respond in real time,", "from the model to the backend around it."]
+    svg = Svg(418, 164, f"{role}. {' '.join(pitch)} {status}.", theme)
     c = svg.c
     svg.add(f'<rect x="0.5" y="0.5" width="417" height="163" rx="6" fill="none" stroke="{c["border"]}"/>')
-    svg.text(20, 32, role, 17, "text", bold=True)
-    svg.text(20, 53, study, 12.5)
-    for i, (icon, label) in enumerate(FOCUS):
-        x = 20 + i * 132
-        for look, ink in (("", c["muted"]), (f' class="glow" style="animation-delay:{i * 2}s" opacity="0"', c["accent"])):
-            svg.add(f'<g{look}><g transform="translate({x} 70) scale(0.8333)">{DRAWN[icon].format(ink=ink)}</g></g>')
-        svg.text(x, 110, label, 12.5, "text", bold=True)
-    svg.rule(20, 124, 398)
-    svg.add(f'<circle class="ping" cx="25" cy="143.5" r="4.5" fill="{c["open"]}" opacity="0"/><circle cx="25" cy="143.5" r="4.5" fill="{c["open"]}"/>')
-    svg.text(39, 148, status, 13, "text", bold=True)
-    svg.css = (".glow { animation: glow 6s linear infinite; } @keyframes glow { 0%, 40%, 100% { opacity: 0; } 8%, 30% { opacity: 1; } } "
-               ".ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; } "
+    svg.text(20, 40, role, 20, "text", bold=True)
+    for i, line in enumerate(pitch):
+        svg.text(20, 70 + i * 21, line, 14)
+    svg.rule(20, 115, 398)
+    svg.add(f'<circle class="ping" cx="25" cy="139" r="4.5" fill="{c["open"]}" opacity="0"/><circle cx="25" cy="139" r="4.5" fill="{c["open"]}"/>')
+    svg.text(39, 143.7, status, 13.5, "text", bold=True)
+    svg.css = (".ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; } "
                "@keyframes ping { 0% { opacity: 0.6; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } } "
-               "@media (prefers-reduced-motion: reduce) { .glow, .ping { animation: none; } }")
+               "@media (prefers-reduced-motion: reduce) { .ping { animation: none; } }")
     return svg
 
 
@@ -322,7 +316,7 @@ def flows(theme, small=False):
 
 # Newest first: (year, lane, title, detail, optional line about the work). Lane 0 is the degree. The club branches off to its left, jobs to its right.
 ROLES = [
-    ("Next", 0, "Open to 2027 roles", "SWE or AI/ML"),
+    ("Next", 0, "First full-time role", "Starting in 2027"),
     ("2026", 2, "AVEVA", "AI/ML Intern", "RAG memory scoring, +20% context accuracy"),
     ("2025", 2, "Amazon ML Summer School", "Selected, top 3,000 nationwide"),
     ("2024", 1, "Software Development Club", "Executive Member, ongoing"),
@@ -446,7 +440,6 @@ OUTLINES = {
               "M7.3 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M13.7 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M10.2 3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"),
     "vectors": ("M3 2v19h19M3 21L16 8", "M14 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M7 7.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M15.5 15.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"),
     "picture": ("M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM2.5 18l6-6 5 5 3-3 5 5", "M14.5 8a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0"),
-    "mic": ("M12 2.5A3.5 3.5 0 0 0 8.5 6v5.5a3.5 3.5 0 0 0 7 0V6A3.5 3.5 0 0 0 12 2.5zM5 11.5a7 7 0 0 0 14 0M12 18.5v3M8.5 21.5h7", ""),
     "mail": ("M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2zM2.5 6.5L12 13l9.5-6.5", ""),
     "sql": ("M3.5 5v14c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5V5M3.5 12c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5M3.5 5a8.5 3.5 0 1 0 17 0a8.5 3.5 0 1 0-17 0", ""),
 }
