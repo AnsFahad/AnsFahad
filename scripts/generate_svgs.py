@@ -27,6 +27,8 @@ BUDGET = 0.60  # worst-case advance in em, for overflow checks
 THEMES = {
     "dark": dict(text="#F0F6FC", muted="#9198A1", border="#3D444D", accent="#6CA4E8", rest="#626C78"),
     "light": dict(text="#1F2328", muted="#59636E", border="#D1D9E0", accent="#2C6CB8", rest="#8C96A2"),
+    # Readable on both backgrounds, for the one picture that is chosen by screen width.
+    "any": dict(text="#6E7781", muted="#6E7781", border="#6E778180", accent="#2F7AD9", rest="#6E7781"),
 }
 
 
@@ -174,50 +176,44 @@ def card(key, theme):
 
 # --- how each project works -------------------------------------------------
 
-# name, the idea in one line, the steps, which step makes the difference, and where the card leads
-FLOWS = {
-    "qwerty": ("QWERTY", "The video loop never waits for the slow model",
-               [("Video", "file or stream"), ("YOLO-World", "finds objects"), ("ByteTrack", "follows them"),
-                ("Depth", "distance in metres"), ("Fast rules", "run on every frame"), ("VLM check", "optional, runs alongside")],
-               4, "Accuracy and limits"),
-    "aura": ("Aura", "It starts talking before the answer is done",
-             [("Microphone", "16 kHz audio"), ("Silero VAD", "hears you every 32 ms"), ("Deepgram", "speech to text"),
-              ("Llama 3", "writes the answer"), ("Clause buffer", "sends each phrase early"), ("Cartesia", "text to speech")],
-             4, "How it gets under 500 ms"),
-    "pulsestack": ("PulseStack CDP", "Queries read only the months they need",
-                   [("Events", "SDK and webhooks"), ("PostgreSQL", "partitioned by month"), ("Outbox relay", "no lost updates"),
-                    ("Redpanda", "event stream"), ("Apache Pinot", "real-time analytics"), ("Next.js", "live dashboard")],
-                   1, "Benchmark report"),
-    "autoquest": ("AutoQuest", "Every path is checked before the motors move",
-                  [("Quest VR", "record by hand"), ("Unity", "randomized scenes"), ("SmolVLA", "LoRA fine-tuning"),
-                   ("ONNX Runtime", "fast inference"), ("Safety filter", "jerk, bounds, grasp"), ("ESP32", "UDP at 30 FPS")],
-                  4, "Test results"),
-}
+# The steps of each project, and which one makes the difference.
+FLOWS = [
+    ("QWERTY", ["Video", "YOLO-World", "ByteTrack", "Depth", "Fast rules", "VLM check"], 4),
+    ("Aura", ["Microphone", "Silero VAD", "Deepgram", "Llama 3", "Clause buffer", "Cartesia"], 4),
+    ("PulseStack", ["Events", "PostgreSQL", "Outbox relay", "Redpanda", "Apache Pinot", "Next.js"], 1),
+    ("AutoQuest", ["Quest VR", "Unity", "SmolVLA", "ONNX Runtime", "Safety filter", "ESP32"], 4),
+]
 
 
-def flow(key, theme):
-    """A pipeline from top to bottom. A point of light runs down it."""
-    title, idea, steps, star, source = FLOWS[key]
-    svg = Svg(418, 316, f"{title}: {idea}. " + ", then ".join(f"{step} ({note})" for step, note in steps) + ".", theme)
-    c, x, top, gap = svg.c, 30, 100, 31
-    end = top + gap * (len(steps) - 1)
-    svg.add(f'<rect x="0.5" y="0.5" width="417" height="315" rx="6" fill="none" stroke="{c["border"]}"/>')
-    svg.text(20, 34, title, 17, "text", bold=True)
-    svg.text(20, 58, idea, 13.5)
-    svg.add(f'<path d="M{x} {top}V{end}" stroke="{c["rest"]}" stroke-width="2"/>')
-    svg.add(f'<circle class="run" cx="{x}" cy="{top}" r="3.5" fill="{c["accent"]}" opacity="0"/>')
-    svg.css = (f".run {{ animation: run 4s linear infinite; }} @keyframes run {{ 0% {{ opacity: 1; }} 80% {{ opacity: 1; transform: translateY({end - top}px); }} "
-               f"90%, 100% {{ opacity: 0; transform: translateY({end - top}px); }} }} @media (prefers-reduced-motion: reduce) {{ .run {{ animation: none; }} }}")
-    for i, (step, note) in enumerate(steps):
-        y, hot = top + i * gap, i == star
-        if hot:
-            svg.add(f'<circle cx="{x}" cy="{y}" r="9.5" fill="none" stroke="{c["accent"]}" stroke-width="1.5"/>')
-        svg.add(f'<circle cx="{x}" cy="{y}" r="5" fill="{c["accent" if hot else "rest"]}"/>')
-        svg.text(54, y + 5, step, 14, "accent" if hot else "text", bold=True)
-        svg.text(398, y + 5, note, 12.5, "text" if hot else "muted", anchor="end")
-    svg.rule(20, end + 23, 398)
-    svg.text(20, end + 46, source, 13, "accent", bold=True)
-    svg.add(f'<path d="M389 {end + 46}l8-8m-6.5 0h6.5v6.5" fill="none" stroke="{c["accent"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>')
+def flows(theme, small=False):
+    """One line per project, with the steps in columns. A light runs along each line.
+    The small version is for phones: it wraps the steps and has room for larger type."""
+    width, head, row = (418, 44, 88) if small else (840, 44, 46)
+    height = head + row * len(FLOWS)
+    svg = Svg(width, height, "How each project works. " + " ".join(f"{name}: {', '.join(steps)}." for name, steps, _ in FLOWS), theme)
+    c = svg.c
+    svg.add(f'<clipPath id="in"><rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="5.5"/></clipPath>')
+    svg.text(20, 27, "From input to output", 12.5)
+    svg.text(width - 20, 27, "Blue: the key step", 12.5, "accent", anchor="end")
+    for n, (name, steps, star) in enumerate(FLOWS):
+        y = head + n * row
+        svg.add(f'<path d="M0 {y}H{width}" stroke="{c["border"]}"/>')
+        svg.add(f'<g clip-path="url(#in)"><path class="run" style="animation-delay:{num(n * 0.5)}s" d="M-90 {y}h90" stroke="{c["accent"]}" stroke-width="2"/></g>')
+        svg.text(20, y + (26 if small else 28), name, 15 if small else 14, "text", bold=True)
+        for i, step in enumerate(steps):
+            if small:
+                x, base = 20 + i % 3 * 129, y + 49 + i // 3 * 23
+            else:
+                x, base = 134 + i * 116, y + 28
+            if i:
+                at = x - 13 if i % 3 or not small else x
+                x += 13 if small and i % 3 == 0 else 0
+                svg.add(f'<path d="M{at} {base - 8}l3.5 3.5-3.5 3.5" fill="none" stroke="{c["rest"]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>')
+            hot = i == star
+            svg.text(x, base, step, 13 if small else 12.5, "accent" if hot else "muted" if small else "text", bold=hot)
+    svg.add(f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="6" fill="none" stroke="{c["border"]}"/>')
+    svg.css = (f".run {{ animation: run 5s ease-in-out infinite; }} @keyframes run {{ 60%, 100% {{ transform: translateX({width + 90}px); }} }} "
+               "@media (prefers-reduced-motion: reduce) { .run { animation: none; } }")
     return svg
 
 
@@ -325,15 +321,17 @@ def stack(key, theme):
 
 
 BUILDERS = {}
-for _theme in THEMES:
+for _theme in ("dark", "light"):
     BUILDERS[f"name-{_theme}"] = lambda t=_theme: name(t)
     BUILDERS[f"experience-{_theme}"] = lambda t=_theme: experience(t)
     BUILDERS[f"stack-ai-{_theme}"] = lambda t=_theme: stack("ai", t)
     BUILDERS[f"stack-backend-{_theme}"] = lambda t=_theme: stack("backend", t)
+    BUILDERS[f"flows-{_theme}"] = lambda t=_theme: flows(t)
     BUILDERS[f"honors-{_theme}"] = lambda t=_theme: honors(t)
     for _key in PROJECTS:
-        BUILDERS[f"flow-{_key}-{_theme}"] = lambda k=_key, t=_theme: flow(k, t)
         BUILDERS[f"{_key}-{_theme}"] = lambda k=_key, t=_theme: card(k, t)
+
+BUILDERS["flows-small"] = lambda: flows("any", small=True)
 
 
 # --- local preview ----------------------------------------------------------
@@ -370,7 +368,7 @@ PREVIEW = """<!DOCTYPE html>
   const root = document.documentElement, button = document.querySelector("body > button");
   const show = (theme) => {
     root.dataset.theme = theme;
-    document.querySelectorAll("source").forEach((s) => { s.media = theme === "dark" ? "all" : "not all"; });
+    document.querySelectorAll('source[srcset*="-dark"]').forEach((s) => { s.media = theme === "dark" ? "all" : "not all"; });
     button.textContent = theme === "dark" ? "Switch to GitHub Light" : "Switch to GitHub Dark";
   };
   button.onclick = () => show(root.dataset.theme === "dark" ? "light" : "dark");
