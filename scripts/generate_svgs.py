@@ -6,7 +6,7 @@
 Writes assets/*.svg and _preview.html. Numbers on the project cards come from
 the READMEs of the linked repositories: change them there first, then here.
 
-Most of the profile is plain Markdown. Only the name and the cards are images. Each has a dark and a light version, which the README picks with
+Most of the profile is plain Markdown. Only the name, the link buttons and the cards are images. Each has a dark and a light version, which the README picks with
 <picture>, in GitHub's own text and border colors. They are drawn at their real
 size, so the text inside is as large as the text around it.
 
@@ -25,8 +25,8 @@ SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, A
 BUDGET = 0.60  # worst-case advance in em, for overflow checks
 
 THEMES = {
-    "dark": dict(text="#F0F6FC", muted="#9198A1", border="#3D444D", accent="#6CA4E8", rest="#626C78", on="#0D1117"),
-    "light": dict(text="#1F2328", muted="#59636E", border="#D1D9E0", accent="#2C6CB8", rest="#8C96A2", on="#FFFFFF"),
+    "dark": dict(text="#F0F6FC", muted="#9198A1", border="#3D444D", accent="#6CA4E8", rest="#626C78", on="#0D1117", open="#3FB950"),
+    "light": dict(text="#1F2328", muted="#59636E", border="#D1D9E0", accent="#2C6CB8", rest="#8C96A2", on="#FFFFFF", open="#1A7F37"),
     # Readable on both backgrounds, for the one picture that is chosen by screen width.
     "any": dict(text="#768390", muted="#768390", border="#6E778180", accent="#2F7AD9", rest="#6E7781", on="#FFFFFF"),
 }
@@ -105,12 +105,55 @@ def name(theme):
         paths.append(path)
         x += w + (0.035 if char == "F" else gap) * height  # the first A tucks under the F
     right = x - gap * height
-    svg = Svg(round(right) + 1, 164, "Abu Fahad Ansari", theme, pad=0)
+    svg = Svg(418, 164, "Abu Fahad Ansari", theme, pad=0)  # as wide as a card, so the columns below line up
     svg.add(f'<path d="{"".join(paths)}" fill="{svg.c["text"]}" fill-rule="evenodd"/>')
     svg.text(1, 14, "ABU", 14, "text", bold=True, pin=46)
     svg.rule(62, 9.5, right)
     svg.text(right, 160, "ANSARI", 14, "text", bold=True, pin=92, anchor="end")
     svg.rule(1, 155.5, right - 108)
+    return svg
+
+
+# --- the intro and its links -------------------------------------------------
+
+FOCUS = [("eye", "Real-time vision"), ("mic", "Voice AI"), ("sql", "Low-latency data")]
+
+
+def intro(theme):
+    """Beside the name: the role, three fields that light up in turn, and what is open."""
+    role, study, status = "AI/ML and backend engineer", "Computer science at NIT Warangal, class of 2027", "Open to 2027 SWE and AI/ML roles"
+    svg = Svg(418, 164, f"{role}. {', '.join(label for _, label in FOCUS)}. {study}. {status}.", theme)
+    c = svg.c
+    svg.add(f'<rect x="0.5" y="0.5" width="417" height="163" rx="6" fill="none" stroke="{c["border"]}"/>')
+    svg.text(20, 32, role, 17, "text", bold=True)
+    svg.text(20, 53, study, 12.5)
+    for i, (icon, label) in enumerate(FOCUS):
+        x = 20 + i * 132
+        for look, ink in (("", c["muted"]), (f' class="glow" style="animation-delay:{i * 2}s" opacity="0"', c["accent"])):
+            svg.add(f'<g{look}><g transform="translate({x} 70) scale(0.8333)">{DRAWN[icon].format(ink=ink)}</g></g>')
+        svg.text(x, 110, label, 12.5, "text", bold=True)
+    svg.rule(20, 124, 398)
+    svg.add(f'<circle class="ping" cx="25" cy="143.5" r="4.5" fill="{c["open"]}" opacity="0"/><circle cx="25" cy="143.5" r="4.5" fill="{c["open"]}"/>')
+    svg.text(39, 148, status, 13, "text", bold=True)
+    svg.css = (".glow { animation: glow 6s linear infinite; } @keyframes glow { 0%, 40%, 100% { opacity: 0; } 8%, 30% { opacity: 1; } } "
+               ".ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; } "
+               "@keyframes ping { 0% { opacity: 0.6; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } } "
+               "@media (prefers-reduced-motion: reduce) { .glow, .ping { animation: none; } }")
+    return svg
+
+
+BUTTONS = {"resume": ("rag", "Resume", 96), "linkedin": ("linkedin", "LinkedIn", 103), "email": ("mail", "Email", 83)}
+
+
+def button(key, theme):
+    """A link drawn as a button. The resume is the main one, so it is solid."""
+    icon, label, width = BUTTONS[key]
+    svg = Svg(width, 36, label, theme, pad=8)
+    main = key == "resume"
+    look = f'fill="{svg.c["accent"]}"' if main else f'fill="none" stroke="{svg.c["border"]}"'
+    svg.add(f'<rect x="0.5" y="0.5" width="{width - 1}" height="35" rx="6" {look}/>')
+    svg.add(f'<g transform="translate(11 10) scale(0.6667)">{DRAWN[icon].format(ink=svg.c["on" if main else "text"])}</g>')
+    svg.text(33, 22.8, label, 13.5, "on" if main else "text", bold=True)
     return svg
 
 
@@ -403,11 +446,14 @@ OUTLINES = {
               "M7.3 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M13.7 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M10.2 3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"),
     "vectors": ("M3 2v19h19M3 21L16 8", "M14 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M7 7.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M15.5 15.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"),
     "picture": ("M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM2.5 18l6-6 5 5 3-3 5 5", "M14.5 8a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0"),
+    "mic": ("M12 2.5A3.5 3.5 0 0 0 8.5 6v5.5a3.5 3.5 0 0 0 7 0V6A3.5 3.5 0 0 0 12 2.5zM5 11.5a7 7 0 0 0 14 0M12 18.5v3M8.5 21.5h7", ""),
+    "mail": ("M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2zM2.5 6.5L12 13l9.5-6.5", ""),
     "sql": ("M3.5 5v14c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5V5M3.5 12c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5M3.5 5a8.5 3.5 0 1 0 17 0a8.5 3.5 0 1 0-17 0", ""),
 }
 DRAWN = {name: f'<path d="{line}" fill="none" stroke="{{ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
                + (f'<path d="{solid}" fill="{{ink}}"/>' if solid else "") for name, (line, solid) in OUTLINES.items()}
 DRAWN |= {
+    "linkedin": '<path d="M4 1.5h16A2.5 2.5 0 0 1 22.5 4v16a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 20V4A2.5 2.5 0 0 1 4 1.5zM5.3 9.6v9h2.8v-9zM5 6.7a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M10.2 9.6v9H13v-4.7c0-1.3.6-2.1 1.7-2.1s1.5.8 1.5 2.1v4.7H19v-5.3c0-2.6-1.3-3.9-3.2-3.9-1.3 0-2.2.6-2.8 1.5V9.6z" fill="{ink}" fill-rule="evenodd"/>',
     ".net": '<mask id="net"><rect width="24" height="24" fill="#fff"/><path transform="translate(1.8 6.4) scale(0.85)" d="' + ICONS["dotnet"] + '" fill="#000" stroke="#000" stroke-width="0.5"/></mask>'
             '<rect width="24" height="24" rx="2" fill="{ink}" mask="url(#net)"/>',
     "c#": '<path d="M12 1.2l9.4 5.4v10.8L12 22.8l-9.4-5.4V6.6z" fill="none" stroke="{ink}" stroke-width="2" stroke-linejoin="round"/>'
@@ -435,6 +481,9 @@ def stack(key, theme):
 BUILDERS = {}
 for _theme in ("dark", "light"):
     BUILDERS[f"name-{_theme}"] = lambda t=_theme: name(t)
+    BUILDERS[f"intro-{_theme}"] = lambda t=_theme: intro(t)
+    for _key in BUTTONS:
+        BUILDERS[f"{_key}-{_theme}"] = lambda k=_key, t=_theme: button(k, t)
     BUILDERS[f"experience-{_theme}"] = lambda t=_theme: experience(t)
     BUILDERS[f"stack-ai-{_theme}"] = lambda t=_theme: stack("ai", t)
     BUILDERS[f"stack-backend-{_theme}"] = lambda t=_theme: stack("backend", t)

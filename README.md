@@ -1,11 +1,9 @@
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg" /><img src="./assets/name-light.svg" width="390" alt="Abu Fahad Ansari" /></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg" /><img src="./assets/name-light.svg" width="418" alt="Abu Fahad Ansari" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intro-dark.svg" /><img src="./assets/intro-light.svg" width="418" alt="AI/ML and backend engineer. I build real-time computer vision, voice AI and low-latency data systems. Computer science at NIT Warangal, class of 2027. Open to 2027 SWE and AI/ML roles." /></picture></p>
 
-<h3>AI/ML and backend engineer</h3>
-
-<p>I build real-time computer vision, voice AI and low-latency data systems.<br />
-Computer science at NIT Warangal, class of 2027. <b>Open to 2027 SWE and AI/ML roles.</b></p>
-
-<p><a href="https://drive.google.com/file/d/1eyxDJopOHC9DsTg4Q47BpZaAvSXJ8CPz/view?usp=drivesdk"><b>Resume</b></a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><b>LinkedIn</b></a> &nbsp;·&nbsp; <a href="mailto:abufahad.sts@gmail.com"><b>Email</b></a></p>
+<p><a href="https://drive.google.com/file/d/1eyxDJopOHC9DsTg4Q47BpZaAvSXJ8CPz/view?usp=drivesdk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/resume-dark.svg" /><img src="./assets/resume-light.svg" width="96" alt="Resume" /></picture></a>
+<a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/linkedin-dark.svg" /><img src="./assets/linkedin-light.svg" width="103" alt="LinkedIn" /></picture></a>
+<a href="mailto:abufahad.sts@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/email-dark.svg" /><img src="./assets/email-light.svg" width="83" alt="Email" /></picture></a></p>
 
 <h3>Projects</h3>
 
