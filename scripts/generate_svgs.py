@@ -178,7 +178,7 @@ def card(key, theme):
 
 # name, what it is, its steps, and which step makes the difference
 FLOWS = [
-    ("QWERTY", "Video search", ["Video", "YOLO-World", "ByteTrack", "Depth", "Fast rules", "VLM check"], 4),
+    ("QWERTY", "Video search", ["Video", "YOLO-World", "ByteTrack", "Fast rules", "VLM check", "Timestamps"], 3),
     ("Aura", "Voice agent", ["Microphone", "Silero VAD", "Deepgram", "Llama 3", "Clause buffer", "Cartesia"], 4),
     ("PulseStack", "Data platform", ["Events", "PostgreSQL", "Outbox relay", "Redpanda", "Apache Pinot", "Dashboard"], 1),
     ("AutoQuest", "Robot arm", ["Quest VR", "Unity", "SmolVLA", "ONNX Runtime", "Safety filter", "ESP32"], 4),
@@ -261,7 +261,8 @@ ROLES = [
 
 
 def experience(theme):
-    """Experience drawn like a git graph."""
+    """Experience drawn like a git graph. A light climbs it from 2023 to what is next: it splits where a
+    branch leaves and carries on where the branch joins again. Without motion the whole graph is lit."""
     svg = Svg(418, 322, "Experience. " + ". ".join(f"{role[0]}: {', '.join(role[2:])}" for role in ROLES) + ".", theme)
     c, lanes = svg.c, (54, 32, 76)
     svg.add(f'<rect x="0.5" y="0.5" width="417" height="321" rx="6" fill="none" stroke="{c["border"]}"/>')
@@ -270,23 +271,60 @@ def experience(theme):
         rows.append(y)
         y += 54 + 19 * (len(role) - 4)  # a role with a line about the work is taller
     main, club, work = lanes
-    line = 'fill="none" stroke-width="2.5" stroke-linecap="round"'
-    ahead = f'{line} stroke-dasharray="0.1 6"'  # dotted: still to come
-    svg.add(f'<path d="M{main} {rows[4]}V69" {line} stroke="{c["rest"]}"/><path d="M{main} 62V50" {ahead} stroke="{c["rest"]}"/>')
-    svg.add(f'<path d="M{main} {rows[3] + 28}C{main} {rows[3] + 12} {club} {rows[3] + 16} {club} {rows[3]}V80" {line} stroke="{c["accent"]}"/>')
-    svg.add(f'<path d="M{club} 73C{club} 56 {main - 18} 56 {main - 9} 49" {ahead} stroke="{c["accent"]}"/>')
+    # One climb takes 9 s: 4 s up, a hold with everything lit, then a fade. Time follows height, so
+    # lights on different lanes reach a join together.
+    at = lambda seconds: f"{num(seconds / 9 * 100)}%"
+    when = lambda y: 0.2 + (rows[4] - y) / (rows[4] - rows[0]) * 4
+    line, rules = 'fill="none" stroke-width="2.5"', []
+
+    def animate(kind, frames):
+        rules.append(f"@keyframes g{len(rules)} {{ {frames} }}")
+        return f'class="{kind}" style="animation-name:g{len(rules) - 1}"'
+
+    def appear(y):
+        return animate("run", f"0%, {at(when(y))} {{ opacity: 0; }} {at(when(y) + 0.25)}, {at(7.8)} {{ opacity: 1; }} {at(8.4)}, 100% {{ opacity: 0; }}")
+
+    def lane(d, low, high, color):
+        """A dim line, and a lit one that draws itself from height `low` up to `high`."""
+        look = animate("run", f"0%, {at(when(low))} {{ opacity: 1; stroke-dashoffset: 1; }} {at(when(high))}, {at(7.8)} {{ opacity: 1; stroke-dashoffset: 0; }} {at(8.4)} {{ opacity: 0; stroke-dashoffset: 0; }} 100% {{ opacity: 0; stroke-dashoffset: 1; }}")
+        dim = "" if color == "rest" else ' stroke-opacity="0.35"'
+        svg.add(f'<path d="{d}" {line} stroke="{c[color]}"{dim}/>')
+        lit.append(f'<path {look} d="{d}" pathLength="1" stroke-dasharray="1 2" {line} stroke="{c["accent"]}"/>')
+
+    def ahead(d, low, color):
+        """Dotted: still to come."""
+        dotted = f'{line} stroke-linecap="round" stroke-dasharray="0.1 6"'
+        dim = "" if color == "rest" else ' stroke-opacity="0.35"'
+        svg.add(f'<path d="{d}" {dotted} stroke="{c[color]}"{dim}/>')
+        lit.append(f'<path {appear(low)} d="{d}" {dotted} stroke="{c["accent"]}"/>')
+
+    lit = []
+    lane(f"M{main} {rows[4]}V69", rows[4], 69, "rest")
+    ahead(f"M{main} 62V50", 69, "rest")
+    lane(f"M{main} {rows[3] + 28}C{main} {rows[3] + 12} {club} {rows[3] + 16} {club} {rows[3]}", rows[3] + 28, rows[3], "accent")
+    lane(f"M{club} {rows[3]}V80", rows[3], 80, "accent")
+    ahead(f"M{club} 73C{club} 56 {main - 18} 56 {main - 9} 49", 76, "accent")
     for y in rows[1:3]:
-        svg.add(f'<path d="M{main} {y + 25}C{main} {y + 10} {work} {y + 15} {work} {y}C{work} {y - 15} {main} {y - 10} {main} {y - 25}" {line} stroke="{c["accent"]}"/>')
-    for (year, lane, title, *details), y in zip(ROLES, rows):
-        x = lanes[lane]
+        lane(f"M{main} {y + 25}C{main} {y + 10} {work} {y + 15} {work} {y}", y + 25, y, "accent")
+        lane(f"M{work} {y}C{work} {y - 15} {main} {y - 10} {main} {y - 25}", y, y - 25, "accent")
+    svg.parts += lit
+    for (year, lane_no, title, *details), y in zip(ROLES, rows):
+        x = lanes[lane_no]
+        # the ring that spreads from a point as the light reaches it
+        ripple = animate("run ripple", f"0%, {at(when(y))} {{ opacity: 0; transform: scale(1); }} {at(when(y) + 0.1)} {{ opacity: 0.8; transform: scale(1); }} {at(when(y) + 0.9)}, 100% {{ opacity: 0; transform: scale(2); }}")
+        svg.add(f'<circle {ripple} cx="{x}" cy="{y}" r="6" fill="none" stroke="{c["accent"]}" stroke-width="1.5" opacity="0"/>')
         if year == "Next":
-            svg.add(f'<circle cx="{x}" cy="{y}" r="6" fill="none" stroke="{c["accent"]}" stroke-width="2.5"/>')
+            svg.add(f'<circle cx="{x}" cy="{y}" r="6" fill="none" stroke="{c["accent"]}" stroke-width="2.5"/>'
+                    f'<circle {appear(y)} cx="{x}" cy="{y}" r="2.5" fill="{c["accent"]}"/>')
         else:
-            svg.add(f'<circle cx="{x}" cy="{y}" r="6" fill="{c["accent" if lane else "rest"]}"/>')
+            svg.add(f'<circle cx="{x}" cy="{y}" r="6" fill="{c["rest"]}"/><circle {appear(y)} cx="{x}" cy="{y}" r="6" fill="{c["accent"]}"/>')
         svg.text(104, y - 1, title, 15, "accent" if year == "Next" else "text", bold=True)
         for i, detail in enumerate(details):
             svg.text(104, y + 18 + i * 19, detail, 12.5 if i == 0 else 12, "muted" if i == 0 else "text")
         svg.text(398, y - 1, year, 12.5, anchor="end")
+    svg.css = " ".join([".run { animation-duration: 9s; animation-timing-function: linear; animation-iteration-count: infinite; }",
+                        ".ripple { transform-box: fill-box; transform-origin: center; }", *rules,
+                        "@media (prefers-reduced-motion: reduce) { .run { animation: none !important; } }"])
     return svg
 
 
