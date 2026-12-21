@@ -1,19 +1,14 @@
 #!/usr/bin/env python3
-"""Generate the FAHAD.OS profile SVGs (stdlib only, deterministic).
+"""Generate the profile SVGs and a local preview (stdlib only, deterministic).
 
     python scripts/generate_svgs.py
 
-Writes assets/*.svg, then wraps README.md in _preview.html for a local check.
-Edit the content in the build_* functions; layout and heights follow from it.
+Writes assets/*.svg and _preview.html. Numbers on the project cards come from
+the READMEs of the linked repositories: change them there first, then here.
 
-Every text run carries an explicit textLength, so columns land on the same
-pixel whether the viewer's font is Consolas, SF Mono or Liberation Mono. A run
-that would cross the right margin raises an error instead of being clipped.
-
-Motion is CSS only, because GitHub shows these files through <img>: no scripts
-and no hover. The markup always describes the finished frame and keyframes only
-say where an element comes from, so a viewer without animation (or with reduced
-motion on) gets the complete card.
+GitHub shows these files through <img>, so there are no scripts, hover states or
+web fonts. The markup is always the finished frame and keyframes only describe
+where an element comes from, so nothing depends on an animation having run.
 """
 from contextlib import contextmanager
 from pathlib import Path
@@ -22,207 +17,130 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
-FONT = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace"
-WHITE, BODY, MUTED = "#ffffff", "#cccccc", "#777777"
+SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+MONO = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
 
-FULL, HALF = 880, 432
-MARGIN = 24        # minimum clear space on the left and right of every line
-BAR = 32           # title bar height
-LINE = 22          # baseline-to-baseline distance
-TOP = BAR + 28     # first baseline
-BOTTOM = 22        # space under the last baseline
-ADVANCE = 0.6      # monospace glyph advance in em: 7.2px at 12px
+CARD, PANEL, BORDER, HAIRLINE = "#090B0E", "#0D1117", "#1F242D", "#1B222C"
+TEXT, BODY, MUTED = "#F8FAFC", "#94A3B8", "#64748B"
+SKY, LIVE = "#38BDF8", "#10B981"
 
-TYPE_AT, TYPE_FOR = 0.1, 0.8    # when a command starts typing, and for how long
-OUTPUT_AT, STAGGER = 0.95, 0.12  # first output row, then the gap between rows
+EDGE = 24                       # minimum clear space at the right of a card
+BUDGET = {SANS: 0.60, MONO: 0.64}  # worst-case advance in em, for overflow checks
+MONO_ADVANCE = 0.6              # advance that textLength pins monospace text to
 
-# class -> its CSS. A file only carries the rules for the classes it uses.
 MOTION = {
-    "typed": """.typed { animation: type 0.8s both; }
-    @keyframes type { from { width: 0; } }""",
-    "fade": """.fade { animation: fade 0.35s ease-out both; }
-    @keyframes fade { from { opacity: 0; } }""",
-    "slide": """.slide { animation: slide 0.3s ease-out both; }
-    @keyframes slide { from { opacity: 0; transform: translateX(-8px); } }""",
-    "flash": """.flash { animation: flash 0.45s ease-out both; }
-    @keyframes flash { 0% { opacity: 0; } 35% { opacity: 0.6; } 100% { opacity: 0; } }""",
-    "px": """.px { animation: pixelWave 4.5s ease-in-out infinite both; }
-    @keyframes pixelWave { 0%, 100% { opacity: 0.54; } 14% { opacity: 1; } 32% { opacity: 0.83; } 55% { opacity: 0.6; } 76% { opacity: 0.78; } }""",
-    "star": """.star { animation: twinkle 3s ease-in-out infinite both; }
-    @keyframes twinkle { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }""",
-    "live": """.live { animation: pulse 1.6s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }""",
+    "px": """.px { animation: pixelWave 4.8s ease-in-out infinite both; }
+    @keyframes pixelWave { 0%, 100% { opacity: 0.6; } 14% { opacity: 1; } 34% { opacity: 0.86; } 58% { opacity: 0.66; } 78% { opacity: 0.82; } }""",
+    "enter": """.enter { animation: enter 0.45s ease-out both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(6px); } }""",
+    "live": """.live { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }""",
     "cursor": """.cursor { animation: blink 1.1s steps(1, end) infinite; }
     @keyframes blink { 50% { opacity: 0; } }""",
+    "lock": """.lock { transform-box: fill-box; transform-origin: center; animation: lock 2.8s ease-in-out infinite; }
+    @keyframes lock { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }""",
+    "scan": """.scan { animation: scan 3.6s ease-in-out infinite alternate; }
+    @keyframes scan { from { transform: translateY(-22px); } to { transform: translateY(22px); } }""",
+    "bar": """.bar { transform-box: fill-box; transform-origin: center; animation: bar 1.3s ease-in-out infinite alternate both; }
+    @keyframes bar { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }""",
+    "halo": """.halo { transform-box: fill-box; transform-origin: center; animation: halo 2.2s ease-out infinite; }
+    @keyframes halo { 0% { transform: scale(0.5); opacity: 0.55; } 100% { transform: scale(1.7); opacity: 0; } }""",
 }
-
-
-def width_of(text, size=12):
-    return len(text) * size * ADVANCE
 
 
 def num(value):
     return f"{value:.2f}".rstrip("0").rstrip(".")
 
 
-class Window:
-    """One terminal window. `left`/`right` inset the frame inside the viewBox."""
+class Svg:
+    """A rounded card on a transparent canvas."""
 
-    def __init__(self, width, title, label, left=0, right=0, beam=None, live=False):
-        """`beam` is (seconds, peak opacity) of the CRT sweep; `live` adds a title dot."""
-        self.width, self.title, self.label = width, title, label
-        self.x0, self.x1 = left, width - right
-        self.start = self.x0 + MARGIN
-        self.limit = self.x1 - MARGIN
-        self.beam, self.live = beam, live
-        self.parts, self.clips = [], []
+    def __init__(self, width, height, label, rx=10, edge=EDGE):
+        self.width, self.height, self.label, self.rx = width, height, label, rx
+        self.limit = width - edge
+        self.parts, self.defs = [], []
+
+    def add(self, markup):
+        self.parts.append(markup)
 
     @contextmanager
-    def enter(self, delay, how="fade"):
-        """Everything drawn inside appears together, `delay` seconds after load."""
-        self.parts.append(f'<g class="{how}" style="animation-delay:{num(delay)}s">')
+    def enter(self, delay):
+        self.add(f'<g class="enter" style="animation-delay:{num(delay)}s">')
         yield
-        self.parts.append("</g>")
+        self.add("</g>")
 
-    def text(self, x, y, text, fill=WHITE, size=12, bold=False, italic=False, extra=""):
-        """Draw one run and return the x where it ends."""
-        length = width_of(text, size)
-        end = x + length
-        if x < self.start - 0.01 or end > self.limit + 0.01:
-            raise ValueError(
-                f"{self.title}: {text!r} spans {x:.1f}-{end:.1f}, "
-                f"allowed {self.start}-{self.limit}"
-            )
-        style = ' font-weight="700"' if bold else ""
-        style += ' font-style="italic"' if italic else ""
-        self.parts.append(
-            f'<text x="{num(x)}" y="{num(y)}" font-size="{size}" fill="{fill}"{style}{extra} '
-            f'textLength="{num(length)}">{escape(text)}</text>'
-        )
-        return end
+    def text(self, x, y, runs, size, fill=BODY, font=SANS, bold=False, anchor="start",
+             limit=None, spacing=0, pin=None):
+        """One line of text. `runs` is a string or [(text, fill, bold), ...].
 
-    def pill(self, x, y, text, pad=6, flash=None):
-        """Solid white pill, black bold text. `x` is the pill's left edge.
-
-        The pill is already pure white, so `flash` (a delay) lights a halo around it.
+        Raises if the line could pass `limit` in the widest fallback font.
         """
-        width = width_of(text) + 2 * pad
-        if flash is not None:
-            self.parts.append(
-                f'<rect class="flash" style="animation-delay:{num(flash)}s" opacity="0" '
-                f'x="{num(x - 3)}" y="{num(y - 15)}" width="{num(width + 6)}" height="22" '
-                f'rx="4" fill="{WHITE}"/>'
-            )
-        self.parts.append(
-            f'<rect x="{num(x)}" y="{num(y - 12)}" width="{num(width)}" height="16" '
-            f'rx="2" fill="{WHITE}"/>'
+        if isinstance(runs, str):
+            runs = [(runs, fill, bold)]
+        length = sum(len(t) for t, _, _ in runs)
+        budget = length * (BUDGET[font] * size + spacing)
+        left = {"start": x, "middle": x - budget / 2, "end": x - budget}[anchor]
+        limit = self.limit if limit is None else limit
+        if left + budget > limit + 0.01 or left < 0:
+            raise ValueError(f"{self.label}: {runs} needs {left:.0f}-{left + budget:.0f}, limit {limit}")
+        attrs = [f'x="{num(x)}" y="{num(y)}" font-size="{num(size)}"']
+        if anchor != "start":
+            attrs.append(f'text-anchor="{anchor}"')
+        if font == MONO:
+            attrs.append('class="mono"')
+            pin = pin or length * (MONO_ADVANCE * size + spacing)
+        if pin:
+            attrs.append(f'textLength="{num(pin)}"')
+        spans = "".join(
+            f'<tspan fill="{f}"{" font-weight=" + chr(34) + "700" + chr(34) if b else ""}>{escape(t)}</tspan>'
+            for t, f, b in runs
         )
-        self.text(x + pad, y, text, fill="#000000", bold=True)
-        return x + width
+        self.add(f'<text {" ".join(attrs)}>{spans}</text>')
 
-    def command(self, y, command, prompt="$", at=TYPE_AT, lasting=TYPE_FOR):
-        """Prompt plus a command that types out, one clip step per character."""
-        x = self.text(self.start, y, prompt, MUTED) + 7.2
-        clip = f"type{len(self.clips)}"
-        self.clips.append(
-            f'<clipPath id="{clip}"><rect class="typed" x="{num(x)}" y="{num(y - 14)}" '
-            f'width="{num(width_of(command))}" height="20" style="animation-delay:{num(at)}s;'
-            f'animation-duration:{num(lasting)}s;'
-            f'animation-timing-function:steps({len(command)},end)"/></clipPath>'
-        )
-        return self.text(x, y, command, WHITE, extra=f' clip-path="url(#{clip})"')
+    def label_text(self, x, y, text, fill=MUTED, size=10, **kw):
+        self.text(x, y, text, size, fill, MONO, bold=True, spacing=1, **kw)
 
-    def cursor(self, y, prompt=">"):
-        end = self.text(self.start, y, prompt, MUTED)
-        self.parts.append(
-            f'<rect class="cursor" x="{num(end + 7.2)}" y="{num(y - 11)}" '
-            f'width="7.2" height="14" fill="{WHITE}"/>'
-        )
+    def panel(self, x, y, w, h, rx=6):
+        self.add(f'<rect x="{num(x)}" y="{num(y)}" width="{num(w)}" height="{num(h)}" rx="{rx}" '
+                 f'fill="{PANEL}" stroke="{HAIRLINE}"/>')
 
-    def star(self, x, y, delay):
-        """Twinkling five-point star in a 12px box. A shape, so no glyph fallback."""
-        points = "6,0 7.6,4.2 12,4.4 8.5,7.2 9.7,11.5 6,9 2.3,11.5 3.5,7.2 0,4.4 4.4,4.2"
-        self.parts.append(
-            f'<polygon class="star" style="animation-delay:{num(delay)}s" '
-            f'transform="translate({num(x)} {num(y - 10.5)})" '
-            f'points="{points}" fill="{WHITE}"/>'
-        )
+    def dot(self, x, y, r=3):
+        self.add(f'<circle class="live" cx="{num(x)}" cy="{num(y)}" r="{r}" fill="{LIVE}"/>')
 
-    def render(self, height):
-        x0, x1, h = self.x0, self.x1, height
-        frame = (
-            f'x="{num(x0 + 0.5)}" y="0.5" width="{num(x1 - x0 - 1)}" '
-            f'height="{num(h - 1)}" rx="10"'
-        )
-        circles = "".join(
-            f'<circle cx="{x0 + cx}" cy="16" r="4.5" fill="none" stroke="#555555"/>'
-            for cx in (20, 36, 52)
-        )
-        middle, title_width = (x0 + x1) / 2, width_of(self.title, 11)
-        if self.live:
-            circles += (
-                f'<circle class="live" cx="{num(middle - title_width / 2 - 10)}" cy="16" '
-                f'r="3" fill="{WHITE}"/>'
-            )
-        # Window body below the title bar, following the rounded bottom corners.
-        inside = (
-            f"M{num(x0)} {BAR}H{num(x1)}V{num(h - 10)}a10 10 0 0 1-10 10"
-            f"H{num(x0 + 10)}a10 10 0 0 1-10-10z"
-        )
-        defs, sweep, rules = list(self.clips), "", []
-        if self.beam:
-            seconds, peak = self.beam
-            defs.append(f'<clipPath id="body"><path d="{inside}"/></clipPath>')
-            defs.append(
-                '<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">'
-                '<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>'
-                f'<stop offset="0.5" stop-color="#ffffff" stop-opacity="{peak}"/>'
-                '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>'
-            )
-            sweep = (
-                f'<g clip-path="url(#body)"><rect class="beam" x="{num(x0)}" y="{BAR - 24}" '
-                f'width="{num(x1 - x0)}" height="24" fill="url(#glow)"/></g>'
-            )
-            rules.append(
-                f".beam {{ animation: sweep {seconds}s linear infinite; }}\n"
-                f"    @keyframes sweep {{ to {{ transform: translateY({num(h - BAR + 24)}px); }} }}"
-            )
+    def arrow(self, x, y, size=8, color=SKY, width=1.6):
+        """North-east arrow, drawn: the character turns into an emoji on some phones."""
+        self.add(f'<path d="M{num(x)} {num(y)}l{size}-{size}m-{num(size * 0.75)} 0h{num(size * 0.75)}'
+                 f'v{num(size * 0.75)}" fill="none" stroke="{color}" stroke-width="{width}" '
+                 f'stroke-linecap="round" stroke-linejoin="round"/>')
+
+    def pills(self, x, y, names):
+        for name in names:
+            w = len(name) * 10 * BUDGET[MONO] + 18
+            self.panel(x, y, w, 22, rx=5)
+            self.text(x + w / 2, y + 14.5, name, 10, BODY, MONO, anchor="middle", limit=x + w - 6)
+            x += w + 8
+
+    def render(self):
+        w, h = self.width, self.height
         body = "\n  ".join(self.parts)
-        drawn = body + circles + "".join(self.clips)
-        rules += [css for name, css in MOTION.items() if f'class="{name}"' in drawn]
-        css = "\n    ".join(rules)
-        extra_defs = "".join(f"\n    {d}" for d in defs)
-        return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{self.width}" height="{num(h)}" viewBox="0 0 {self.width} {num(h)}" role="img" aria-label="{escape(self.label, {'"': "&quot;"})}" font-family="{FONT}">
+        css = [f"text {{ font-family: {SANS}; }}", f".mono {{ font-family: {MONO}; }}"]
+        css += [rule for name, rule in MOTION.items() if f'class="{name}"' in body]
+        frame = f'x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{self.rx}"'
+        defs = "\n  <defs>" + "".join(self.defs) + "</defs>" if self.defs else ""
+        rules = "\n    ".join(css)
+        label = escape(self.label, {'"': "&quot;"})
+        return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">
   <style><![CDATA[
-    {css}
+    {rules}
     @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
-  ]]></style>
-  <defs>
-    <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff"/></pattern>{extra_defs}
-  </defs>
-  <rect {frame} fill="#000000"/>
-  <path d="{inside}" fill="url(#scan)" opacity="0.04"/>
-  {sweep}
-  <path d="M{num(x0 + 1)} {BAR}.5H{num(x1 - 1)}" stroke="#1f1f1f"/>
-  {circles}
-  <text x="{num(middle)}" y="20" font-size="11" fill="#666666" text-anchor="middle" textLength="{num(title_width)}">{escape(self.title)}</text>
+  ]]></style>{defs}
+  <rect {frame} fill="{CARD}" stroke="{BORDER}" stroke-width="1"/>
   {body}
-  <rect {frame} fill="none" stroke="#262626"/>
 </svg>
 """
 
 
-def columns(rows, start, gap=2, pads=None):
-    """Left edge of each column, from the longest cell in the one before it."""
-    pads = pads or {}
-    xs, x = [], start
-    for i in range(len(rows[0])):
-        xs.append(x)
-        x += width_of(max((r[i] for r in rows), key=len)) + pads.get(i, 0) + gap * 7.2
-    return xs
-
-
-# --- header -----------------------------------------------------------------
+# --- hero -------------------------------------------------------------------
 
 GLYPHS = {
     "F": ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
@@ -232,260 +150,301 @@ GLYPHS = {
 }
 
 
-def pixel_word(win, word, x, y, pitch=12, cell=10):
-    """Dot-matrix word: a faint grid, and lit cells that shimmer in a diagonal wave."""
+def wordmark(svg, word, x, y, pitch=5, cell=4):
     rows = ["0".join(GLYPHS[c][r] for c in word) for r in range(7)]
-    cells = [(r, c, bit) for r, row in enumerate(rows) for c, bit in enumerate(row)]
-    grid = "".join(
-        f"M{x + c * pitch} {y + r * pitch}h{cell}v{cell}h-{cell}z" for r, c, bit in cells if bit == "0"
-    )
-    win.parts.append(f'<path d="{grid}" fill="#141414" shape-rendering="crispEdges"/>')
-    lit = "".join(
+    cells = "".join(
         f'<rect class="px" x="{x + c * pitch}" y="{y + r * pitch}" width="{cell}" height="{cell}" '
         f'style="animation-delay:{c * 0.045 + r * 0.06:.3f}s"/>'
-        for r, c, bit in cells if bit == "1"
+        for r, row in enumerate(rows) for c, bit in enumerate(row) if bit == "1"
     )
-    win.parts.append(f'<g fill="{WHITE}" shape-rendering="crispEdges">{lit}</g>')
+    svg.add(f'<g fill="{TEXT}">{cells}</g>')
     return x + len(rows[0]) * pitch
 
 
-def build_header():
-    win = Window(FULL, "fahad@nitw: ~ — FAHAD.OS v2027",
-                 "FAHAD.OS: Abu Fahad Ansari, AI/ML, backend systems, computer vision",
-                 beam=(7, 0.06))
-    y = TOP
-    win.text(win.start, y, "FAHAD.OS v2027 (tty1) · CSE @ NIT Warangal · Warangal, IN", MUTED)
+def hero():
+    svg = Svg(880, 242, "Abu Fahad Ansari. Real-time computer vision, streaming voice AI "
+                        "and low-latency data engines.")
+    svg.defs.append(
+        f'<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">'
+        f'<circle cx="8" cy="8" r="1" fill="{BODY}"/></pattern>'
+    )
+    svg.add('<rect x="1.5" y="1.5" width="877" height="239" rx="9.5" fill="url(#grid)" opacity="0.10"/>')
 
-    hero = y + 24
-    right = pixel_word(win, "FAHAD", win.start, hero) + 40
-    win.text(right, hero + 15, "Abu Fahad Ansari", size=18, bold=True)
-    win.text(right, hero + 39, "AI/ML · backend systems · computer vision")
-    win.text(right, hero + 60, "Python · C++ · C# · SQL · PyTorch", MUTED)
-    win.text(right, hero + 81, '"build from first principles, benchmark everything"', MUTED, italic=True)
+    left, right = 28, 452
+    x = wordmark(svg, "FAHAD", left, 27) + 15
+    svg.add(f'<rect x="{x}" y="32" width="{right - x}" height="24" rx="12" fill="{LIVE}" '
+            f'fill-opacity="0.08" stroke="{LIVE}" stroke-opacity="0.35"/>')
+    svg.dot(x + 14, 44)
+    svg.text(x + 24, 47.5, "ONLINE · NITW CSE '27 · EX-AVEVA AI/ML", 9.5, TEXT, MONO, limit=right - 5)
 
-    y = hero + 84 + 34
-    win.command(y, "booting...", ">", at=0.05, lasting=0.45)
-    rows = [
-        ("OK", "mounted", "dashcam crash & 3D depth pipeline", "QWERTY", "YOLO-World + ByteTrack + monocular depth"),
-        ("OK", "streaming", "low-latency voice AI agent", "Aura", "Silero VAD · 100 concurrent sessions"),
-        ("OK", "indexed", "hybrid OLTP/OLAP audience CDP", "PulseStack", "2.54 ms cache · 11M warehouse rows"),
-        ("OK", "shipped", "industrial AI memory engine", "AVEVA", "6-signal decay scoring · GDPR DAG"),
+    svg.text(left, 100, "Abu Fahad Ansari", 26, TEXT, bold=True, limit=right)
+    svg.text(left, 124, "Building real-time computer vision,", 13, limit=right)
+    svg.text(left, 143, "streaming voice AI, and low-latency data engines.", 13, limit=right)
+
+    for i, (value, label) in enumerate([
+        ("2.54 ms", "Redis Cache p50"),
+        ("100", "Voice Sessions"),
+        ("AIR 2,415", "JEE Main (0.2%)"),
+    ]):
+        x = left + i * 145
+        svg.panel(x, 162, 134, 54)
+        svg.text(x + 13, 185, value, 17, SKY, MONO, bold=True, limit=x + 128)
+        svg.text(x + 13, 203, label, 10, MUTED, MONO, limit=x + 128)
+
+    svg.panel(474, 26, 378, 190, rx=8)
+    svg.label_text(488, 47, "ACTIVE SYSTEMS")
+    svg.text(838, 47, "TELEMETRY v2.27", 10, MUTED, MONO, anchor="end")
+    for i, (name, what) in enumerate([
+        ("QWERTY", "Dashcam CV & 3D Depth"),
+        ("Aura", "Streaming Voice AI · 100 sessions"),
+        ("PulseStack", "OLTP/OLAP · 11M rows"),
+        ("AVEVA", "6-Signal Memory Engine"),
+    ]):
+        y = 59 + i * 37
+        with svg.enter(0.25 + i * 0.18):
+            svg.add(f'<rect x="486" y="{y}" width="354" height="31" rx="5" fill="{CARD}" stroke="{HAIRLINE}"/>')
+            svg.text(498, y + 19.5, "[ OK ]", 10.5, LIVE, MONO, bold=True)
+            svg.text(550, y + 19.5, [(name, TEXT, True), (f" — {what}", BODY, False)], 10.5, font=MONO, limit=834)
+    return svg
+
+
+# --- action buttons ---------------------------------------------------------
+
+LINKEDIN = ("M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 "
+            "2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 "
+            "4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 "
+            "4.128zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 "
+            "23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z")
+LINE_ICON = f'fill="none" stroke="{TEXT}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"'
+ICONS = {
+    "linkedin": f'<path transform="translate(14 11) scale(0.5833)" d="{LINKEDIN}" fill="{TEXT}"/>',
+    "email": f'<path d="M14.7 12.7h13.6v10.6H14.7zM15 13.2l6.5 5.6 6.5-5.6" {LINE_ICON}/>',
+    "resume": f'<path d="M16.7 11.2h6l3.6 3.6v10H16.7zM22.4 11.4v3.7h3.7M19 18.4h5M19 21.4h5" {LINE_ICON}/>',
+}
+
+
+def button(width, icon, label):
+    svg = Svg(width, 36, label, rx=8)
+    svg.add(ICONS[icon])
+    svg.text(37, 22.5, label, 12.5, TEXT)
+    svg.arrow(width - 21, 21.5, size=7, color=MUTED, width=1.4)
+    return svg
+
+
+# --- project cards ----------------------------------------------------------
+
+def card_text(svg, y, category, title, title_width, summary, tools, limit=None):
+    """`title_width` is the title's rendered width, pinned so the arrow stays beside it."""
+    svg.label_text(28, y, category, SKY, 10.5)
+    svg.text(28, y + 29, title, 20, TEXT, bold=True, pin=title_width, limit=limit)
+    svg.arrow(28 + title_width + 11, y + 26, size=9)
+    svg.text(28, y + 54, summary[0], 12.5, limit=limit)
+    svg.text(28, y + 73, summary[1], 12.5, limit=limit)
+    svg.pills(28, y + 90, tools)
+
+
+def brackets(x, y, w, h, arm):
+    """Four corner brackets around a box."""
+    return (f"M{x} {y + arm}V{y}H{x + arm}M{x + w - arm} {y}H{x + w}V{y + arm}"
+            f"M{x + w} {y + h - arm}V{y + h}H{x + w - arm}M{x + arm} {y + h}H{x}V{y + h - arm}")
+
+
+def card_qwerty():
+    svg = Svg(880, 164, "QWERTY: find incidents in video from a prompt or a photo. "
+                        "30 FPS at 1080p on a 4 GB laptop GPU.")
+    card_text(svg, 31, "COMPUTER VISION", "QWERTY", 87, [
+        "Finds incidents in video from a plain-English prompt or a reference photo.",
+        "30 FPS at 1080p on a 4 GB laptop GPU, with optional VLM verification.",
+    ], ["YOLO-World", "ByteTrack", "OpenCLIP", "PyTorch"], limit=628)
+
+    svg.panel(640, 20, 212, 124, rx=8)
+    cx, cy = 746, 68
+    line = f'fill="none" stroke="{SKY}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"'
+    car = (f"M{cx - 25} {cy + 15}v-13l6-3 5-12h28l5 12 6 3v13zM{cx - 19} {cy - 1}h38"
+           f"M{cx - 20} {cy + 15}v5h7v-5M{cx + 13} {cy + 15}v5h7v-5M{cx - 20} {cy + 6}h7M{cx + 13} {cy + 6}h7")
+    svg.add(f'<path d="{car}" fill="none" stroke="{BODY}" stroke-width="1.4" stroke-linejoin="round"/>')
+    svg.add(f'<path d="M656 {cy}h34M{cx + 56} {cy}h34M{cx} 26v6M{cx} 104v6" {line} opacity="0.45"/>')
+    svg.add(f'<path class="scan" d="M{cx - 38} {cy}h76" {line} opacity="0.7"/>')
+    svg.add(f'<path class="lock" d="{brackets(cx - 42, cy - 30, 84, 60, 12)}" {line}/>')
+    svg.text(654, 134, "30 FPS · 1080p", 9.5, BODY, MONO)
+    svg.text(838, 134, "25 ms p50", 9.5, SKY, MONO, anchor="end")
+    return svg
+
+
+def card_aura():
+    svg = Svg(432, 182, "Aura: streaming voice agent with real-time barge-in")
+    card_text(svg, 41, "VOICE AI", "Aura", 45, [
+        "Streaming voice agent with real-time barge-in.",
+        "Sub-500 ms first audio, 100 concurrent sessions.",
+    ], ["FastAPI", "Deepgram", "Llama 3", "Cartesia"])
+    for i, h in enumerate([14, 26, 38, 46, 34, 24, 12]):
+        x = 330 + i * 12
+        svg.add(f'<path class="bar" style="animation-delay:-{num((i * 0.37) % 1.3)}s" '
+                f'd="M{x} {num(48 - h / 2)}v{h}" fill="none" stroke="{SKY}" stroke-width="1.4" stroke-linecap="round"/>')
+    return svg
+
+
+def card_pulsestack():
+    svg = Svg(432, 182, "PulseStack CDP: real-time customer data platform")
+    card_text(svg, 41, "DATA SYSTEMS", "PulseStack CDP", 150, [
+        "Customer data platform with an 11M-row warehouse.",
+        "3.67 ms SQL over 1M events, 2.54 ms cache (p50).",
+    ], ["PostgreSQL", "Redis", "Apache Pinot", "DuckDB"])
+    svg.add(f'<path d="M312 70h90" stroke="{BORDER}"/>')
+    svg.add(f'<polyline points="312,30 324,34 334,28 346,44 356,40 368,56 380,53 396,61" fill="none" '
+            f'stroke="{SKY}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>')
+    svg.add(f'<circle class="halo" cx="396" cy="61" r="6" fill="{SKY}" opacity="0.25"/>')
+    svg.add(f'<circle cx="396" cy="61" r="2.6" fill="{SKY}"/>')
+    return svg
+
+
+# --- experience, stack, footer ----------------------------------------------
+
+def experience():
+    svg = Svg(880, 224, "Experience, honors and current focus")
+    svg.add(f'<path d="M456 1.5v221" stroke="{BORDER}"/>')
+
+    svg.label_text(28, 35, "EXPERIENCE")
+    jobs = [
+        ("2026", "AVEVA", "AI/ML Intern", "6-signal memory decay engine, GDPR cleanup & DAG dedup"),
+        ("2025", "Amazon MLSS", "ML Summer School Fellow", "Selected top 3,000 nationwide"),
+        ("2024–Present", "SDC NITW", "Executive Member", "Software Development Club, NIT Warangal"),
     ]
-    xs = columns(rows, win.start, gap=2.5, pads={0: 12})
-    y += 2
-    for i, (ok, verb, what, name, metric) in enumerate(rows):
-        y += LINE
-        at = 0.55 + i * 0.22
-        with win.enter(at, "slide"):
-            win.pill(xs[0], y, ok, flash=at + 0.1)
-            win.text(xs[1], y, verb, MUTED)
-            win.text(xs[2], y, what)
-            win.text(xs[3], y, name, bold=True)
-            win.text(xs[4], y, metric, MUTED)
+    svg.add(f'<path d="M34 66v108" stroke="{SKY}" stroke-width="1.4" opacity="0.4"/>')
+    for i, (when, where, role, what) in enumerate(jobs):
+        y = 70 + i * 54
+        with svg.enter(0.15 + i * 0.12):
+            svg.add(f'<circle cx="34" cy="{y - 4}" r="4.5" fill="{CARD}" stroke="{SKY}" stroke-width="1.6"/>')
+            svg.text(54, y, [(where, TEXT, True), (f" · {role}", BODY, False)], 13, limit=346)
+            svg.text(432, y, when, 10.5, MUTED, MONO, anchor="end", limit=432)
+            svg.text(54, y + 19, what, 11.5, limit=432)
 
-    done = 0.55 + len(rows) * 0.22
-    y += 34
-    with win.enter(done):
-        win.command(y, "whoami", ">", at=done + 0.05, lasting=0.25)
-    y += LINE
-    with win.enter(done + 0.35):
-        win.text(win.start, y, "ex-AI/ML Intern @ AVEVA · Amazon MLSS Fellow | "
-                               "seeking: 2027 SWE / AI-ML Engineer roles", BODY)
-    y += LINE + 2
-    with win.enter(done + 0.45):
-        win.cursor(y)
-    return win.render(y + BOTTOM)
-
-
-# --- full-width panels ------------------------------------------------------
-
-def build_projects():
-    win = Window(FULL, "~/projects — ls -l", "Projects", beam=(9, 0.04))
-    rows = [
-        ("QWERTY", "Python · PyTorch · CV", "real-time dashcam crash detection · 3D depth + kinematics"),
-        ("Aura", "Python · Asyncio · WS", "streaming voice agent · Deepgram + Llama 3 + Cartesia TTS"),
-        ("PulseStack-CDP", "FastAPI · Pinot · Snow", "100K users · 2.54 ms cache · 3.67 ms query over 1M rows"),
-    ]
-    rows = [("drwxr-xr-x", *r) for r in rows]
-    xs = columns(rows, win.start, pads={1: 12})
-    y = TOP
-    win.command(y, "ls -l ~/projects")
-    y += 4
-    for i, (perms, name, stack, impact) in enumerate(rows):
-        y += LINE + 2
-        with win.enter(OUTPUT_AT + i * STAGGER):
-            win.text(xs[0], y, perms, MUTED)
-            win.pill(xs[1], y, name)
-            win.text(xs[2], y, stack, BODY)
-            win.text(xs[3], y, impact)
-    y += LINE + 8
-    with win.enter(OUTPUT_AT + len(rows) * STAGGER):
-        win.text(win.start, y, f"total {len(rows)} · all public · github.com/AnsFahad", MUTED)
-    return win.render(y + BOTTOM)
-
-
-def build_career():
-    win = Window(FULL, "career.log", "Career log", beam=(8, 0.04))
-    rows = [
-        ("2026-06 -> 2026-07", "AVEVA", "AI/ML Intern · 6-signal memory scoring, GDPR cleanup & DAG dedup"),
-        ("2025-07 -> 2025-08", "Amazon MLSS", "ML Summer School Fellow · selected top 3,000 nationwide"),
-        ("2024-10 -> present", "SDC NITW", "Executive Member · Software Development Club, NIT Warangal"),
-    ]
-    xs = columns(rows, win.start, gap=3)
-    y = TOP
-    win.command(y, "cat career.log")
-    y += 4
-    for i, (dates, company, role) in enumerate(rows):
-        y += LINE + 2
-        with win.enter(OUTPUT_AT + i * STAGGER):
-            win.text(xs[0], y, dates, MUTED)
-            win.text(xs[1], y, company, bold=True)
-            win.text(xs[2], y, role, BODY)
-    return win.render(y + BOTTOM)
-
-
-def build_stack():
-    win = Window(FULL, "stack.conf", "Tech stack", beam=(10, 0.04))
-    rows = [
-        ("lang", "Python, C/C++, C#, SQL, Java, JavaScript"),
-        ("ml_cv", "PyTorch, TensorFlow, YOLOv11, ZoeDepth, OpenCV, XGBoost, LangChain"),
-        ("backend", "FastAPI, Node.js, .NET, WebSockets, Asyncio, Docker"),
-        ("data", "PostgreSQL, Redis, Apache Pinot, Snowflake, Azure AI Search"),
-        ("tooling", "Pytest, Git, Linux/WSL2, GitHub Actions"),
-    ]
-    xs = columns(rows, win.start, gap=1)
-    y = TOP
-    win.command(y, "cat stack.conf")
-    y += 4
-    for i, (key, items) in enumerate(rows):
-        y += LINE
-        with win.enter(OUTPUT_AT + i * STAGGER):
-            win.text(xs[0], y, key, bold=True)
-            x = win.text(xs[1], y, "= [", MUTED)
-            x = win.text(x + 7.2, y, items, BODY)
-            win.text(x + 7.2, y, "]", MUTED)
-    return win.render(y + BOTTOM)
-
-
-def build_logout():
-    win = Window(FULL, "logout", "Logout", beam=(8, 0.04))
-    y = BAR + 23
-    win.command(y, "exit")
-    message = "Connection to github.com/AnsFahad closed."
-    with win.enter(OUTPUT_AT):
-        win.text(win.limit - width_of(message), y, message, MUTED)
-    return win.render(70)
-
-
-# --- half-width pair --------------------------------------------------------
-# Both panels use the same slot pitch and slot count, so their rows and heights
-# match. The frames are inset on the facing edges, which leaves a gap between
-# them while the <img> tags touch (whitespace there would wrap on phones).
-
-SLOTS, SLOT, INSET = 6, 42, 6
-HALF_HEIGHT = TOP + 26 + (SLOTS - 1) * SLOT + 18 + BOTTOM
-
-
-def build_now():
-    win = Window(HALF, "now.log", "What I am doing now", right=INSET, live=True)
-    rows = [
-        ("[2026-12]", "training", "de-biased dashcam crash models (BADAS-Open)"),
-        ("[2026-12]", "scaling", "PulseStack CDP (Pinot + Snowflake + Next.js)"),
-        ("[2027-01]", "open to", "2027 full-time SWE / AI-ML roles"),
-        ("[2027-05]", "graduating", "B.Tech CSE, NIT Warangal"),
-    ]
-    win.command(TOP, "tail -f now.log")
-    y = TOP + 26
-    for i, (stamp, state, detail) in enumerate(rows):
-        with win.enter(OUTPUT_AT + i * STAGGER):
-            end = win.text(win.start, y, stamp, MUTED)
-            win.text(end + 7.2, y, state, bold=True)
-            win.text(win.start + 14.4, y + 18, detail, BODY)
-        y += SLOT
-    with win.enter(OUTPUT_AT + len(rows) * STAGGER):
-        win.cursor(y)
-    return win.render(HALF_HEIGHT)
-
-
-def build_honors():
-    win = Window(HALF, "honors.txt", "Honors", left=INSET)
-    rows = [
-        ("JEE Main 2023", "AIR 2,415 (top 0.2% of 1.2M+)"),
+    svg.label_text(480, 35, "HONORS & CURRENT FOCUS")
+    star = "0,-5.5 1.5,-1.8 5.4,-1.7 2.3,0.8 3.3,4.6 0,2.4 -3.3,4.6 -2.3,0.8 -5.4,-1.7 -1.5,-1.8"
+    for i, (name, result) in enumerate([
+        ("JEE Main 2023", "AIR 2,415 (Top 0.2% of 1.2M+)"),
         ("JEE Advanced 2023", "AIR 9,684"),
-        ("Amazon MLSS '25", "Top 3,000 nationwide"),
-        ("GS India Hack", "All India Rank 231"),
-        ("HackOn Amazon", "Cleared coding rounds (S5 & S6)"),
+        ("GS India Hackathon", "All India Rank 231"),
+        ("HackOn With Amazon", "Cleared S5 & S6 Coding Rounds"),
         ("IGNITW 2025", "Runner-up"),
-    ]
-    win.command(TOP, "cat honors.txt")
-    y = TOP + 26
-    for i, (name, result) in enumerate(rows):
-        with win.enter(OUTPUT_AT + i * STAGGER):
-            win.star(win.start, y, delay=i * 0.5)
-            win.text(win.start + 20, y, name, bold=True)
-            win.text(win.start + 20, y + 18, result, BODY)
-        y += SLOT
-    return win.render(HALF_HEIGHT)
+    ]):
+        y = 64 + i * 22
+        svg.add(f'<polygon transform="translate(486 {y - 4})" points="{star}" fill="{SKY}"/>')
+        svg.text(500, y, [(name, TEXT, True), (f" · {result}", BODY, False)], 11.5)
+    svg.add(f'<path d="M480 167h372" stroke="{BORDER}"/>')
+    svg.dot(486, 183)
+    svg.text(500, 187, [("NOW", TEXT, True), (" · Training de-biased BADAS-Open crash models", BODY, False)], 11.5)
+    svg.text(500, 204, "NIT Warangal", 11, MUTED)
+    return svg
+
+
+def stack():
+    svg = Svg(880, 166, "Architecture stack")
+    svg.label_text(28, 35, "ARCHITECTURE STACK")
+    for i, (title, lines) in enumerate([
+        ("LANGUAGES", ["Python", "C++ · C#", "SQL", "TypeScript · JavaScript"]),
+        ("AI & VISION", ["PyTorch · ONNX Runtime", "YOLO-World · ByteTrack", "OpenCLIP · OpenCV", "Silero VAD"]),
+        ("BACKEND & REAL-TIME", ["FastAPI · Asyncio", "WebSockets", "Next.js", "Redpanda"]),
+        ("DATA & INFRA", ["PostgreSQL · Redis", "Apache Pinot", "DuckDB · Snowflake", "Docker"]),
+    ]):
+        x = 28 + i * 212
+        if i:
+            svg.add(f'<path d="M{x - 18} 54v90" stroke="{BORDER}"/>')
+        svg.text(x, 63, title, 10, SKY, MONO, bold=True, spacing=0.6, limit=x + 188)
+        for j, line in enumerate(lines):
+            svg.text(x, 85 + j * 19, line, 12.5, TEXT if j == 0 else BODY, limit=x + 188)
+    return svg
+
+
+def footer():
+    svg = Svg(880, 46, "Open to 2027 SWE and AI/ML roles")
+    message = "OPEN TO 2027 SWE / AI-ML ROLES · WARANGAL / HYDERABAD / REMOTE · SYSTEMS ACTIVE"
+    half = len(message) * 10.5 * MONO_ADVANCE / 2
+    svg.dot(440 - half - 14, 23)
+    svg.text(440, 26.5, message, 10.5, BODY, MONO, anchor="middle")
+    svg.add(f'<rect class="cursor" x="{num(440 + half + 8)}" y="16.5" width="7" height="13" fill="{TEXT}"/>')
+    return svg
+
+
+BUILDERS = {
+    "hero": hero,
+    "btn-linkedin": lambda: button(128, "linkedin", "LinkedIn"),
+    "btn-email": lambda: button(108, "email", "Email"),
+    "btn-resume": lambda: button(136, "resume", "Resume PDF"),
+    "card-qwerty": card_qwerty,
+    "card-aura": card_aura,
+    "card-pulsestack": card_pulsestack,
+    "experience": experience,
+    "stack": stack,
+    "footer": footer,
+}
 
 
 # --- local preview ----------------------------------------------------------
 
+GRAPH = "./profile-3d-contrib/profile-customize.svg"
+
 PREVIEW = """<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>README preview</title>
+<title>Profile preview</title>
 <style>
-  body {{ margin: 0; padding: 32px 16px; background: #0d1117; color: #e6edf3;
-         font: 16px/1.5 -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }}
-  main {{ max-width: 896px; margin: 0 auto; }}
-  p {{ margin: 0 0 16px; }}
-  img {{ max-width: 100%; vertical-align: middle; }}
-  a {{ color: #4493f8; }}
-  code {{ padding: .2em .4em; font: 85% ui-monospace, SFMono-Regular, Consolas, monospace;
-          background: #656c7633; border-radius: 6px; }}
-  sub {{ font-size: 75%; }}
-  .missing {{ display: block; padding: 32px; border: 1px dashed #333; color: #777; font-size: 13px; }}
+  html { background: #0d1117; color: #e6edf3; }
+  html[data-theme="light"] { background: #ffffff; color: #1f2328; }
+  body { margin: 0; padding: 16px; font: 16px/1.5 -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+  button { display: block; margin: 0 auto 24px; padding: 6px 14px; font: inherit; font-size: 13px; color: inherit;
+           background: transparent; border: 1px solid #8b949e; border-radius: 6px; cursor: pointer; }
+  main { max-width: 896px; margin: 0 auto; }
+  p { margin: 0 0 16px; }
+  img { max-width: 100%; vertical-align: middle; }
 </style>
+<button type="button">Switch to GitHub Light</button>
 <main>
-{readme}
+{{README}}
 </main>
 <script>
-  for (const img of document.images) {{
-    const flag = () => {{
-      const note = document.createElement("span");
-      note.className = "missing";
-      note.textContent = "Not available yet: " + (img.alt || img.src);
-      img.replaceWith(note);
-    }};
-    if (img.complete && !img.naturalWidth) flag(); else img.onerror = flag;
-  }}
+  const root = document.documentElement, button = document.querySelector("button");
+  button.onclick = () => {
+    const light = root.dataset.theme === "dark";
+    root.dataset.theme = light ? "light" : "dark";
+    button.textContent = light ? "Switch to GitHub Dark" : "Switch to GitHub Light";
+  };
 </script>
 </html>
 """
 
-BUILDERS = {
-    "header": build_header,
-    "projects": build_projects,
-    "career": build_career,
-    "now": build_now,
-    "honors": build_honors,
-    "stack": build_stack,
-    "logout": build_logout,
-}
+
+def placeholder():
+    """Stands in for the 3D graph until the workflow has produced it."""
+    svg = Svg(880, 200, "3D contribution graph placeholder")
+    levels = ["#161B22", "#0C4A6E", "#0284C7", "#38BDF8"]
+    for week in range(26):
+        for day in range(3):
+            level = (week * 7 + day * 5 + week * day) % 4
+            x, y, h = 180 + week * 20 + day * 10, 96 + day * 9 - week * 0.8, 4 + level * 9
+            svg.add(f'<path d="M{x} {num(y - h)}l9 4.5v{h}l-9-4.5zm18 0l-9 4.5v{h}l9-4.5zm-9-4.5l9 4.5-9 4.5-9-4.5z" '
+                    f'fill="{levels[level]}" stroke="{CARD}" stroke-width="0.6"/>')
+    svg.text(440, 158, "3D contribution graph", 13, TEXT, bold=True, anchor="middle")
+    svg.text(440, 177, "Placeholder. The real graph appears after the workflow's first run on main.", 11.5, anchor="middle")
+    return svg.render().replace('width="880" height="200"', 'width="100%"', 1)
+
+
+def write_preview():
+    html = (ROOT / "README.md").read_text(encoding="utf-8")
+    if not (ROOT / GRAPH).exists():
+        start = html.index(f'<img src="{GRAPH}"')
+        html = html[:start] + placeholder() + html[html.index("/>", start) + 2:]
+    (ROOT / "_preview.html").write_text(PREVIEW.replace("{{README}}", html), encoding="utf-8", newline="\n")
 
 
 def main():
     ASSETS.mkdir(exist_ok=True)
     for name, build in BUILDERS.items():
-        path = ASSETS / f"{name}.svg"
-        path.write_text(build(), encoding="utf-8", newline="\n")
-        print(f"wrote {path.relative_to(ROOT).as_posix()}")
-    readme = ROOT / "README.md"
-    if readme.exists():
-        html = PREVIEW.format(readme=readme.read_text(encoding="utf-8"))
-        (ROOT / "_preview.html").write_text(html, encoding="utf-8", newline="\n")
-        print("wrote _preview.html")
+        (ASSETS / f"{name}.svg").write_text(build().render(), encoding="utf-8", newline="\n")
+        print(f"wrote assets/{name}.svg")
+    write_preview()
+    print("wrote _preview.html")
 
 
 if __name__ == "__main__":

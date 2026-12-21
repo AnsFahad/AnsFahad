@@ -1,56 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="196" viewBox="0 0 880 196" role="img" aria-label="Tech stack" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="166" viewBox="0 0 880 166" role="img" aria-label="Architecture stack">
   <style><![CDATA[
-    .beam { animation: sweep 10s linear infinite; }
-    @keyframes sweep { to { transform: translateY(188px); } }
-    .typed { animation: type 0.8s both; }
-    @keyframes type { from { width: 0; } }
-    .fade { animation: fade 0.35s ease-out both; }
-    @keyframes fade { from { opacity: 0; } }
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
-  <defs>
-    <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff"/></pattern>
-    <clipPath id="type0"><rect class="typed" x="38.4" y="46" width="100.8" height="20" style="animation-delay:0.1s;animation-duration:0.8s;animation-timing-function:steps(14,end)"/></clipPath>
-    <clipPath id="body"><path d="M0 32H880V186a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z"/></clipPath>
-    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.04"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-  </defs>
-  <rect x="0.5" y="0.5" width="879" height="195" rx="10" fill="#000000"/>
-  <path d="M0 32H880V186a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z" fill="url(#scan)" opacity="0.04"/>
-  <g clip-path="url(#body)"><rect class="beam" x="0" y="8" width="880" height="24" fill="url(#glow)"/></g>
-  <path d="M1 32.5H879" stroke="#1f1f1f"/>
-  <circle cx="20" cy="16" r="4.5" fill="none" stroke="#555555"/><circle cx="36" cy="16" r="4.5" fill="none" stroke="#555555"/><circle cx="52" cy="16" r="4.5" fill="none" stroke="#555555"/>
-  <text x="440" y="20" font-size="11" fill="#666666" text-anchor="middle" textLength="66">stack.conf</text>
-  <text x="24" y="60" font-size="12" fill="#777777" textLength="7.2">$</text>
-  <text x="38.4" y="60" font-size="12" fill="#ffffff" clip-path="url(#type0)" textLength="100.8">cat stack.conf</text>
-  <g class="fade" style="animation-delay:0.95s">
-  <text x="24" y="86" font-size="12" fill="#ffffff" font-weight="700" textLength="28.8">lang</text>
-  <text x="81.6" y="86" font-size="12" fill="#777777" textLength="21.6">= [</text>
-  <text x="110.4" y="86" font-size="12" fill="#cccccc" textLength="288">Python, C/C++, C#, SQL, Java, JavaScript</text>
-  <text x="405.6" y="86" font-size="12" fill="#777777" textLength="7.2">]</text>
-  </g>
-  <g class="fade" style="animation-delay:1.07s">
-  <text x="24" y="108" font-size="12" fill="#ffffff" font-weight="700" textLength="36">ml_cv</text>
-  <text x="81.6" y="108" font-size="12" fill="#777777" textLength="21.6">= [</text>
-  <text x="110.4" y="108" font-size="12" fill="#cccccc" textLength="475.2">PyTorch, TensorFlow, YOLOv11, ZoeDepth, OpenCV, XGBoost, LangChain</text>
-  <text x="592.8" y="108" font-size="12" fill="#777777" textLength="7.2">]</text>
-  </g>
-  <g class="fade" style="animation-delay:1.19s">
-  <text x="24" y="130" font-size="12" fill="#ffffff" font-weight="700" textLength="50.4">backend</text>
-  <text x="81.6" y="130" font-size="12" fill="#777777" textLength="21.6">= [</text>
-  <text x="110.4" y="130" font-size="12" fill="#cccccc" textLength="367.2">FastAPI, Node.js, .NET, WebSockets, Asyncio, Docker</text>
-  <text x="484.8" y="130" font-size="12" fill="#777777" textLength="7.2">]</text>
-  </g>
-  <g class="fade" style="animation-delay:1.31s">
-  <text x="24" y="152" font-size="12" fill="#ffffff" font-weight="700" textLength="28.8">data</text>
-  <text x="81.6" y="152" font-size="12" fill="#777777" textLength="21.6">= [</text>
-  <text x="110.4" y="152" font-size="12" fill="#cccccc" textLength="424.8">PostgreSQL, Redis, Apache Pinot, Snowflake, Azure AI Search</text>
-  <text x="542.4" y="152" font-size="12" fill="#777777" textLength="7.2">]</text>
-  </g>
-  <g class="fade" style="animation-delay:1.43s">
-  <text x="24" y="174" font-size="12" fill="#ffffff" font-weight="700" textLength="50.4">tooling</text>
-  <text x="81.6" y="174" font-size="12" fill="#777777" textLength="21.6">= [</text>
-  <text x="110.4" y="174" font-size="12" fill="#cccccc" textLength="280.8">Pytest, Git, Linux/WSL2, GitHub Actions</text>
-  <text x="398.4" y="174" font-size="12" fill="#777777" textLength="7.2">]</text>
-  </g>
-  <rect x="0.5" y="0.5" width="879" height="195" rx="10" fill="none" stroke="#262626"/>
+  <rect x="1" y="1" width="878" height="164" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <text x="28" y="35" font-size="10" class="mono" textLength="126"><tspan fill="#64748B" font-weight="700">ARCHITECTURE STACK</tspan></text>
+  <text x="28" y="63" font-size="10" class="mono" textLength="59.4"><tspan fill="#38BDF8" font-weight="700">LANGUAGES</tspan></text>
+  <text x="28" y="85" font-size="12.5"><tspan fill="#F8FAFC">Python</tspan></text>
+  <text x="28" y="104" font-size="12.5"><tspan fill="#94A3B8">C++ · C#</tspan></text>
+  <text x="28" y="123" font-size="12.5"><tspan fill="#94A3B8">SQL</tspan></text>
+  <text x="28" y="142" font-size="12.5"><tspan fill="#94A3B8">TypeScript · JavaScript</tspan></text>
+  <path d="M222 54v90" stroke="#1F242D"/>
+  <text x="240" y="63" font-size="10" class="mono" textLength="72.6"><tspan fill="#38BDF8" font-weight="700">AI &amp; VISION</tspan></text>
+  <text x="240" y="85" font-size="12.5"><tspan fill="#F8FAFC">PyTorch · ONNX Runtime</tspan></text>
+  <text x="240" y="104" font-size="12.5"><tspan fill="#94A3B8">YOLO-World · ByteTrack</tspan></text>
+  <text x="240" y="123" font-size="12.5"><tspan fill="#94A3B8">OpenCLIP · OpenCV</tspan></text>
+  <text x="240" y="142" font-size="12.5"><tspan fill="#94A3B8">Silero VAD</tspan></text>
+  <path d="M434 54v90" stroke="#1F242D"/>
+  <text x="452" y="63" font-size="10" class="mono" textLength="125.4"><tspan fill="#38BDF8" font-weight="700">BACKEND &amp; REAL-TIME</tspan></text>
+  <text x="452" y="85" font-size="12.5"><tspan fill="#F8FAFC">FastAPI · Asyncio</tspan></text>
+  <text x="452" y="104" font-size="12.5"><tspan fill="#94A3B8">WebSockets</tspan></text>
+  <text x="452" y="123" font-size="12.5"><tspan fill="#94A3B8">Next.js</tspan></text>
+  <text x="452" y="142" font-size="12.5"><tspan fill="#94A3B8">Redpanda</tspan></text>
+  <path d="M646 54v90" stroke="#1F242D"/>
+  <text x="664" y="63" font-size="10" class="mono" textLength="79.2"><tspan fill="#38BDF8" font-weight="700">DATA &amp; INFRA</tspan></text>
+  <text x="664" y="85" font-size="12.5"><tspan fill="#F8FAFC">PostgreSQL · Redis</tspan></text>
+  <text x="664" y="104" font-size="12.5"><tspan fill="#94A3B8">Apache Pinot</tspan></text>
+  <text x="664" y="123" font-size="12.5"><tspan fill="#94A3B8">DuckDB · Snowflake</tspan></text>
+  <text x="664" y="142" font-size="12.5"><tspan fill="#94A3B8">Docker</tspan></text>
 </svg>
