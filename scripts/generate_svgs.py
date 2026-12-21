@@ -122,26 +122,33 @@ PROJECTS = {
     "qwerty": dict(
         name="QWERTY", field="Computer vision", about="Find incidents in video by describing them",
         chart="CCTV test, 8 public clips", dots=[("Incidents found", 6, 6, "6 of 6"), ("False alarms", 1, 8, "1")],
-        tools="YOLO-World · ByteTrack · PyTorch"),
+        tools="YOLO-World · ByteTrack · PyTorch",
+        back=["About 30 fps at 1080p on a 4 GB laptop GPU", "Can run with no frame leaving the machine", "Also finds a person or car from a photo"]),
     "aura": dict(
         name="Aura", field="Voice AI", about="A voice agent you can interrupt mid-sentence",
         chart="Time to first audio, approximate", bars=[("Stages in sequence", 1, "3,000 ms"), ("Streamed by clause", 500 / 3000, "<500 ms")],
-        tools="FastAPI · Deepgram · Llama 3 · Cartesia"),
+        tools="FastAPI · Deepgram · Llama 3 · Cartesia",
+        back=["Stops as soon as you start talking", "Listens for speech locally, every 32 ms", "Remembers only the words it actually said"]),
     "pulsestack": dict(
         name="PulseStack CDP", field="Data systems", about="Customer data platform, 11M-row warehouse",
         chart="Audience query, 1M events, p50", bars=[("No indexes", 1, "153.4 ms"), ("Partitioned, indexed", 3.67 / 153.43, "3.67 ms")],
-        tools="PostgreSQL · Redis · Apache Pinot · DuckDB"),
+        tools="PostgreSQL · Redis · Apache Pinot · DuckDB",
+        back=["Stores event history 14.7x smaller", "Scores 11M rows in about one second", "Applies opt-outs in a single transaction"]),
     "autoquest": dict(
         name="AutoQuest", field="Robotics", about="Vision-language-action stack for a robot arm",
         chart="Unsafe paths, CPU test, small fallback policy", bars=[("Raw policy output", 1, "100%"), ("After safety filter", 0, "0%")],
-        tools="SmolVLA · ONNX Runtime · Unity · ESP32"),
+        tools="SmolVLA · ONNX Runtime · Unity · ESP32",
+        back=["Checks each move for jerk, reach and grip", "Streams arm commands 30 times a second", "Python stack runs on a CPU, no robot needed"]),
 }
 
 
 def card(key, theme):
+    """A project card. It turns over by itself, because a README cannot react to a click: the front has
+    the result, the back three highlights. Without motion only the front shows."""
     p = PROJECTS[key]
     rows = p.get("bars") or [(label, value) for label, _, _, value in p["dots"]]
-    svg = Svg(418, 204, f"{p['name']}: {p['about']}. {p['chart']}: " + ", ".join(f"{r[0]} {r[-1]}" for r in rows) + ".", theme)
+    svg = Svg(418, 204, f"{p['name']}: {p['about']}. {p['chart']}: " + ", ".join(f"{r[0]} {r[-1]}" for r in rows) + ". " + ". ".join(p["back"]) + ".", theme)
+    svg.add('<g class="front">')
     svg.add(f'<rect x="0.5" y="0.5" width="417" height="203" rx="6" fill="none" stroke="{svg.c["border"]}"/>')
     svg.text(20, 34, p["name"], 17, "accent", bold=True)
     svg.text(398, 34, p["field"], 12.5, anchor="end")
@@ -171,6 +178,24 @@ def card(key, theme):
         svg.add(f'<path d="M{left} 104v45" stroke="{svg.c["muted"]}"/>')
     svg.rule(20, 163, 398)
     svg.text(20, 185, p["tools"], 12)
+    svg.add('</g><g class="back" opacity="0">')
+    svg.add(f'<rect x="0.5" y="0.5" width="417" height="203" rx="6" fill="none" stroke="{svg.c["border"]}"/>')
+    svg.text(20, 34, p["name"], 17, "accent", bold=True)
+    svg.text(398, 34, "Highlights", 12.5, anchor="end")
+    for i, fact in enumerate(p["back"]):
+        y = 71 + i * 32
+        svg.add(f'<path d="M21 {y - 4.5}l4.5 4.5 8.5-9.5" fill="none" stroke="{svg.c["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+        svg.text(46, y, fact, 13.5, "text")
+    svg.rule(20, 163, 398)
+    svg.text(20, 185, "View the code", 12.5, "accent", bold=True)
+    svg.add(f'<path d="M382 180.5h14m-5-5l5 5-5 5" fill="none" stroke="{svg.c["accent"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    # 14 s: 6.3 s on each side and 0.7 s to turn. The cards turn one after another.
+    edge, flat = "transform: scale(0, 0.94);", "transform: none;"
+    leave, land = "animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);", "animation-timing-function: cubic-bezier(0.1, 0.5, 0.5, 1);"
+    svg.css = (f".front, .back {{ transform-origin: 209px 102px; animation: front 14s {num(list(PROJECTS).index(key) * 0.3)}s infinite; }} .back {{ animation-name: back; }} "
+               f"@keyframes front {{ 0%, 45% {{ opacity: 1; {flat} {leave} }} 47.5% {{ opacity: 1; {edge} }} 47.51%, 97.49% {{ opacity: 0; {edge} }} 97.5% {{ opacity: 1; {edge} {land} }} 100% {{ opacity: 1; {flat} }} }} "
+               f"@keyframes back {{ 0%, 47.49% {{ opacity: 0; {edge} }} 47.5% {{ opacity: 1; {edge} {land} }} 50%, 95% {{ opacity: 1; {flat} {leave} }} 97.5% {{ opacity: 1; {edge} }} 97.51%, 100% {{ opacity: 0; {edge} }} }} "
+               "@media (prefers-reduced-motion: reduce) { .front, .back { animation: none; } }")
     return svg
 
 
@@ -179,9 +204,9 @@ def card(key, theme):
 # name, what it is, its steps, and which step makes the difference
 FLOWS = [
     ("QWERTY", "Video search", ["Video", "YOLO-World", "ByteTrack", "Fast rules", "VLM check", "Timestamps"], 3),
-    ("Aura", "Voice agent", ["Microphone", "Silero VAD", "Deepgram", "Llama 3", "Clause buffer", "Cartesia"], 4),
+    ("Aura", "Voice agent", ["Microphone", "Silero VAD", "Deepgram", "Llama 3", "Clause buffer", "Voice reply"], 4),
     ("PulseStack", "Data platform", ["Events", "PostgreSQL", "Outbox relay", "Redpanda", "Apache Pinot", "Dashboard"], 1),
-    ("AutoQuest", "Robot arm", ["Quest VR", "Unity", "SmolVLA", "ONNX Runtime", "Safety filter", "ESP32"], 4),
+    ("AutoQuest", "Robot arm", ["Quest VR", "Unity", "SmolVLA", "ONNX Runtime", "Safety filter", "Arm moves"], 4),
 ]
 
 

@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="418" height="204" viewBox="0 0 418 204" role="img" aria-label="Aura: A voice agent you can interrupt mid-sentence. Time to first audio, approximate: Stages in sequence 3,000 ms, Streamed by clause &lt;500 ms.">
-  <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; } </style>
+<svg xmlns="http://www.w3.org/2000/svg" width="418" height="204" viewBox="0 0 418 204" role="img" aria-label="Aura: A voice agent you can interrupt mid-sentence. Time to first audio, approximate: Stages in sequence 3,000 ms, Streamed by clause &lt;500 ms. Stops as soon as you start talking. Listens for speech locally, every 32 ms. Remembers only the words it actually said.">
+  <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; } .front, .back { transform-origin: 209px 102px; animation: front 14s 0.3s infinite; } .back { animation-name: back; } @keyframes front { 0%, 45% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); } 47.5% { opacity: 1; transform: scale(0, 0.94); } 47.51%, 97.49% { opacity: 0; transform: scale(0, 0.94); } 97.5% { opacity: 1; transform: scale(0, 0.94); animation-timing-function: cubic-bezier(0.1, 0.5, 0.5, 1); } 100% { opacity: 1; transform: none; } } @keyframes back { 0%, 47.49% { opacity: 0; transform: scale(0, 0.94); } 47.5% { opacity: 1; transform: scale(0, 0.94); animation-timing-function: cubic-bezier(0.1, 0.5, 0.5, 1); } 50%, 95% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); } 97.5% { opacity: 1; transform: scale(0, 0.94); } 97.51%, 100% { opacity: 0; transform: scale(0, 0.94); } } @media (prefers-reduced-motion: reduce) { .front, .back { animation: none; } }</style>
+  <g class="front">
   <rect x="0.5" y="0.5" width="417" height="203" rx="6" fill="none" stroke="#3D444D"/>
   <text x="20" y="34" font-size="17" fill="#6CA4E8" font-weight="600">Aura</text>
   <text x="398" y="34" font-size="12.5" fill="#9198A1" text-anchor="end">Voice AI</text>
@@ -14,4 +15,17 @@
   <path d="M158 104v45" stroke="#9198A1"/>
   <path d="M20 163H398" stroke="#3D444D"/>
   <text x="20" y="185" font-size="12" fill="#9198A1">FastAPI · Deepgram · Llama 3 · Cartesia</text>
+  </g><g class="back" opacity="0">
+  <rect x="0.5" y="0.5" width="417" height="203" rx="6" fill="none" stroke="#3D444D"/>
+  <text x="20" y="34" font-size="17" fill="#6CA4E8" font-weight="600">Aura</text>
+  <text x="398" y="34" font-size="12.5" fill="#9198A1" text-anchor="end">Highlights</text>
+  <path d="M21 66.5l4.5 4.5 8.5-9.5" fill="none" stroke="#6CA4E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="71" font-size="13.5" fill="#F0F6FC">Stops as soon as you start talking</text>
+  <path d="M21 98.5l4.5 4.5 8.5-9.5" fill="none" stroke="#6CA4E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="103" font-size="13.5" fill="#F0F6FC">Listens for speech locally, every 32 ms</text>
+  <path d="M21 130.5l4.5 4.5 8.5-9.5" fill="none" stroke="#6CA4E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="135" font-size="13.5" fill="#F0F6FC">Remembers only the words it actually said</text>
+  <path d="M20 163H398" stroke="#3D444D"/>
+  <text x="20" y="185" font-size="12.5" fill="#6CA4E8" font-weight="600">View the code</text>
+  <path d="M382 180.5h14m-5-5l5 5-5 5" fill="none" stroke="#6CA4E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>
