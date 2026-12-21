@@ -23,14 +23,9 @@ Computer science at NIT Warangal, class of 2027. <b>Open to 2027 SWE and AI/ML r
 <p><b>AutoQuest</b><br />Quest VR → Unity → SmolVLA → ONNX Runtime → safety filter → ESP32<br /><a href="https://github.com/AnsFahad/AutoQuest#2-verified-cpu-benchmark--telemetry">Test results</a> · <a href="https://github.com/AnsFahad/AutoQuest/blob/master/scripts/export_onnx.py">ONNX check</a></p>
 </details>
 
-<h3>Experience</h3>
+<h3>Experience and honors</h3>
 
-<table>
-<tr><td><b>AVEVA</b></td><td>AI/ML Intern</td><td>2026</td></tr>
-<tr><td><b>Amazon ML Summer School</b></td><td>Selected, top 3,000 nationwide</td><td>2025</td></tr>
-<tr><td><b>Software Development Club, NIT Warangal</b></td><td>Executive Member</td><td>Since 2024</td></tr>
-</table>
-
-<p><b>Honors:</b> JEE Main 2023, All India Rank 2,415 of 1.2M+ · JEE Advanced 2023, All India Rank 9,684 · GS India Hackathon, All India Rank 231</p>
+<p><a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/experience-dark.svg" /><img src="./assets/experience-light.svg" width="418" alt="2026: AVEVA, AI/ML Intern. 2025: Amazon ML Summer School, top 3,000 nationwide. Since 2024: Software Development Club, NIT Warangal, Executive Member. NIT Warangal computer science, class of 2027." /></picture></a>
+<a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/honors-dark.svg" /><img src="./assets/honors-light.svg" width="418" alt="All India Ranks: JEE Main 2023 2,415 of 1.2M+, JEE Advanced 2023 9,684, GS India Hackathon 231." /></picture></a></p>
 
 <p><b>Stack:</b> Python, C++, TypeScript, PyTorch, ONNX Runtime, OpenCV, FastAPI, PostgreSQL, Redis, Apache Pinot, Docker</p>

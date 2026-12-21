@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="418" height="304" viewBox="0 0 418 304" role="img" aria-label="Honors. All India Ranks: JEE Main 2023 2,415, JEE Advanced 2023 9,684, GS India Hackathon 231. The JEE Main rank is about 1 in every 500 of 1.2 million candidates.">
+  <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }</style>
+  <rect x="0.5" y="0.5" width="417" height="303" rx="6" fill="none" stroke="#D1D9E0"/>
+  <text x="20" y="34" font-size="17" fill="#2C6CB8" font-weight="600">About 1 in 500</text>
+  <text x="20" y="56" font-size="12.5" fill="#59636E">JEE Main 2023, rank 2,415 of 1.2M+ candidates</text>
+  <pattern id="d" x="20" y="74" width="7.56" height="7.56" patternUnits="userSpaceOnUse"><circle cx="3.78" cy="3.78" r="1.9" fill="#8C96A2" fill-opacity="0.75"/></pattern><rect x="20" y="74" width="378" height="75.6" fill="url(#d)"/>
+  <circle cx="295.94" cy="100.46" r="4.6" fill="#2C6CB8"/><circle cx="295.94" cy="100.46" r="9.5" fill="none" stroke="#2C6CB8" stroke-width="1.5"/>
+  <path d="M20 172H398" stroke="#D1D9E0"/>
+  <text x="398" y="196" font-size="12" fill="#59636E" text-anchor="end">All India Rank</text>
+  <text x="20" y="222" font-size="15" fill="#1F2328" font-weight="600">JEE Main 2023</text>
+  <text x="398" y="222" font-size="15" fill="#1F2328" font-weight="600" text-anchor="end">2,415</text>
+  <text x="20" y="251" font-size="15" fill="#1F2328" font-weight="600">JEE Advanced 2023</text>
+  <text x="398" y="251" font-size="15" fill="#1F2328" font-weight="600" text-anchor="end">9,684</text>
+  <text x="20" y="280" font-size="15" fill="#1F2328" font-weight="600">GS India Hackathon</text>
+  <text x="398" y="280" font-size="15" fill="#1F2328" font-weight="600" text-anchor="end">231</text>
+</svg>

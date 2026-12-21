@@ -6,8 +6,7 @@
 Writes assets/*.svg and _preview.html. Numbers on the project cards come from
 the READMEs of the linked repositories: change them there first, then here.
 
-Most of the profile is plain Markdown. Only the name and the project cards are
-images. Each has a dark and a light version, which the README picks with
+Most of the profile is plain Markdown. Only the name and the cards are images. Each has a dark and a light version, which the README picks with
 <picture>, in GitHub's own text and border colors. They are drawn at their real
 size, so the text inside is as large as the text around it.
 
@@ -171,9 +170,74 @@ def card(key, theme):
     return svg
 
 
+# --- experience and honors --------------------------------------------------
+
+# Newest first: (year, lane, title, detail). Lane 0 is the degree. The club branches off to its left, jobs to its right.
+ROLES = [
+    ("Next", 0, "Open to 2027 roles", "SWE or AI/ML"),
+    ("2026", 2, "AVEVA", "AI/ML Intern, memory decay engine"),
+    ("2025", 2, "Amazon ML Summer School", "Selected, top 3,000 nationwide"),
+    ("2024", 1, "Software Development Club", "Executive Member, ongoing"),
+    ("2023", 0, "NIT Warangal", "Computer science, class of 2027"),
+]
+
+
+def experience(theme):
+    """Experience drawn like a git graph."""
+    svg = Svg(418, 304, "Experience. " + ". ".join(f"{year}: {title}, {detail}" for year, _, title, detail in ROLES) + ".", theme)
+    c, lanes, top, step = svg.c, (54, 32, 76), 44, 54
+    svg.add(f'<rect x="0.5" y="0.5" width="417" height="303" rx="6" fill="none" stroke="{c["border"]}"/>')
+    rows = [top + i * step for i in range(len(ROLES))]
+    main, club, work = lanes
+    line = 'fill="none" stroke-width="2.5" stroke-linecap="round"'
+    ahead = f'{line} stroke-dasharray="0.1 6"'  # dotted: still to come
+    svg.add(f'<path d="M{main} {rows[4]}V71" {line} stroke="{c["rest"]}"/><path d="M{main} 64V52" {ahead} stroke="{c["rest"]}"/>')
+    svg.add(f'<path d="M{main} {rows[3] + 28}C{main} {rows[3] + 12} {club} {rows[3] + 16} {club} {rows[3]}V82" {line} stroke="{c["accent"]}"/>')
+    svg.add(f'<path d="M{club} 75C{club} 58 {main - 18} 58 {main - 9} 51" {ahead} stroke="{c["accent"]}"/>')
+    for y in rows[1:3]:
+        svg.add(f'<path d="M{main} {y + 25}C{main} {y + 10} {work} {y + 15} {work} {y}C{work} {y - 15} {main} {y - 10} {main} {y - 25}" {line} stroke="{c["accent"]}"/>')
+    for (year, lane, title, detail), y in zip(ROLES, rows):
+        x = lanes[lane]
+        if year == "Next":
+            svg.add(f'<circle cx="{x}" cy="{y}" r="6" fill="none" stroke="{c["accent"]}" stroke-width="2.5"/>')
+        else:
+            svg.add(f'<circle cx="{x}" cy="{y}" r="6" fill="{c["accent" if lane else "rest"]}"/>')
+        svg.text(104, y - 1, title, 15, "accent" if year == "Next" else "text", bold=True)
+        svg.text(104, y + 18, detail, 12.5)
+        svg.text(398, y - 1, year, 12.5, anchor="end")
+    return svg
+
+
+HONORS = [("JEE Main 2023", "2,415"), ("JEE Advanced 2023", "9,684"), ("GS India Hackathon", "231")]
+
+
+def honors(theme):
+    """Rank 2,415 of 1.2M+ is about 1 in 500, so: 500 dots, one of them lit."""
+    svg = Svg(418, 304, "Honors. All India Ranks: " + ", ".join(f"{n} {r}" for n, r in HONORS)
+              + ". The JEE Main rank is about 1 in every 500 of 1.2 million candidates.", theme)
+    c, pitch, x0, y0 = svg.c, 7.56, 20, 74
+    svg.add(f'<rect x="0.5" y="0.5" width="417" height="303" rx="6" fill="none" stroke="{c["border"]}"/>')
+    svg.text(20, 34, "About 1 in 500", 17, "accent", bold=True)
+    svg.text(20, 56, "JEE Main 2023, rank 2,415 of 1.2M+ candidates", 12.5)
+    svg.add(f'<pattern id="d" x="{x0}" y="{y0}" width="{pitch}" height="{pitch}" patternUnits="userSpaceOnUse">'
+            f'<circle cx="{pitch / 2}" cy="{pitch / 2}" r="1.9" fill="{c["rest"]}" fill-opacity="0.75"/></pattern>'
+            f'<rect x="{x0}" y="{y0}" width="{num(pitch * 50)}" height="{num(pitch * 10)}" fill="url(#d)"/>')
+    x, y = x0 + pitch * 36.5, y0 + pitch * 3.5
+    svg.add(f'<circle cx="{num(x)}" cy="{num(y)}" r="4.6" fill="{c["accent"]}"/>'
+            f'<circle cx="{num(x)}" cy="{num(y)}" r="9.5" fill="none" stroke="{c["accent"]}" stroke-width="1.5"/>')
+    svg.rule(20, 172, 398)
+    svg.text(398, 196, "All India Rank", 12, anchor="end")
+    for i, (title, rank) in enumerate(HONORS):
+        svg.text(20, 222 + i * 29, title, 15, "text", bold=True)
+        svg.text(398, 222 + i * 29, rank, 15, "text", bold=True, anchor="end")
+    return svg
+
+
 BUILDERS = {}
 for _theme in THEMES:
     BUILDERS[f"name-{_theme}"] = lambda t=_theme: name(t)
+    BUILDERS[f"experience-{_theme}"] = lambda t=_theme: experience(t)
+    BUILDERS[f"honors-{_theme}"] = lambda t=_theme: honors(t)
     for _key in PROJECTS:
         BUILDERS[f"{_key}-{_theme}"] = lambda k=_key, t=_theme: card(k, t)
 
