@@ -180,13 +180,13 @@ def card(key, theme):
 FLOWS = [
     ("QWERTY", "Video search", ["Video", "YOLO-World", "ByteTrack", "Depth", "Fast rules", "VLM check"], 4),
     ("Aura", "Voice agent", ["Microphone", "Silero VAD", "Deepgram", "Llama 3", "Clause buffer", "Cartesia"], 4),
-    ("PulseStack", "Data platform", ["Events", "PostgreSQL", "Outbox relay", "Redpanda", "Apache Pinot", "Next.js"], 1),
+    ("PulseStack", "Data platform", ["Events", "PostgreSQL", "Outbox relay", "Redpanda", "Apache Pinot", "Dashboard"], 1),
     ("AutoQuest", "Robot arm", ["Quest VR", "Unity", "SmolVLA", "ONNX Runtime", "Safety filter", "ESP32"], 4),
 ]
 
 
 def flows(theme, small=False):
-    """A pipeline diagram per project. The links between the steps light up in order.
+    """A pipeline diagram per project. A run flows through it, from the input to the output, then starts again.
     The small version is for phones: it wraps the steps onto two rows."""
     width, head, row = (418, 46, 134) if small else (840, 46, 66)
     w, h, gap = (114, 30, 18) if small else (103, 30, 15)
@@ -215,15 +215,36 @@ def flows(theme, small=False):
             else:  # wrap: down, back to the left, down
                 link = f"M{num(x0 + w / 2)} {num(y0 + h + 1)}v7H{num(x1 + w / 2)}V{num(y1 - 1)}"
             svg.add(f'<path d="{link}" fill="none" stroke="{c["rest"]}" stroke-width="1.5"/>'
-                    f'<path class="lit" style="animation-delay:{num(i * 0.35 + n * 0.2)}s" d="{link}" fill="none" stroke="{c["accent"]}" stroke-width="3" opacity="0"/>')
+                    f'<path class="run l{i} r{n}" d="{link}" pathLength="1" fill="none" stroke="{c["accent"]}" stroke-width="2.5" stroke-dasharray="1 2" opacity="0"/>')
         for i, (step, (x, top)) in enumerate(zip(steps, spots)):
             hot = i == star
             solid = c["accent"] if hot else "#57606A" if small else None  # solid blocks read well on any background
             look = f'fill="{solid}"' if solid else f'fill="{c["rest"]}" fill-opacity="0.12" stroke="{c["border"]}"'
             svg.add(f'<rect x="{num(x)}" y="{num(top)}" width="{w}" height="{h}" rx="6" {look}/>')
+            if hot:  # already solid, so a ring appears around it
+                svg.add(f'<rect class="run ring r{n}" x="{num(x - 3)}" y="{num(top - 3)}" width="{w + 6}" height="{h + 6}" rx="9" fill="none" stroke="{c["accent"]}" stroke-width="1.5" opacity="0"/>')
+            else:
+                svg.add(f'<rect class="run b{i} r{n}" x="{num(x)}" y="{num(top)}" width="{w}" height="{h}" rx="6" fill="{c["accent"]}" fill-opacity="{0.45 if small else 0.28}" stroke="{c["accent"]}" opacity="0"/>')
             svg.text(x + w / 2, top + 19.5, step, 12.5, "on" if solid else "text", bold=hot, anchor="middle")
-    svg.css = (".lit { animation: lit 4s linear infinite; } @keyframes lit { 0%, 18%, 100% { opacity: 0; } 5%, 10% { opacity: 1; } } "
-               "@media (prefers-reduced-motion: reduce) { .lit { animation: none; } }")
+    # One run takes 6.5 s: fill a step, cross the link, fill the next, hold at the output, fade.
+    # The key step sits at a different place in one row, so its ring gets its own timing there.
+    at = lambda seconds: f"{num(seconds / 6.5 * 100)}%"
+    rules, clock, begins = [], 0.2, []
+    for i in range(6):
+        begins.append(clock)
+        rules.append(f"@keyframes b{i} {{ 0%, {at(clock)} {{ opacity: 1; transform: scaleX(0); }} {at(clock + 0.45)}, {at(5.4)} {{ opacity: 1; transform: none; }} {at(6)}, 100% {{ opacity: 0; transform: none; }} }}")
+        clock += 0.45
+        if i < 5:
+            cross = 0.45 if small and i == 2 else 0.2  # the wrap to the second row is longer
+            rules.append(f"@keyframes l{i} {{ 0%, {at(clock)} {{ opacity: 1; stroke-dashoffset: 1; }} {at(clock + cross)}, {at(5.4)} {{ opacity: 1; stroke-dashoffset: 0; }} {at(6)}, 100% {{ opacity: 0; stroke-dashoffset: 0; }} }}")
+            clock += cross
+    for star in sorted({flow[3] for flow in FLOWS}):
+        rules.append(f"@keyframes k{star} {{ 0%, {at(begins[star])} {{ opacity: 0; }} {at(begins[star] + 0.45)}, {at(5.4)} {{ opacity: 1; }} {at(6)}, 100% {{ opacity: 0; }} }}")
+    names = [f".{kind}{i} {{ animation-name: {kind}{i}; }}" for kind, count in (("b", 6), ("l", 5)) for i in range(count)]
+    names += [f".ring.r{n} {{ animation-name: k{flow[3]}; }}" for n, flow in enumerate(FLOWS)]
+    delays = [f".r{n} {{ animation-delay: {num(n * 0.25)}s; }}" for n in range(len(FLOWS))]
+    svg.css = " ".join([".run { animation: 6.5s linear infinite; transform-box: fill-box; transform-origin: left; }", *names, *delays, *rules,
+                        "@media (prefers-reduced-motion: reduce) { .run { animation: none; } }"])
     return svg
 
 
