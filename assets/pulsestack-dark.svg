@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="418" height="204" viewBox="0 0 418 204" role="img" aria-label="PulseStack CDP: Customer data platform, 11M-row warehouse. Audience query, 1M events, p50: No indexes 153.4 ms, Partitioned, indexed 3.67 ms.">
+  <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }</style>
+  <rect x="0.5" y="0.5" width="417" height="203" rx="6" fill="none" stroke="#3D444D"/>
+  <text x="20" y="34" font-size="17" fill="#6CA4E8" font-weight="600">PulseStack CDP</text>
+  <text x="398" y="34" font-size="12.5" fill="#9198A1" text-anchor="end">Data systems</text>
+  <text x="20" y="58" font-size="13.5" fill="#F0F6FC">Customer data platform, 11M-row warehouse</text>
+  <text x="20" y="93" font-size="12" fill="#9198A1">Audience query, 1M events, p50</text>
+  <path d="M158 108h146a4 4 0 0 1 4 4v3a4 4 0 0 1 -4 4h-146z" fill="#626C78"/>
+  <text x="20" y="118" font-size="12.5" fill="#F0F6FC">No indexes</text>
+  <text x="317" y="118" font-size="12.5" fill="#F0F6FC">153.4 ms</text>
+  <path d="M158 133h1.79a1.79 1.79 0 0 1 1.79 1.79v7.41a1.79 1.79 0 0 1 -1.79 1.79h-1.79z" fill="#6CA4E8"/>
+  <text x="20" y="143" font-size="12.5" fill="#F0F6FC">Partitioned, indexed</text>
+  <text x="170.59" y="143" font-size="12.5" fill="#F0F6FC" font-weight="600">3.67 ms</text>
+  <path d="M158 104v45" stroke="#9198A1"/>
+  <path d="M20 163H398" stroke="#3D444D"/>
+  <text x="20" y="185" font-size="12" fill="#9198A1">PostgreSQL · Redis · Apache Pinot · DuckDB</text>
+</svg>

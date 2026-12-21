@@ -1,18 +1,36 @@
-<p align="center"><a href="https://github.com/AnsFahad?tab=repositories"><picture><source media="(max-width: 640px)" srcset="./assets/hero-sm.svg" /><img src="./assets/hero.svg" width="100%" alt="Abu Fahad Ansari, AI/ML and backend engineer. Open to 2027 roles." /></picture></a></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg" /><img src="./assets/name-light.svg" width="390" alt="Abu Fahad Ansari" /></picture></p>
 
-<p align="center"><a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" /></a>&nbsp;&nbsp;<a href="mailto:abufahad.sts@gmail.com"><img src="./assets/btn-email.svg" alt="Email" /></a>&nbsp;&nbsp;<a href="https://drive.google.com/file/d/1eyxDJopOHC9DsTg4Q47BpZaAvSXJ8CPz/view?usp=drivesdk"><img src="./assets/btn-resume.svg" alt="Resume" /></a></p>
+<h3>AI/ML and backend engineer</h3>
 
-<p align="center"><a href="https://github.com/AnsFahad/QWERTY-Autonomous-Vision-Framework"><picture><source media="(max-width: 640px)" srcset="./assets/card-qwerty-sm.svg" /><img src="./assets/card-qwerty.svg" width="49%" alt="QWERTY: find incidents in video by describing them" /></picture></a>&nbsp;<a href="https://github.com/AnsFahad/Aura-Live-Streaming-Voice-Agent"><picture><source media="(max-width: 640px)" srcset="./assets/card-aura-sm.svg" /><img src="./assets/card-aura.svg" width="49%" alt="Aura: a voice agent you can interrupt" /></picture></a></p>
+<p>I build real-time computer vision, voice AI and low-latency data systems.<br />
+Computer science at NIT Warangal, class of 2027. <b>Open to 2027 SWE and AI/ML roles.</b></p>
 
-<p align="center"><a href="https://github.com/AnsFahad/customer-audience-engine"><picture><source media="(max-width: 640px)" srcset="./assets/card-pulsestack-sm.svg" /><img src="./assets/card-pulsestack.svg" width="49%" alt="PulseStack CDP: customer data platform with an 11M-row warehouse" /></picture></a>&nbsp;<a href="https://github.com/AnsFahad/AutoQuest"><picture><source media="(max-width: 640px)" srcset="./assets/card-autoquest-sm.svg" /><img src="./assets/card-autoquest.svg" width="49%" alt="AutoQuest: vision-language-action stack for a 6-DoF arm" /></picture></a></p>
+<p><a href="https://drive.google.com/file/d/1eyxDJopOHC9DsTg4Q47BpZaAvSXJ8CPz/view?usp=drivesdk"><b>Resume</b></a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><b>LinkedIn</b></a> &nbsp;·&nbsp; <a href="mailto:abufahad.sts@gmail.com"><b>Email</b></a></p>
+
+<h3>Projects</h3>
+
+<p><a href="https://github.com/AnsFahad/QWERTY-Autonomous-Vision-Framework"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/qwerty-dark.svg" /><img src="./assets/qwerty-light.svg" width="418" alt="QWERTY: find incidents in video by describing them. CCTV test: 6 of 6 incidents found, 1 false alarm." /></picture></a>
+<a href="https://github.com/AnsFahad/Aura-Live-Streaming-Voice-Agent"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/aura-dark.svg" /><img src="./assets/aura-light.svg" width="418" alt="Aura: a voice agent you can interrupt. First audio in under 500 ms instead of 3,000 ms." /></picture></a>
+<a href="https://github.com/AnsFahad/customer-audience-engine"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pulsestack-dark.svg" /><img src="./assets/pulsestack-light.svg" width="418" alt="PulseStack CDP: customer data platform. Audience query from 153.4 ms to 3.67 ms." /></picture></a>
+<a href="https://github.com/AnsFahad/AutoQuest"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/autoquest-dark.svg" /><img src="./assets/autoquest-light.svg" width="418" alt="AutoQuest: vision-language-action stack for a robot arm. Unsafe paths from 100% to 0% in a CPU test." /></picture></a></p>
 
 <details>
-<summary><b>How these projects work</b> · pipelines and results</summary>
+<summary><b>How they work, with sources</b></summary>
 <br />
-<p><picture><source media="(max-width: 640px)" srcset="./assets/flow-qwerty-sm.svg" /><img src="./assets/flow-qwerty.svg" width="100%" alt="QWERTY pipeline and results" /></picture><br /><a href="https://github.com/AnsFahad/QWERTY-Autonomous-Vision-Framework#presets-and-speed">Speed</a> · <a href="https://github.com/AnsFahad/QWERTY-Autonomous-Vision-Framework#accuracy-and-limitations">Accuracy and limits</a></p>
-<p><picture><source media="(max-width: 640px)" srcset="./assets/flow-aura-sm.svg" /><img src="./assets/flow-aura.svg" width="100%" alt="Aura pipeline and results" /></picture><br /><a href="https://github.com/AnsFahad/Aura-Live-Streaming-Voice-Agent#how-sentence-boundary-buffering-sbb-achieves-500ms-latency">How it gets under 500 ms</a> · <a href="https://github.com/AnsFahad/Aura-Live-Streaming-Voice-Agent/blob/main/scripts/benchmark_concurrency.py">100-session benchmark</a></p>
-<p><picture><source media="(max-width: 640px)" srcset="./assets/flow-pulsestack-sm.svg" /><img src="./assets/flow-pulsestack.svg" width="100%" alt="PulseStack CDP pipeline and results" /></picture><br /><a href="https://github.com/AnsFahad/customer-audience-engine/blob/main/docs/benchmark-report.md">Benchmark report</a> · <a href="https://github.com/AnsFahad/customer-audience-engine#verified-multi-engine-benchmark-results">Results table</a></p>
-<p><picture><source media="(max-width: 640px)" srcset="./assets/flow-autoquest-sm.svg" /><img src="./assets/flow-autoquest.svg" width="100%" alt="AutoQuest pipeline and results" /></picture><br /><a href="https://github.com/AnsFahad/AutoQuest#2-verified-cpu-benchmark--telemetry">Telemetry</a> · <a href="https://github.com/AnsFahad/AutoQuest/blob/master/scripts/export_onnx.py">ONNX check</a></p>
+<p><b>QWERTY</b><br />Video → YOLO-World → ByteTrack → depth → fast rules → optional VLM check<br /><a href="https://github.com/AnsFahad/QWERTY-Autonomous-Vision-Framework#accuracy-and-limitations">Accuracy and limits</a> · <a href="https://github.com/AnsFahad/QWERTY-Autonomous-Vision-Framework#presets-and-speed">Speed</a></p>
+<p><b>Aura</b><br />Microphone → Silero VAD → Deepgram → Llama 3 → clause buffer → Cartesia<br /><a href="https://github.com/AnsFahad/Aura-Live-Streaming-Voice-Agent#how-sentence-boundary-buffering-sbb-achieves-500ms-latency">How it gets under 500 ms</a> · <a href="https://github.com/AnsFahad/Aura-Live-Streaming-Voice-Agent/blob/main/scripts/benchmark_concurrency.py">100-session benchmark</a></p>
+<p><b>PulseStack CDP</b><br />Events → PostgreSQL → outbox relay → Redpanda → Apache Pinot → Next.js<br /><a href="https://github.com/AnsFahad/customer-audience-engine/blob/main/docs/benchmark-report.md">Benchmark report</a> · <a href="https://github.com/AnsFahad/customer-audience-engine#verified-multi-engine-benchmark-results">Results table</a></p>
+<p><b>AutoQuest</b><br />Quest VR → Unity → SmolVLA → ONNX Runtime → safety filter → ESP32<br /><a href="https://github.com/AnsFahad/AutoQuest#2-verified-cpu-benchmark--telemetry">Test results</a> · <a href="https://github.com/AnsFahad/AutoQuest/blob/master/scripts/export_onnx.py">ONNX check</a></p>
 </details>
 
-<p align="center"><a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><picture><source media="(max-width: 640px)" srcset="./assets/background-sm.svg" /><img src="./assets/background.svg" width="100%" alt="Experience, honors and stack" /></picture></a></p>
+<h3>Experience</h3>
+
+<table>
+<tr><td><b>AVEVA</b></td><td>AI/ML Intern</td><td>2026</td></tr>
+<tr><td><b>Amazon ML Summer School</b></td><td>Selected, top 3,000 nationwide</td><td>2025</td></tr>
+<tr><td><b>Software Development Club, NIT Warangal</b></td><td>Executive Member</td><td>Since 2024</td></tr>
+</table>
+
+<p><b>Honors:</b> JEE Main 2023, All India Rank 2,415 of 1.2M+ · JEE Advanced 2023, All India Rank 9,684 · GS India Hackathon, All India Rank 231</p>
+
+<p><b>Stack:</b> Python, C++, TypeScript, PyTorch, ONNX Runtime, OpenCV, FastAPI, PostgreSQL, Redis, Apache Pinot, Docker</p>
