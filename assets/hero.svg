@@ -1,55 +1,305 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="242" viewBox="0 0 880 242" role="img" aria-label="Abu Fahad Ansari. Real-time computer vision, streaming voice AI and low-latency data engines.">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img" aria-label="Abu Fahad Ansari. Real-time computer vision, streaming voice AI and low-latency data engines. An isometric world with one station for each project.">
   <style><![CDATA[
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
-    .px { animation: pixelWave 4.8s ease-in-out infinite both; }
-    @keyframes pixelWave { 0%, 100% { opacity: 0.6; } 14% { opacity: 1; } 34% { opacity: 0.86; } 58% { opacity: 0.66; } 78% { opacity: 0.82; } }
-    .enter { animation: enter 0.45s ease-out both; }
-    @keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+    .voxel { animation: voxel 4.8s ease-in-out infinite both; }
+    @keyframes voxel { 0%, 32%, 100% { transform: translate(0, 0); } 14% { transform: translate(-3px, 3px); } }
+    .enter { animation: enter 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(16px); } }
     .live { animation: pulse 1.8s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .float { animation: float 1.6s ease-in-out infinite alternate; }
+    @keyframes float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
+    .beam { animation: beam 2.6s ease-in-out infinite alternate; }
+    @keyframes beam { from { opacity: 0.12; } to { opacity: 0.42; } }
+    .led { animation: led 1.6s steps(1, end) infinite both; }
+    @keyframes led { 0% { opacity: 1; } 45% { opacity: 0.15; } }
+    .arm { animation: arm 3.2s ease-in-out infinite alternate; }
+    @keyframes arm { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+    .east { animation: east 5s linear infinite both; }
+    @keyframes east { 0% { transform: translate(0, 0); opacity: 0; } 8%, 92% { opacity: 1; } 100% { transform: translate(154.8px, 77.4px); opacity: 0; } }
+    .west { animation: west 5s linear infinite both; }
+    @keyframes west { 0% { transform: translate(0, 0); opacity: 0; } 8%, 92% { opacity: 1; } 100% { transform: translate(-154.8px, 77.4px); opacity: 0; } }
+    .piston { animation: piston 1.1s ease-in-out infinite alternate both; }
+    @keyframes piston { from { transform: translateY(0); } to { transform: translateY(18px); } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
-  <defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#94A3B8"/></pattern></defs>
-  <rect x="1" y="1" width="878" height="240" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
-  <rect x="1.5" y="1.5" width="877" height="239" rx="9.5" fill="url(#grid)" opacity="0.10"/>
-  <g fill="#F8FAFC"><rect class="px" x="28" y="27" width="4" height="4" style="animation-delay:0.000s"/><rect class="px" x="33" y="27" width="4" height="4" style="animation-delay:0.045s"/><rect class="px" x="38" y="27" width="4" height="4" style="animation-delay:0.090s"/><rect class="px" x="43" y="27" width="4" height="4" style="animation-delay:0.135s"/><rect class="px" x="48" y="27" width="4" height="4" style="animation-delay:0.180s"/><rect class="px" x="63" y="27" width="4" height="4" style="animation-delay:0.315s"/><rect class="px" x="68" y="27" width="4" height="4" style="animation-delay:0.360s"/><rect class="px" x="73" y="27" width="4" height="4" style="animation-delay:0.405s"/><rect class="px" x="88" y="27" width="4" height="4" style="animation-delay:0.540s"/><rect class="px" x="108" y="27" width="4" height="4" style="animation-delay:0.720s"/><rect class="px" x="123" y="27" width="4" height="4" style="animation-delay:0.855s"/><rect class="px" x="128" y="27" width="4" height="4" style="animation-delay:0.900s"/><rect class="px" x="133" y="27" width="4" height="4" style="animation-delay:0.945s"/><rect class="px" x="148" y="27" width="4" height="4" style="animation-delay:1.080s"/><rect class="px" x="153" y="27" width="4" height="4" style="animation-delay:1.125s"/><rect class="px" x="158" y="27" width="4" height="4" style="animation-delay:1.170s"/><rect class="px" x="163" y="27" width="4" height="4" style="animation-delay:1.215s"/><rect class="px" x="28" y="32" width="4" height="4" style="animation-delay:0.060s"/><rect class="px" x="58" y="32" width="4" height="4" style="animation-delay:0.330s"/><rect class="px" x="78" y="32" width="4" height="4" style="animation-delay:0.510s"/><rect class="px" x="88" y="32" width="4" height="4" style="animation-delay:0.600s"/><rect class="px" x="108" y="32" width="4" height="4" style="animation-delay:0.780s"/><rect class="px" x="118" y="32" width="4" height="4" style="animation-delay:0.870s"/><rect class="px" x="138" y="32" width="4" height="4" style="animation-delay:1.050s"/><rect class="px" x="148" y="32" width="4" height="4" style="animation-delay:1.140s"/><rect class="px" x="168" y="32" width="4" height="4" style="animation-delay:1.320s"/><rect class="px" x="28" y="37" width="4" height="4" style="animation-delay:0.120s"/><rect class="px" x="58" y="37" width="4" height="4" style="animation-delay:0.390s"/><rect class="px" x="78" y="37" width="4" height="4" style="animation-delay:0.570s"/><rect class="px" x="88" y="37" width="4" height="4" style="animation-delay:0.660s"/><rect class="px" x="108" y="37" width="4" height="4" style="animation-delay:0.840s"/><rect class="px" x="118" y="37" width="4" height="4" style="animation-delay:0.930s"/><rect class="px" x="138" y="37" width="4" height="4" style="animation-delay:1.110s"/><rect class="px" x="148" y="37" width="4" height="4" style="animation-delay:1.200s"/><rect class="px" x="168" y="37" width="4" height="4" style="animation-delay:1.380s"/><rect class="px" x="28" y="42" width="4" height="4" style="animation-delay:0.180s"/><rect class="px" x="33" y="42" width="4" height="4" style="animation-delay:0.225s"/><rect class="px" x="38" y="42" width="4" height="4" style="animation-delay:0.270s"/><rect class="px" x="43" y="42" width="4" height="4" style="animation-delay:0.315s"/><rect class="px" x="58" y="42" width="4" height="4" style="animation-delay:0.450s"/><rect class="px" x="63" y="42" width="4" height="4" style="animation-delay:0.495s"/><rect class="px" x="68" y="42" width="4" height="4" style="animation-delay:0.540s"/><rect class="px" x="73" y="42" width="4" height="4" style="animation-delay:0.585s"/><rect class="px" x="78" y="42" width="4" height="4" style="animation-delay:0.630s"/><rect class="px" x="88" y="42" width="4" height="4" style="animation-delay:0.720s"/><rect class="px" x="93" y="42" width="4" height="4" style="animation-delay:0.765s"/><rect class="px" x="98" y="42" width="4" height="4" style="animation-delay:0.810s"/><rect class="px" x="103" y="42" width="4" height="4" style="animation-delay:0.855s"/><rect class="px" x="108" y="42" width="4" height="4" style="animation-delay:0.900s"/><rect class="px" x="118" y="42" width="4" height="4" style="animation-delay:0.990s"/><rect class="px" x="123" y="42" width="4" height="4" style="animation-delay:1.035s"/><rect class="px" x="128" y="42" width="4" height="4" style="animation-delay:1.080s"/><rect class="px" x="133" y="42" width="4" height="4" style="animation-delay:1.125s"/><rect class="px" x="138" y="42" width="4" height="4" style="animation-delay:1.170s"/><rect class="px" x="148" y="42" width="4" height="4" style="animation-delay:1.260s"/><rect class="px" x="168" y="42" width="4" height="4" style="animation-delay:1.440s"/><rect class="px" x="28" y="47" width="4" height="4" style="animation-delay:0.240s"/><rect class="px" x="58" y="47" width="4" height="4" style="animation-delay:0.510s"/><rect class="px" x="78" y="47" width="4" height="4" style="animation-delay:0.690s"/><rect class="px" x="88" y="47" width="4" height="4" style="animation-delay:0.780s"/><rect class="px" x="108" y="47" width="4" height="4" style="animation-delay:0.960s"/><rect class="px" x="118" y="47" width="4" height="4" style="animation-delay:1.050s"/><rect class="px" x="138" y="47" width="4" height="4" style="animation-delay:1.230s"/><rect class="px" x="148" y="47" width="4" height="4" style="animation-delay:1.320s"/><rect class="px" x="168" y="47" width="4" height="4" style="animation-delay:1.500s"/><rect class="px" x="28" y="52" width="4" height="4" style="animation-delay:0.300s"/><rect class="px" x="58" y="52" width="4" height="4" style="animation-delay:0.570s"/><rect class="px" x="78" y="52" width="4" height="4" style="animation-delay:0.750s"/><rect class="px" x="88" y="52" width="4" height="4" style="animation-delay:0.840s"/><rect class="px" x="108" y="52" width="4" height="4" style="animation-delay:1.020s"/><rect class="px" x="118" y="52" width="4" height="4" style="animation-delay:1.110s"/><rect class="px" x="138" y="52" width="4" height="4" style="animation-delay:1.290s"/><rect class="px" x="148" y="52" width="4" height="4" style="animation-delay:1.380s"/><rect class="px" x="168" y="52" width="4" height="4" style="animation-delay:1.560s"/><rect class="px" x="28" y="57" width="4" height="4" style="animation-delay:0.360s"/><rect class="px" x="58" y="57" width="4" height="4" style="animation-delay:0.630s"/><rect class="px" x="78" y="57" width="4" height="4" style="animation-delay:0.810s"/><rect class="px" x="88" y="57" width="4" height="4" style="animation-delay:0.900s"/><rect class="px" x="108" y="57" width="4" height="4" style="animation-delay:1.080s"/><rect class="px" x="118" y="57" width="4" height="4" style="animation-delay:1.170s"/><rect class="px" x="138" y="57" width="4" height="4" style="animation-delay:1.350s"/><rect class="px" x="148" y="57" width="4" height="4" style="animation-delay:1.440s"/><rect class="px" x="153" y="57" width="4" height="4" style="animation-delay:1.485s"/><rect class="px" x="158" y="57" width="4" height="4" style="animation-delay:1.530s"/><rect class="px" x="163" y="57" width="4" height="4" style="animation-delay:1.575s"/></g>
-  <rect x="188" y="32" width="264" height="24" rx="12" fill="#10B981" fill-opacity="0.08" stroke="#10B981" stroke-opacity="0.35"/>
-  <circle class="live" cx="202" cy="44" r="3" fill="#10B981"/>
-  <text x="212" y="47.5" font-size="9.5" class="mono" textLength="199.5"><tspan fill="#F8FAFC">OPEN TO ROLES · NITW '27 · EX-AVEVA</tspan></text>
-  <text x="28" y="100" font-size="26"><tspan fill="#F8FAFC" font-weight="700">Abu Fahad Ansari</tspan></text>
-  <text x="28" y="124" font-size="13"><tspan fill="#94A3B8">Building real-time computer vision,</tspan></text>
-  <text x="28" y="143" font-size="13"><tspan fill="#94A3B8">streaming voice AI, and low-latency data engines.</tspan></text>
-  <rect x="28" y="162" width="134" height="54" rx="6" fill="#0D1117" stroke="#1B222C"/>
-  <text x="41" y="185" font-size="17" class="mono" textLength="71.4"><tspan fill="#38BDF8" font-weight="700">2.54 ms</tspan></text>
-  <text x="41" y="203" font-size="10" class="mono" textLength="90"><tspan fill="#64748B">Redis Cache p50</tspan></text>
-  <rect x="173" y="162" width="134" height="54" rx="6" fill="#0D1117" stroke="#1B222C"/>
-  <text x="186" y="185" font-size="17" class="mono" textLength="30.6"><tspan fill="#38BDF8" font-weight="700">100</tspan></text>
-  <text x="186" y="203" font-size="10" class="mono" textLength="84"><tspan fill="#64748B">Voice Sessions</tspan></text>
-  <rect x="318" y="162" width="134" height="54" rx="6" fill="#0D1117" stroke="#1B222C"/>
-  <text x="331" y="185" font-size="17" class="mono" textLength="91.8"><tspan fill="#38BDF8" font-weight="700">AIR 2,415</tspan></text>
-  <text x="331" y="203" font-size="10" class="mono" textLength="90"><tspan fill="#64748B">JEE Main (0.2%)</tspan></text>
-  <rect x="474" y="26" width="378" height="190" rx="8" fill="#0D1117" stroke="#1B222C"/>
-  <text x="488" y="47" font-size="10" class="mono" textLength="98"><tspan fill="#64748B" font-weight="700">ACTIVE SYSTEMS</tspan></text>
-  <text x="838" y="47" font-size="10" text-anchor="end" class="mono" textLength="114"><tspan fill="#64748B">github.com/AnsFahad</tspan></text>
-  <g class="enter" style="animation-delay:0.25s">
-  <rect x="486" y="59" width="354" height="31" rx="5" fill="#090B0E" stroke="#1B222C"/>
-  <text x="498" y="78.5" font-size="10.5" class="mono" textLength="37.8"><tspan fill="#10B981" font-weight="700">[ OK ]</tspan></text>
-  <text x="550" y="78.5" font-size="10.5" class="mono" textLength="214.2"><tspan fill="#F8FAFC" font-weight="700">QWERTY</tspan><tspan fill="#94A3B8"> — Prompt-Based Video Search</tspan></text>
+  <defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#94A3B8"/></pattern><g id="voxel"><path d="M0 0l5-5h8l-5 5z" fill="#38BDF8"/><path d="M8 0l5-5v8l-5 5z" fill="#0284C7"/><path d="M0 0h8v8H0z" fill="#F8FAFC"/></g><clipPath id="bar0"><path d="M734.72 108.14V198.14L744.8 203.18L754.88 198.14V108.14z"/></clipPath><clipPath id="bar1"><path d="M748.04 114.8V204.8L758.12 209.84L768.2 204.8V114.8z"/></clipPath><clipPath id="bar2"><path d="M761.36 121.46V211.46L771.44 216.5L781.52 211.46V121.46z"/></clipPath><clipPath id="bar3"><path d="M774.68 128.12V218.12L784.76 223.16L794.84 218.12V128.12z"/></clipPath><clipPath id="bar4"><path d="M788 134.78V224.78L798.08 229.82L808.16 224.78V134.78z"/></clipPath></defs>
+  <rect x="1" y="1" width="878" height="358" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <rect x="1.5" y="1.5" width="877" height="357" rx="9.5" fill="url(#grid)" opacity="0.10"/>
+  <g class="voxel" style="animation-delay:0.360s"><use href="#voxel" x="28" y="100"/></g>
+  <g class="voxel" style="animation-delay:0.630s"><use href="#voxel" x="82" y="100"/></g>
+  <g class="voxel" style="animation-delay:0.810s"><use href="#voxel" x="118" y="100"/></g>
+  <g class="voxel" style="animation-delay:0.900s"><use href="#voxel" x="136" y="100"/></g>
+  <g class="voxel" style="animation-delay:1.080s"><use href="#voxel" x="172" y="100"/></g>
+  <g class="voxel" style="animation-delay:1.170s"><use href="#voxel" x="190" y="100"/></g>
+  <g class="voxel" style="animation-delay:1.350s"><use href="#voxel" x="226" y="100"/></g>
+  <g class="voxel" style="animation-delay:1.440s"><use href="#voxel" x="244" y="100"/></g>
+  <g class="voxel" style="animation-delay:1.485s"><use href="#voxel" x="253" y="100"/></g>
+  <g class="voxel" style="animation-delay:1.530s"><use href="#voxel" x="262" y="100"/></g>
+  <g class="voxel" style="animation-delay:1.575s"><use href="#voxel" x="271" y="100"/></g>
+  <g class="voxel" style="animation-delay:0.300s"><use href="#voxel" x="28" y="91"/></g>
+  <g class="voxel" style="animation-delay:0.570s"><use href="#voxel" x="82" y="91"/></g>
+  <g class="voxel" style="animation-delay:0.750s"><use href="#voxel" x="118" y="91"/></g>
+  <g class="voxel" style="animation-delay:0.840s"><use href="#voxel" x="136" y="91"/></g>
+  <g class="voxel" style="animation-delay:1.020s"><use href="#voxel" x="172" y="91"/></g>
+  <g class="voxel" style="animation-delay:1.110s"><use href="#voxel" x="190" y="91"/></g>
+  <g class="voxel" style="animation-delay:1.290s"><use href="#voxel" x="226" y="91"/></g>
+  <g class="voxel" style="animation-delay:1.380s"><use href="#voxel" x="244" y="91"/></g>
+  <g class="voxel" style="animation-delay:1.560s"><use href="#voxel" x="280" y="91"/></g>
+  <g class="voxel" style="animation-delay:0.240s"><use href="#voxel" x="28" y="82"/></g>
+  <g class="voxel" style="animation-delay:0.510s"><use href="#voxel" x="82" y="82"/></g>
+  <g class="voxel" style="animation-delay:0.690s"><use href="#voxel" x="118" y="82"/></g>
+  <g class="voxel" style="animation-delay:0.780s"><use href="#voxel" x="136" y="82"/></g>
+  <g class="voxel" style="animation-delay:0.960s"><use href="#voxel" x="172" y="82"/></g>
+  <g class="voxel" style="animation-delay:1.050s"><use href="#voxel" x="190" y="82"/></g>
+  <g class="voxel" style="animation-delay:1.230s"><use href="#voxel" x="226" y="82"/></g>
+  <g class="voxel" style="animation-delay:1.320s"><use href="#voxel" x="244" y="82"/></g>
+  <g class="voxel" style="animation-delay:1.500s"><use href="#voxel" x="280" y="82"/></g>
+  <g class="voxel" style="animation-delay:0.180s"><use href="#voxel" x="28" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.225s"><use href="#voxel" x="37" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.270s"><use href="#voxel" x="46" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.315s"><use href="#voxel" x="55" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.450s"><use href="#voxel" x="82" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.495s"><use href="#voxel" x="91" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.540s"><use href="#voxel" x="100" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.585s"><use href="#voxel" x="109" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.630s"><use href="#voxel" x="118" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.720s"><use href="#voxel" x="136" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.765s"><use href="#voxel" x="145" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.810s"><use href="#voxel" x="154" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.855s"><use href="#voxel" x="163" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.900s"><use href="#voxel" x="172" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.990s"><use href="#voxel" x="190" y="73"/></g>
+  <g class="voxel" style="animation-delay:1.035s"><use href="#voxel" x="199" y="73"/></g>
+  <g class="voxel" style="animation-delay:1.080s"><use href="#voxel" x="208" y="73"/></g>
+  <g class="voxel" style="animation-delay:1.125s"><use href="#voxel" x="217" y="73"/></g>
+  <g class="voxel" style="animation-delay:1.170s"><use href="#voxel" x="226" y="73"/></g>
+  <g class="voxel" style="animation-delay:1.260s"><use href="#voxel" x="244" y="73"/></g>
+  <g class="voxel" style="animation-delay:1.440s"><use href="#voxel" x="280" y="73"/></g>
+  <g class="voxel" style="animation-delay:0.120s"><use href="#voxel" x="28" y="64"/></g>
+  <g class="voxel" style="animation-delay:0.390s"><use href="#voxel" x="82" y="64"/></g>
+  <g class="voxel" style="animation-delay:0.570s"><use href="#voxel" x="118" y="64"/></g>
+  <g class="voxel" style="animation-delay:0.660s"><use href="#voxel" x="136" y="64"/></g>
+  <g class="voxel" style="animation-delay:0.840s"><use href="#voxel" x="172" y="64"/></g>
+  <g class="voxel" style="animation-delay:0.930s"><use href="#voxel" x="190" y="64"/></g>
+  <g class="voxel" style="animation-delay:1.110s"><use href="#voxel" x="226" y="64"/></g>
+  <g class="voxel" style="animation-delay:1.200s"><use href="#voxel" x="244" y="64"/></g>
+  <g class="voxel" style="animation-delay:1.380s"><use href="#voxel" x="280" y="64"/></g>
+  <g class="voxel" style="animation-delay:0.060s"><use href="#voxel" x="28" y="55"/></g>
+  <g class="voxel" style="animation-delay:0.330s"><use href="#voxel" x="82" y="55"/></g>
+  <g class="voxel" style="animation-delay:0.510s"><use href="#voxel" x="118" y="55"/></g>
+  <g class="voxel" style="animation-delay:0.600s"><use href="#voxel" x="136" y="55"/></g>
+  <g class="voxel" style="animation-delay:0.780s"><use href="#voxel" x="172" y="55"/></g>
+  <g class="voxel" style="animation-delay:0.870s"><use href="#voxel" x="190" y="55"/></g>
+  <g class="voxel" style="animation-delay:1.050s"><use href="#voxel" x="226" y="55"/></g>
+  <g class="voxel" style="animation-delay:1.140s"><use href="#voxel" x="244" y="55"/></g>
+  <g class="voxel" style="animation-delay:1.320s"><use href="#voxel" x="280" y="55"/></g>
+  <g class="voxel" style="animation-delay:0.000s"><use href="#voxel" x="28" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.045s"><use href="#voxel" x="37" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.090s"><use href="#voxel" x="46" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.135s"><use href="#voxel" x="55" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.180s"><use href="#voxel" x="64" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.315s"><use href="#voxel" x="91" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.360s"><use href="#voxel" x="100" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.405s"><use href="#voxel" x="109" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.540s"><use href="#voxel" x="136" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.720s"><use href="#voxel" x="172" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.855s"><use href="#voxel" x="199" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.900s"><use href="#voxel" x="208" y="46"/></g>
+  <g class="voxel" style="animation-delay:0.945s"><use href="#voxel" x="217" y="46"/></g>
+  <g class="voxel" style="animation-delay:1.080s"><use href="#voxel" x="244" y="46"/></g>
+  <g class="voxel" style="animation-delay:1.125s"><use href="#voxel" x="253" y="46"/></g>
+  <g class="voxel" style="animation-delay:1.170s"><use href="#voxel" x="262" y="46"/></g>
+  <g class="voxel" style="animation-delay:1.215s"><use href="#voxel" x="271" y="46"/></g>
+  <rect x="28" y="132" width="287.6" height="26" rx="13" fill="#10B981" fill-opacity="0.08" stroke="#10B981" stroke-opacity="0.35"/>
+  <circle class="live" cx="43" cy="145" r="3" fill="#10B981"/>
+  <text x="54" y="148.6" font-size="10" class="mono" textLength="234"><tspan fill="#F8FAFC">OPEN TO ROLES · NITW CSE '27 · EX-AVEVA</tspan></text>
+  <text x="28" y="198" font-size="30"><tspan fill="#F8FAFC" font-weight="700">Abu Fahad Ansari</tspan></text>
+  <text x="28" y="224" font-size="13.5"><tspan fill="#94A3B8">Building real-time computer vision,</tspan></text>
+  <text x="28" y="244" font-size="13.5"><tspan fill="#94A3B8">streaming voice AI, and low-latency data engines.</tspan></text>
+  <rect x="28" y="268" width="128" height="54" rx="6" fill="#0D1117" stroke="#1B222C"/>
+  <text x="40" y="291" font-size="17" class="mono" textLength="71.4"><tspan fill="#38BDF8" font-weight="700">2.54 ms</tspan></text>
+  <text x="40" y="309" font-size="10" class="mono" textLength="90"><tspan fill="#64748B">Redis Cache p50</tspan></text>
+  <rect x="166" y="268" width="128" height="54" rx="6" fill="#0D1117" stroke="#1B222C"/>
+  <text x="178" y="291" font-size="17" class="mono" textLength="30.6"><tspan fill="#38BDF8" font-weight="700">100</tspan></text>
+  <text x="178" y="309" font-size="10" class="mono" textLength="84"><tspan fill="#64748B">Voice Sessions</tspan></text>
+  <rect x="304" y="268" width="128" height="54" rx="6" fill="#0D1117" stroke="#1B222C"/>
+  <text x="316" y="291" font-size="17" class="mono" textLength="91.8"><tspan fill="#38BDF8" font-weight="700">AIR 2,415</tspan></text>
+  <text x="316" y="309" font-size="10" class="mono" textLength="90"><tspan fill="#64748B">JEE Main (0.2%)</tspan></text>
+  <path d="M662 122L842 212L662 302L482 212z" fill="#151C25"/>
+  <path d="M482 212L662 302L662 314.6L482 224.6z" fill="#0B1016"/>
+  <path d="M662 302L842 212L842 224.6L662 314.6z" fill="#10161E"/>
+  <path d="M662 121.28L730.4 155.48L662 189.68L593.6 155.48z" fill="#1B2530"/>
+  <path d="M593.6 155.48L662 189.68L662 192.2L593.6 158z" fill="#0F151C"/>
+  <path d="M662 189.68L730.4 155.48L730.4 158L662 192.2z" fill="#151D26"/>
+  <path d="M770 175.28L838.4 209.48L770 243.68L701.6 209.48z" fill="#1B2530"/>
+  <path d="M701.6 209.48L770 243.68L770 246.2L701.6 212z" fill="#0F151C"/>
+  <path d="M770 243.68L838.4 209.48L838.4 212L770 246.2z" fill="#151D26"/>
+  <path d="M554 175.28L622.4 209.48L554 243.68L485.6 209.48z" fill="#1B2530"/>
+  <path d="M485.6 209.48L554 243.68L554 246.2L485.6 212z" fill="#0F151C"/>
+  <path d="M554 243.68L622.4 209.48L622.4 212L554 246.2z" fill="#151D26"/>
+  <path d="M662 229.28L730.4 263.48L662 297.68L593.6 263.48z" fill="#1B2530"/>
+  <path d="M593.6 263.48L662 297.68L662 300.2L593.6 266z" fill="#0F151C"/>
+  <path d="M662 297.68L730.4 263.48L730.4 266L662 300.2z" fill="#151D26"/>
+  <path d="M577.4 169.7L746.6 254.3M746.6 169.7L577.4 254.3" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="5 6" opacity="0.4"/>
+  <g class="enter" style="animation-delay:0.15s">
+  <path d="M662 84.2L678.2 92.3L662 100.4L645.8 92.3z" fill="#475569"/>
+  <path d="M645.8 92.3L662 100.4L662 149L645.8 140.9z" fill="#1E293B"/>
+  <path d="M662 100.4L678.2 92.3L678.2 140.9L662 149z" fill="#2B384A"/>
+  <path d="M662 64.4L689 77.9L662 91.4L635 77.9z" fill="#BAE6FD"/>
+  <path d="M635 77.9L662 91.4L662 105.8L635 92.3z" fill="#0284C7"/>
+  <path d="M662 91.4L689 77.9L689 92.3L662 105.8z" fill="#38BDF8"/>
+  <path d="M674.6 92.3L707 167.9L660.2 187.7L622.4 168.8z" fill="#38BDF8" class="beam"/>
+  <path d="M665.6 155.3L685.4 165.2L672.8 171.5L653 161.6z" fill="#F8FAFC"/>
+  <path d="M653 161.6L672.8 171.5L672.8 177.8L653 167.9z" fill="#94A3B8"/>
+  <path d="M672.8 171.5L685.4 165.2L685.4 171.5L672.8 177.8z" fill="#CBD5E1"/>
+  <path d="M668.3 153.05L679.1 158.45L668.3 163.85L657.5 158.45z" fill="#475569"/>
+  <path d="M657.5 158.45L668.3 163.85L668.3 168.35L657.5 162.95z" fill="#1E293B"/>
+  <path d="M668.3 163.85L679.1 158.45L679.1 162.95L668.3 168.35z" fill="#2B384A"/>
   </g>
-  <g class="enter" style="animation-delay:0.43s">
-  <rect x="486" y="96" width="354" height="31" rx="5" fill="#090B0E" stroke="#1B222C"/>
-  <text x="498" y="115.5" font-size="10.5" class="mono" textLength="37.8"><tspan fill="#10B981" font-weight="700">[ OK ]</tspan></text>
-  <text x="550" y="115.5" font-size="10.5" class="mono" textLength="252"><tspan fill="#F8FAFC" font-weight="700">Aura</tspan><tspan fill="#94A3B8"> — Streaming Voice AI · 100 sessions</tspan></text>
+  <g class="east" style="animation-delay:-0s">
+  <path d="M582.8 162.5L591.8 167L582.8 171.5L573.8 167z" fill="#F8FAFC"/>
+  <path d="M573.8 167L582.8 171.5L582.8 177.8L573.8 173.3z" fill="#94A3B8"/>
+  <path d="M582.8 171.5L591.8 167L591.8 173.3L582.8 177.8z" fill="#CBD5E1"/>
   </g>
-  <g class="enter" style="animation-delay:0.61s">
-  <rect x="486" y="133" width="354" height="31" rx="5" fill="#090B0E" stroke="#1B222C"/>
-  <text x="498" y="152.5" font-size="10.5" class="mono" textLength="37.8"><tspan fill="#10B981" font-weight="700">[ OK ]</tspan></text>
-  <text x="550" y="152.5" font-size="10.5" class="mono" textLength="207.9"><tspan fill="#F8FAFC" font-weight="700">PulseStack</tspan><tspan fill="#94A3B8"> — OLTP/OLAP · 11M rows</tspan></text>
+  <g class="east" style="animation-delay:-2.5s">
+  <path d="M582.8 162.5L591.8 167L582.8 171.5L573.8 167z" fill="#F8FAFC"/>
+  <path d="M573.8 167L582.8 171.5L582.8 177.8L573.8 173.3z" fill="#94A3B8"/>
+  <path d="M582.8 171.5L591.8 167L591.8 173.3L582.8 177.8z" fill="#CBD5E1"/>
   </g>
-  <g class="enter" style="animation-delay:0.79s">
-  <rect x="486" y="170" width="354" height="31" rx="5" fill="#090B0E" stroke="#1B222C"/>
-  <text x="498" y="189.5" font-size="10.5" class="mono" textLength="37.8"><tspan fill="#10B981" font-weight="700">[ OK ]</tspan></text>
-  <text x="550" y="189.5" font-size="10.5" class="mono" textLength="189"><tspan fill="#F8FAFC" font-weight="700">AVEVA</tspan><tspan fill="#94A3B8"> — 6-Signal Memory Engine</tspan></text>
+  <g class="west" style="animation-delay:-1.2s">
+  <path d="M741.2 162.5L750.2 167L741.2 171.5L732.2 167z" fill="#F8FAFC"/>
+  <path d="M732.2 167L741.2 171.5L741.2 177.8L732.2 173.3z" fill="#94A3B8"/>
+  <path d="M741.2 171.5L750.2 167L750.2 173.3L741.2 177.8z" fill="#CBD5E1"/>
   </g>
+  <g class="west" style="animation-delay:-3.7s">
+  <path d="M741.2 162.5L750.2 167L741.2 171.5L732.2 167z" fill="#F8FAFC"/>
+  <path d="M732.2 167L741.2 171.5L741.2 177.8L732.2 173.3z" fill="#94A3B8"/>
+  <path d="M741.2 171.5L750.2 167L750.2 173.3L741.2 177.8z" fill="#CBD5E1"/>
+  </g>
+  <g class="enter" style="animation-delay:0.51s">
+  <path d="M554 173.84L581 187.34L554 200.84L527 187.34z" fill="#475569"/>
+  <path d="M527 187.34L554 200.84L554 208.4L527 194.9z" fill="#1E293B"/>
+  <path d="M554 200.84L581 187.34L581 194.9L554 208.4z" fill="#2B384A"/>
+  <path d="M559.4 200.66L568.4 196.16L568.4 198.68L559.4 203.18z" fill="#38BDF8" class="led" style="animation-delay:-0s"/>
+  <path d="M554 164.48L581 177.98L554 191.48L527 177.98z" fill="#475569"/>
+  <path d="M527 177.98L554 191.48L554 199.04L527 185.54z" fill="#1E293B"/>
+  <path d="M554 191.48L581 177.98L581 185.54L554 199.04z" fill="#2B384A"/>
+  <path d="M559.4 191.3L568.4 186.8L568.4 189.32L559.4 193.82z" fill="#38BDF8" class="led" style="animation-delay:-0.6s"/>
+  <path d="M554 155.12L581 168.62L554 182.12L527 168.62z" fill="#475569"/>
+  <path d="M527 168.62L554 182.12L554 189.68L527 176.18z" fill="#1E293B"/>
+  <path d="M554 182.12L581 168.62L581 176.18L554 189.68z" fill="#2B384A"/>
+  <path d="M559.4 181.94L568.4 177.44L568.4 179.96L559.4 184.46z" fill="#38BDF8" class="led" style="animation-delay:-1.2s"/>
+  <path d="M554 145.76L581 159.26L554 172.76L527 159.26z" fill="#475569"/>
+  <path d="M527 159.26L554 172.76L554 180.32L527 166.82z" fill="#1E293B"/>
+  <path d="M554 172.76L581 159.26L581 166.82L554 180.32z" fill="#2B384A"/>
+  <path d="M559.4 172.58L568.4 168.08L568.4 170.6L559.4 175.1z" fill="#38BDF8" class="led" style="animation-delay:-0.2s"/>
+  <path d="M554 136.4L581 149.9L554 163.4L527 149.9z" fill="#475569"/>
+  <path d="M527 149.9L554 163.4L554 170.96L527 157.46z" fill="#1E293B"/>
+  <path d="M554 163.4L581 149.9L581 157.46L554 170.96z" fill="#2B384A"/>
+  <path d="M559.4 163.22L568.4 158.72L568.4 161.24L559.4 165.74z" fill="#38BDF8" class="led" style="animation-delay:-0.8s"/>
+  <path d="M554 127.04L581 140.54L554 154.04L527 140.54z" fill="#BAE6FD"/>
+  <path d="M527 140.54L554 154.04L554 161.6L527 148.1z" fill="#0284C7"/>
+  <path d="M554 154.04L581 140.54L581 148.1L554 161.6z" fill="#38BDF8"/>
+  <path d="M559.4 153.86L568.4 149.36L568.4 151.88L559.4 156.38z" fill="#38BDF8" class="led" style="animation-delay:-1.4s"/>
+  <path d="M588.2 190.94L615.2 204.44L588.2 217.94L561.2 204.44z" fill="#475569"/>
+  <path d="M561.2 204.44L588.2 217.94L588.2 225.5L561.2 212z" fill="#1E293B"/>
+  <path d="M588.2 217.94L615.2 204.44L615.2 212L588.2 225.5z" fill="#2B384A"/>
+  <path d="M593.6 217.76L602.6 213.26L602.6 215.78L593.6 220.28z" fill="#38BDF8" class="led" style="animation-delay:-1s"/>
+  <path d="M588.2 181.58L615.2 195.08L588.2 208.58L561.2 195.08z" fill="#475569"/>
+  <path d="M561.2 195.08L588.2 208.58L588.2 216.14L561.2 202.64z" fill="#1E293B"/>
+  <path d="M588.2 208.58L615.2 195.08L615.2 202.64L588.2 216.14z" fill="#2B384A"/>
+  <path d="M593.6 208.4L602.6 203.9L602.6 206.42L593.6 210.92z" fill="#38BDF8" class="led" style="animation-delay:-0s"/>
+  <path d="M588.2 172.22L615.2 185.72L588.2 199.22L561.2 185.72z" fill="#475569"/>
+  <path d="M561.2 185.72L588.2 199.22L588.2 206.78L561.2 193.28z" fill="#1E293B"/>
+  <path d="M588.2 199.22L615.2 185.72L615.2 193.28L588.2 206.78z" fill="#2B384A"/>
+  <path d="M593.6 199.04L602.6 194.54L602.6 197.06L593.6 201.56z" fill="#38BDF8" class="led" style="animation-delay:-0.6s"/>
+  <path d="M588.2 162.86L615.2 176.36L588.2 189.86L561.2 176.36z" fill="#475569"/>
+  <path d="M561.2 176.36L588.2 189.86L588.2 197.42L561.2 183.92z" fill="#1E293B"/>
+  <path d="M588.2 189.86L615.2 176.36L615.2 183.92L588.2 197.42z" fill="#2B384A"/>
+  <path d="M593.6 189.68L602.6 185.18L602.6 187.7L593.6 192.2z" fill="#38BDF8" class="led" style="animation-delay:-1.2s"/>
+  <path d="M519.8 190.94L546.8 204.44L519.8 217.94L492.8 204.44z" fill="#475569"/>
+  <path d="M492.8 204.44L519.8 217.94L519.8 225.5L492.8 212z" fill="#1E293B"/>
+  <path d="M519.8 217.94L546.8 204.44L546.8 212L519.8 225.5z" fill="#2B384A"/>
+  <path d="M525.2 217.76L534.2 213.26L534.2 215.78L525.2 220.28z" fill="#38BDF8" class="led" style="animation-delay:-0.4s"/>
+  <path d="M519.8 181.58L546.8 195.08L519.8 208.58L492.8 195.08z" fill="#475569"/>
+  <path d="M492.8 195.08L519.8 208.58L519.8 216.14L492.8 202.64z" fill="#1E293B"/>
+  <path d="M519.8 208.58L546.8 195.08L546.8 202.64L519.8 216.14z" fill="#2B384A"/>
+  <path d="M525.2 208.4L534.2 203.9L534.2 206.42L525.2 210.92z" fill="#38BDF8" class="led" style="animation-delay:-1s"/>
+  <path d="M519.8 172.22L546.8 185.72L519.8 199.22L492.8 185.72z" fill="#475569"/>
+  <path d="M492.8 185.72L519.8 199.22L519.8 206.78L492.8 193.28z" fill="#1E293B"/>
+  <path d="M519.8 199.22L546.8 185.72L546.8 193.28L519.8 206.78z" fill="#2B384A"/>
+  <path d="M525.2 199.04L534.2 194.54L534.2 197.06L525.2 201.56z" fill="#38BDF8" class="led" style="animation-delay:-0s"/>
+  <path d="M519.8 162.86L546.8 176.36L519.8 189.86L492.8 176.36z" fill="#475569"/>
+  <path d="M492.8 176.36L519.8 189.86L519.8 197.42L492.8 183.92z" fill="#1E293B"/>
+  <path d="M519.8 189.86L546.8 176.36L546.8 183.92L519.8 197.42z" fill="#2B384A"/>
+  <path d="M525.2 189.68L534.2 185.18L534.2 187.7L525.2 192.2z" fill="#38BDF8" class="led" style="animation-delay:-0.6s"/>
+  <path d="M554 208.04L581 221.54L554 235.04L527 221.54z" fill="#475569"/>
+  <path d="M527 221.54L554 235.04L554 242.6L527 229.1z" fill="#1E293B"/>
+  <path d="M554 235.04L581 221.54L581 229.1L554 242.6z" fill="#2B384A"/>
+  <path d="M559.4 234.86L568.4 230.36L568.4 232.88L559.4 237.38z" fill="#38BDF8" class="led" style="animation-delay:-1.4s"/>
+  <path d="M554 198.68L581 212.18L554 225.68L527 212.18z" fill="#475569"/>
+  <path d="M527 212.18L554 225.68L554 233.24L527 219.74z" fill="#1E293B"/>
+  <path d="M554 225.68L581 212.18L581 219.74L554 233.24z" fill="#2B384A"/>
+  <path d="M559.4 225.5L568.4 221L568.4 223.52L559.4 228.02z" fill="#38BDF8" class="led" style="animation-delay:-0.4s"/>
+  </g>
+  <g class="enter" style="animation-delay:0.33s">
+  <g clip-path="url(#bar0)"><g class="piston" style="animation-delay:-0s">
+  <path d="M744.8 166.1L754.88 171.14L744.8 176.18L734.72 171.14z" fill="#0EA5E9"/>
+  <path d="M734.72 171.14L744.8 176.18L744.8 203.18L734.72 198.14z" fill="#0C4A6E"/>
+  <path d="M744.8 176.18L754.88 171.14L754.88 198.14L744.8 203.18z" fill="#0369A1"/>
+  </g></g>
+  <g clip-path="url(#bar1)"><g class="piston" style="animation-delay:-0.43s">
+  <path d="M758.12 156.56L768.2 161.6L758.12 166.64L748.04 161.6z" fill="#0EA5E9"/>
+  <path d="M748.04 161.6L758.12 166.64L758.12 209.84L748.04 204.8z" fill="#0C4A6E"/>
+  <path d="M758.12 166.64L768.2 161.6L768.2 204.8L758.12 209.84z" fill="#0369A1"/>
+  </g></g>
+  <g clip-path="url(#bar2)"><g class="piston" style="animation-delay:-0.86s">
+  <path d="M771.44 148.82L781.52 153.86L771.44 158.9L761.36 153.86z" fill="#BAE6FD"/>
+  <path d="M761.36 153.86L771.44 158.9L771.44 216.5L761.36 211.46z" fill="#0284C7"/>
+  <path d="M771.44 158.9L781.52 153.86L781.52 211.46L771.44 216.5z" fill="#38BDF8"/>
+  </g></g>
+  <g clip-path="url(#bar3)"><g class="piston" style="animation-delay:-1.29s">
+  <path d="M784.76 173.48L794.84 178.52L784.76 183.56L774.68 178.52z" fill="#0EA5E9"/>
+  <path d="M774.68 178.52L784.76 183.56L784.76 223.16L774.68 218.12z" fill="#0C4A6E"/>
+  <path d="M784.76 183.56L794.84 178.52L794.84 218.12L784.76 223.16z" fill="#0369A1"/>
+  </g></g>
+  <g clip-path="url(#bar4)"><g class="piston" style="animation-delay:-1.72s">
+  <path d="M798.08 194.54L808.16 199.58L798.08 204.62L788 199.58z" fill="#0EA5E9"/>
+  <path d="M788 199.58L798.08 204.62L798.08 229.82L788 224.78z" fill="#0C4A6E"/>
+  <path d="M798.08 204.62L808.16 199.58L808.16 224.78L798.08 229.82z" fill="#0369A1"/>
+  </g></g>
+  </g>
+  <g class="float">
+  <path d="M662 154.4L680 163.4L662 172.4L644 163.4z" fill="#BAE6FD"/>
+  <path d="M644 163.4L662 172.4L662 190.4L644 181.4z" fill="#0284C7"/>
+  <path d="M662 172.4L680 163.4L680 181.4L662 190.4z" fill="#38BDF8"/>
+  </g>
+  <g class="enter" style="animation-delay:0.69s">
+  <path d="M708.8 244.4L723.2 251.6L708.8 258.8L694.4 251.6z" fill="#0EA5E9"/>
+  <path d="M694.4 251.6L708.8 258.8L708.8 273.2L694.4 266z" fill="#0C4A6E"/>
+  <path d="M708.8 258.8L723.2 251.6L723.2 266L708.8 273.2z" fill="#0369A1"/>
+  <path d="M662 238.1L698 256.1L662 274.1L626 256.1z" fill="#475569"/>
+  <path d="M626 256.1L662 274.1L662 282.2L626 264.2z" fill="#1E293B"/>
+  <path d="M662 274.1L698 256.1L698 264.2L662 282.2z" fill="#2B384A"/>
+  <path d="M662 234.5L680 243.5L662 252.5L644 243.5z" fill="#F8FAFC"/>
+  <path d="M644 243.5L662 252.5L662 265.1L644 256.1z" fill="#94A3B8"/>
+  <path d="M662 252.5L680 243.5L680 256.1L662 265.1z" fill="#CBD5E1"/>
+  <g transform="translate(662 239.9)"><g class="arm">
+  <path d="M0 0L-12.6 -34.2L27 -41.4" fill="none" stroke="#475569" stroke-width="9.36" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M0 0L-12.6 -34.2L27 -41.4M27 -41.4v9.9" fill="none" stroke="#38BDF8" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 -36.45L36.9 -31.5L27 -26.55L17.1 -31.5z" fill="#BAE6FD"/>
+  <path d="M17.1 -31.5L27 -26.55L27 -16.65L17.1 -21.6z" fill="#0284C7"/>
+  <path d="M27 -26.55L36.9 -31.5L36.9 -21.6L27 -16.65z" fill="#38BDF8"/>
+  </g></g>
+  </g>
+  <rect x="634.76" y="38.2" width="54.48" height="20" rx="5" fill="#090B0E" stroke="#1F242D"/>
+  <text x="662" y="51.62" font-size="9.5" text-anchor="middle" class="mono" textLength="34.2"><tspan fill="#F8FAFC" font-weight="700">QWERTY</tspan></text>
+  <rect x="772.24" y="130" width="42.32" height="20" rx="5" fill="#090B0E" stroke="#1F242D"/>
+  <text x="793.4" y="143.42" font-size="9.5" text-anchor="middle" class="mono" textLength="22.8"><tspan fill="#F8FAFC" font-weight="700">AURA</tspan></text>
+  <rect x="514.6" y="97.6" width="78.8" height="20" rx="5" fill="#090B0E" stroke="#1F242D"/>
+  <text x="554" y="111.02" font-size="9.5" text-anchor="middle" class="mono" textLength="57"><tspan fill="#F8FAFC" font-weight="700">PULSESTACK</tspan></text>
+  <rect x="625.64" y="322.6" width="72.72" height="20" rx="5" fill="#090B0E" stroke="#1F242D"/>
+  <text x="662" y="336.02" font-size="9.5" text-anchor="middle" class="mono" textLength="51.3"><tspan fill="#F8FAFC" font-weight="700">AUTOQUEST</tspan></text>
 </svg>

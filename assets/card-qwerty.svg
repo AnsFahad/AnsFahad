@@ -1,29 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="182" viewBox="0 0 432 182" role="img" aria-label="QWERTY: find incidents in video from a prompt or a photo">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="190" viewBox="0 0 432 190" role="img" aria-label="QWERTY: Finds incidents in video from a prompt or a photo.">
   <style><![CDATA[
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
-    .lock { transform-box: fill-box; transform-origin: center; animation: lock 2.8s ease-in-out infinite; }
-    @keyframes lock { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
-    .scan { animation: scan 3.6s ease-in-out infinite alternate; }
-    @keyframes scan { from { transform: translateY(-15px); } to { transform: translateY(15px); } }
+    .beam { animation: beam 2.6s ease-in-out infinite alternate; }
+    @keyframes beam { from { opacity: 0.12; } to { opacity: 0.42; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
-  <rect x="1" y="1" width="430" height="180" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
-  <text x="28" y="41" font-size="10.5" class="mono" textLength="109.5"><tspan fill="#38BDF8" font-weight="700">COMPUTER VISION</tspan></text>
+  <rect x="1" y="1" width="430" height="188" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <path d="M350 60L398 84L350 108L302 84z" fill="#151C25"/>
+  <path d="M302 84L350 108L350 113.4L302 89.4z" fill="#0B1016"/>
+  <path d="M350 108L398 84L398 89.4L350 113.4z" fill="#10161E"/>
+  <path d="M350 34.8L360.8 40.2L350 45.6L339.2 40.2z" fill="#475569"/>
+  <path d="M339.2 40.2L350 45.6L350 78L339.2 72.6z" fill="#1E293B"/>
+  <path d="M350 45.6L360.8 40.2L360.8 72.6L350 78z" fill="#2B384A"/>
+  <path d="M350 21.6L368 30.6L350 39.6L332 30.6z" fill="#BAE6FD"/>
+  <path d="M332 30.6L350 39.6L350 49.2L332 40.2z" fill="#0284C7"/>
+  <path d="M350 39.6L368 30.6L368 40.2L350 49.2z" fill="#38BDF8"/>
+  <path d="M358.4 40.2L380 90.6L348.8 103.8L323.6 91.2z" fill="#38BDF8" class="beam"/>
+  <path d="M352.4 82.2L365.6 88.8L357.2 93L344 86.4z" fill="#F8FAFC"/>
+  <path d="M344 86.4L357.2 93L357.2 97.2L344 90.6z" fill="#94A3B8"/>
+  <path d="M357.2 93L365.6 88.8L365.6 93L357.2 97.2z" fill="#CBD5E1"/>
+  <path d="M354.2 80.7L361.4 84.3L354.2 87.9L347 84.3z" fill="#475569"/>
+  <path d="M347 84.3L354.2 87.9L354.2 90.9L347 87.3z" fill="#1E293B"/>
+  <path d="M354.2 87.9L361.4 84.3L361.4 87.3L354.2 90.9z" fill="#2B384A"/>
+  <text x="28" y="40" font-size="10" class="mono" textLength="182"><tspan fill="#38BDF8" font-weight="700">LEVEL 01 · COMPUTER VISION</tspan></text>
   <text x="28" y="70" font-size="20" textLength="83"><tspan fill="#F8FAFC" font-weight="700">QWERTY</tspan></text>
   <path d="M122 67l9-9m-6.75 0h6.75v6.75" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="28" y="95" font-size="12.5"><tspan fill="#94A3B8">Finds incidents in video from a prompt or a photo.</tspan></text>
-  <text x="28" y="114" font-size="12.5"><tspan fill="#94A3B8">30 FPS at 1080p on a 4 GB laptop GPU.</tspan></text>
-  <rect x="28" y="131" width="82" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="69" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="60"><tspan fill="#94A3B8">YOLO-World</tspan></text>
-  <rect x="118" y="131" width="75.6" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="155.8" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="54"><tspan fill="#94A3B8">ByteTrack</tspan></text>
-  <rect x="201.6" y="131" width="69.2" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="236.2" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="48"><tspan fill="#94A3B8">OpenCLIP</tspan></text>
-  <rect x="278.8" y="131" width="62.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="310.2" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="42"><tspan fill="#94A3B8">PyTorch</tspan></text>
-  <path d="M344 60v-9l4-2 4-9h20l4 9 4 2v9zM348 49h28M348 60v4h5v-4M371 60v4h5v-4" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M318 50h8M398 50h8" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
-  <path class="scan" d="M336 50h52" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-  <path class="lock" d="M332 37V28H341M383 28H392V37M392 63V72H383M341 72H332V63" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="28" y="101" font-size="17" class="mono" textLength="61.2"><tspan fill="#F8FAFC" font-weight="700">30 FPS</tspan></text>
+  <text x="98.2" y="101" font-size="11.5"><tspan fill="#94A3B8">1080p on a laptop GPU</tspan></text>
+  <text x="28" y="131" font-size="12.5"><tspan fill="#94A3B8">Finds incidents in video from a prompt or a photo.</tspan></text>
+  <rect x="28" y="146" width="82" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="69" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="60"><tspan fill="#94A3B8">YOLO-World</tspan></text>
+  <rect x="118" y="146" width="75.6" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="155.8" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="54"><tspan fill="#94A3B8">ByteTrack</tspan></text>
+  <rect x="201.6" y="146" width="69.2" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="236.2" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="48"><tspan fill="#94A3B8">OpenCLIP</tspan></text>
+  <rect x="278.8" y="146" width="62.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="310.2" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="42"><tspan fill="#94A3B8">PyTorch</tspan></text>
 </svg>

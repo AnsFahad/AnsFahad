@@ -1,27 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="182" viewBox="0 0 432 182" role="img" aria-label="PulseStack CDP: real-time customer data platform">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="190" viewBox="0 0 432 190" role="img" aria-label="PulseStack CDP: Customer data platform with an 11M-row warehouse.">
   <style><![CDATA[
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
-    .halo { transform-box: fill-box; transform-origin: center; animation: halo 2.2s ease-out infinite; }
-    @keyframes halo { 0% { transform: scale(0.5); opacity: 0.55; } 100% { transform: scale(1.7); opacity: 0; } }
+    .led { animation: led 1.6s steps(1, end) infinite both; }
+    @keyframes led { 0% { opacity: 1; } 45% { opacity: 0.15; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
-  <rect x="1" y="1" width="430" height="180" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
-  <text x="28" y="41" font-size="10.5" class="mono" textLength="87.6"><tspan fill="#38BDF8" font-weight="700">DATA SYSTEMS</tspan></text>
+  <rect x="1" y="1" width="430" height="188" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <path d="M350 60L398 84L350 108L302 84z" fill="#151C25"/>
+  <path d="M302 84L350 108L350 113.4L302 89.4z" fill="#0B1016"/>
+  <path d="M350 108L398 84L398 89.4L350 113.4z" fill="#10161E"/>
+  <path d="M350 58.56L368 67.56L350 76.56L332 67.56z" fill="#475569"/>
+  <path d="M332 67.56L350 76.56L350 81.6L332 72.6z" fill="#1E293B"/>
+  <path d="M350 76.56L368 67.56L368 72.6L350 81.6z" fill="#2B384A"/>
+  <path d="M353.6 76.44L359.6 73.44L359.6 75.12L353.6 78.12z" fill="#38BDF8" class="led" style="animation-delay:-0s"/>
+  <path d="M350 52.32L368 61.32L350 70.32L332 61.32z" fill="#475569"/>
+  <path d="M332 61.32L350 70.32L350 75.36L332 66.36z" fill="#1E293B"/>
+  <path d="M350 70.32L368 61.32L368 66.36L350 75.36z" fill="#2B384A"/>
+  <path d="M353.6 70.2L359.6 67.2L359.6 68.88L353.6 71.88z" fill="#38BDF8" class="led" style="animation-delay:-0.6s"/>
+  <path d="M350 46.08L368 55.08L350 64.08L332 55.08z" fill="#475569"/>
+  <path d="M332 55.08L350 64.08L350 69.12L332 60.12z" fill="#1E293B"/>
+  <path d="M350 64.08L368 55.08L368 60.12L350 69.12z" fill="#2B384A"/>
+  <path d="M353.6 63.96L359.6 60.96L359.6 62.64L353.6 65.64z" fill="#38BDF8" class="led" style="animation-delay:-1.2s"/>
+  <path d="M350 39.84L368 48.84L350 57.84L332 48.84z" fill="#475569"/>
+  <path d="M332 48.84L350 57.84L350 62.88L332 53.88z" fill="#1E293B"/>
+  <path d="M350 57.84L368 48.84L368 53.88L350 62.88z" fill="#2B384A"/>
+  <path d="M353.6 57.72L359.6 54.72L359.6 56.4L353.6 59.4z" fill="#38BDF8" class="led" style="animation-delay:-0.2s"/>
+  <path d="M350 33.6L368 42.6L350 51.6L332 42.6z" fill="#475569"/>
+  <path d="M332 42.6L350 51.6L350 56.64L332 47.64z" fill="#1E293B"/>
+  <path d="M350 51.6L368 42.6L368 47.64L350 56.64z" fill="#2B384A"/>
+  <path d="M353.6 51.48L359.6 48.48L359.6 50.16L353.6 53.16z" fill="#38BDF8" class="led" style="animation-delay:-0.8s"/>
+  <path d="M350 27.36L368 36.36L350 45.36L332 36.36z" fill="#BAE6FD"/>
+  <path d="M332 36.36L350 45.36L350 50.4L332 41.4z" fill="#0284C7"/>
+  <path d="M350 45.36L368 36.36L368 41.4L350 50.4z" fill="#38BDF8"/>
+  <path d="M353.6 45.24L359.6 42.24L359.6 43.92L353.6 46.92z" fill="#38BDF8" class="led" style="animation-delay:-1.4s"/>
+  <path d="M372.8 69.96L390.8 78.96L372.8 87.96L354.8 78.96z" fill="#475569"/>
+  <path d="M354.8 78.96L372.8 87.96L372.8 93L354.8 84z" fill="#1E293B"/>
+  <path d="M372.8 87.96L390.8 78.96L390.8 84L372.8 93z" fill="#2B384A"/>
+  <path d="M376.4 87.84L382.4 84.84L382.4 86.52L376.4 89.52z" fill="#38BDF8" class="led" style="animation-delay:-1s"/>
+  <path d="M372.8 63.72L390.8 72.72L372.8 81.72L354.8 72.72z" fill="#475569"/>
+  <path d="M354.8 72.72L372.8 81.72L372.8 86.76L354.8 77.76z" fill="#1E293B"/>
+  <path d="M372.8 81.72L390.8 72.72L390.8 77.76L372.8 86.76z" fill="#2B384A"/>
+  <path d="M376.4 81.6L382.4 78.6L382.4 80.28L376.4 83.28z" fill="#38BDF8" class="led" style="animation-delay:-0s"/>
+  <path d="M372.8 57.48L390.8 66.48L372.8 75.48L354.8 66.48z" fill="#475569"/>
+  <path d="M354.8 66.48L372.8 75.48L372.8 80.52L354.8 71.52z" fill="#1E293B"/>
+  <path d="M372.8 75.48L390.8 66.48L390.8 71.52L372.8 80.52z" fill="#2B384A"/>
+  <path d="M376.4 75.36L382.4 72.36L382.4 74.04L376.4 77.04z" fill="#38BDF8" class="led" style="animation-delay:-0.6s"/>
+  <path d="M372.8 51.24L390.8 60.24L372.8 69.24L354.8 60.24z" fill="#475569"/>
+  <path d="M354.8 60.24L372.8 69.24L372.8 74.28L354.8 65.28z" fill="#1E293B"/>
+  <path d="M372.8 69.24L390.8 60.24L390.8 65.28L372.8 74.28z" fill="#2B384A"/>
+  <path d="M376.4 69.12L382.4 66.12L382.4 67.8L376.4 70.8z" fill="#38BDF8" class="led" style="animation-delay:-1.2s"/>
+  <path d="M327.2 69.96L345.2 78.96L327.2 87.96L309.2 78.96z" fill="#475569"/>
+  <path d="M309.2 78.96L327.2 87.96L327.2 93L309.2 84z" fill="#1E293B"/>
+  <path d="M327.2 87.96L345.2 78.96L345.2 84L327.2 93z" fill="#2B384A"/>
+  <path d="M330.8 87.84L336.8 84.84L336.8 86.52L330.8 89.52z" fill="#38BDF8" class="led" style="animation-delay:-0.4s"/>
+  <path d="M327.2 63.72L345.2 72.72L327.2 81.72L309.2 72.72z" fill="#475569"/>
+  <path d="M309.2 72.72L327.2 81.72L327.2 86.76L309.2 77.76z" fill="#1E293B"/>
+  <path d="M327.2 81.72L345.2 72.72L345.2 77.76L327.2 86.76z" fill="#2B384A"/>
+  <path d="M330.8 81.6L336.8 78.6L336.8 80.28L330.8 83.28z" fill="#38BDF8" class="led" style="animation-delay:-1s"/>
+  <path d="M327.2 57.48L345.2 66.48L327.2 75.48L309.2 66.48z" fill="#475569"/>
+  <path d="M309.2 66.48L327.2 75.48L327.2 80.52L309.2 71.52z" fill="#1E293B"/>
+  <path d="M327.2 75.48L345.2 66.48L345.2 71.52L327.2 80.52z" fill="#2B384A"/>
+  <path d="M330.8 75.36L336.8 72.36L336.8 74.04L330.8 77.04z" fill="#38BDF8" class="led" style="animation-delay:-0s"/>
+  <path d="M327.2 51.24L345.2 60.24L327.2 69.24L309.2 60.24z" fill="#475569"/>
+  <path d="M309.2 60.24L327.2 69.24L327.2 74.28L309.2 65.28z" fill="#1E293B"/>
+  <path d="M327.2 69.24L345.2 60.24L345.2 65.28L327.2 74.28z" fill="#2B384A"/>
+  <path d="M330.8 69.12L336.8 66.12L336.8 67.8L330.8 70.8z" fill="#38BDF8" class="led" style="animation-delay:-0.6s"/>
+  <path d="M350 81.36L368 90.36L350 99.36L332 90.36z" fill="#475569"/>
+  <path d="M332 90.36L350 99.36L350 104.4L332 95.4z" fill="#1E293B"/>
+  <path d="M350 99.36L368 90.36L368 95.4L350 104.4z" fill="#2B384A"/>
+  <path d="M353.6 99.24L359.6 96.24L359.6 97.92L353.6 100.92z" fill="#38BDF8" class="led" style="animation-delay:-1.4s"/>
+  <path d="M350 75.12L368 84.12L350 93.12L332 84.12z" fill="#475569"/>
+  <path d="M332 84.12L350 93.12L350 98.16L332 89.16z" fill="#1E293B"/>
+  <path d="M350 93.12L368 84.12L368 89.16L350 98.16z" fill="#2B384A"/>
+  <path d="M353.6 93L359.6 90L359.6 91.68L353.6 94.68z" fill="#38BDF8" class="led" style="animation-delay:-0.4s"/>
+  <text x="28" y="40" font-size="10" class="mono" textLength="161"><tspan fill="#38BDF8" font-weight="700">LEVEL 03 · DATA SYSTEMS</tspan></text>
   <text x="28" y="70" font-size="20" textLength="145"><tspan fill="#F8FAFC" font-weight="700">PulseStack CDP</tspan></text>
   <path d="M184 67l9-9m-6.75 0h6.75v6.75" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="28" y="95" font-size="12.5"><tspan fill="#94A3B8">Customer data platform with an 11M-row warehouse.</tspan></text>
-  <text x="28" y="114" font-size="12.5"><tspan fill="#94A3B8">3.67 ms SQL over 1M events, 2.54 ms cache (p50).</tspan></text>
-  <rect x="28" y="131" width="82" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="69" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="60"><tspan fill="#94A3B8">PostgreSQL</tspan></text>
-  <rect x="118" y="131" width="50" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="143" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="30"><tspan fill="#94A3B8">Redis</tspan></text>
-  <rect x="176" y="131" width="94.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="223.4" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="72"><tspan fill="#94A3B8">Apache Pinot</tspan></text>
-  <rect x="278.8" y="131" width="56.4" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="307" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="36"><tspan fill="#94A3B8">DuckDB</tspan></text>
-  <path d="M312 70h90" stroke="#1F242D"/>
-  <polyline points="312,30 324,34 334,28 346,44 356,40 368,56 380,53 396,61" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="halo" cx="396" cy="61" r="6" fill="#38BDF8" opacity="0.25"/>
-  <circle cx="396" cy="61" r="2.6" fill="#38BDF8"/>
+  <text x="28" y="101" font-size="17" class="mono" textLength="51"><tspan fill="#F8FAFC" font-weight="700">41.8x</tspan></text>
+  <text x="88" y="101" font-size="11.5"><tspan fill="#94A3B8">faster audience query</tspan></text>
+  <text x="28" y="131" font-size="12.5"><tspan fill="#94A3B8">Customer data platform with an 11M-row warehouse.</tspan></text>
+  <rect x="28" y="146" width="82" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="69" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="60"><tspan fill="#94A3B8">PostgreSQL</tspan></text>
+  <rect x="118" y="146" width="50" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="143" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="30"><tspan fill="#94A3B8">Redis</tspan></text>
+  <rect x="176" y="146" width="94.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="223.4" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="72"><tspan fill="#94A3B8">Apache Pinot</tspan></text>
+  <rect x="278.8" y="146" width="56.4" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="307" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="36"><tspan fill="#94A3B8">DuckDB</tspan></text>
 </svg>

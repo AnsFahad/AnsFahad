@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="110" viewBox="0 0 432 110" role="img" aria-label="MISSION 04. AutoQuest: from VR teleoperation to robot arm control">
+  <style><![CDATA[
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1" y="1" width="430" height="108" rx="8" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <path d="M40 18L52 24L40 30L28 24z" fill="#BAE6FD"/>
+  <path d="M28 24L40 30L40 42L28 36z" fill="#0284C7"/>
+  <path d="M40 30L52 24L52 36L40 42z" fill="#38BDF8"/>
+  <text x="64" y="36" font-size="15" class="mono" textLength="100"><tspan fill="#38BDF8" font-weight="700">MISSION 04</tspan></text>
+  <text x="28" y="68" font-size="19"><tspan fill="#F8FAFC" font-weight="700">AutoQuest: from VR teleoperation</tspan></text>
+  <text x="28" y="92" font-size="19"><tspan fill="#F8FAFC" font-weight="700">to robot arm control</tspan></text>
+</svg>

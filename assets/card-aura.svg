@@ -1,30 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="182" viewBox="0 0 432 182" role="img" aria-label="Aura: streaming voice agent with real-time barge-in">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="190" viewBox="0 0 432 190" role="img" aria-label="Aura: A voice agent you can interrupt mid-sentence.">
   <style><![CDATA[
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
-    .bar { transform-box: fill-box; transform-origin: center; animation: bar 1.3s ease-in-out infinite alternate both; }
-    @keyframes bar { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+    .piston { animation: piston 1.1s ease-in-out infinite alternate both; }
+    @keyframes piston { from { transform: translateY(0); } to { transform: translateY(12px); } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
-  <rect x="1" y="1" width="430" height="180" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
-  <text x="28" y="41" font-size="10.5" class="mono" textLength="58.4"><tspan fill="#38BDF8" font-weight="700">VOICE AI</tspan></text>
+  <defs><clipPath id="bar0"><path d="M326.48 14.76V74.76L333.2 78.12L339.92 74.76V14.76z"/></clipPath><clipPath id="bar1"><path d="M335.36 19.2V79.2L342.08 82.56L348.8 79.2V19.2z"/></clipPath><clipPath id="bar2"><path d="M344.24 23.64V83.64L350.96 87L357.68 83.64V23.64z"/></clipPath><clipPath id="bar3"><path d="M353.12 28.08V88.08L359.84 91.44L366.56 88.08V28.08z"/></clipPath><clipPath id="bar4"><path d="M362 32.52V92.52L368.72 95.88L375.44 92.52V32.52z"/></clipPath></defs>
+  <rect x="1" y="1" width="430" height="188" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <path d="M350 60L398 84L350 108L302 84z" fill="#151C25"/>
+  <path d="M302 84L350 108L350 113.4L302 89.4z" fill="#0B1016"/>
+  <path d="M350 108L398 84L398 89.4L350 113.4z" fill="#10161E"/>
+  <g clip-path="url(#bar0)"><g class="piston" style="animation-delay:-0s">
+  <path d="M333.2 53.4L339.92 56.76L333.2 60.12L326.48 56.76z" fill="#0EA5E9"/>
+  <path d="M326.48 56.76L333.2 60.12L333.2 78.12L326.48 74.76z" fill="#0C4A6E"/>
+  <path d="M333.2 60.12L339.92 56.76L339.92 74.76L333.2 78.12z" fill="#0369A1"/>
+  </g></g>
+  <g clip-path="url(#bar1)"><g class="piston" style="animation-delay:-0.43s">
+  <path d="M342.08 47.04L348.8 50.4L342.08 53.76L335.36 50.4z" fill="#0EA5E9"/>
+  <path d="M335.36 50.4L342.08 53.76L342.08 82.56L335.36 79.2z" fill="#0C4A6E"/>
+  <path d="M342.08 53.76L348.8 50.4L348.8 79.2L342.08 82.56z" fill="#0369A1"/>
+  </g></g>
+  <g clip-path="url(#bar2)"><g class="piston" style="animation-delay:-0.86s">
+  <path d="M350.96 41.88L357.68 45.24L350.96 48.6L344.24 45.24z" fill="#BAE6FD"/>
+  <path d="M344.24 45.24L350.96 48.6L350.96 87L344.24 83.64z" fill="#0284C7"/>
+  <path d="M350.96 48.6L357.68 45.24L357.68 83.64L350.96 87z" fill="#38BDF8"/>
+  </g></g>
+  <g clip-path="url(#bar3)"><g class="piston" style="animation-delay:-1.29s">
+  <path d="M359.84 58.32L366.56 61.68L359.84 65.04L353.12 61.68z" fill="#0EA5E9"/>
+  <path d="M353.12 61.68L359.84 65.04L359.84 91.44L353.12 88.08z" fill="#0C4A6E"/>
+  <path d="M359.84 65.04L366.56 61.68L366.56 88.08L359.84 91.44z" fill="#0369A1"/>
+  </g></g>
+  <g clip-path="url(#bar4)"><g class="piston" style="animation-delay:-1.72s">
+  <path d="M368.72 72.36L375.44 75.72L368.72 79.08L362 75.72z" fill="#0EA5E9"/>
+  <path d="M362 75.72L368.72 79.08L368.72 95.88L362 92.52z" fill="#0C4A6E"/>
+  <path d="M368.72 79.08L375.44 75.72L375.44 92.52L368.72 95.88z" fill="#0369A1"/>
+  </g></g>
+  <text x="28" y="40" font-size="10" class="mono" textLength="133"><tspan fill="#38BDF8" font-weight="700">LEVEL 02 · VOICE AI</tspan></text>
   <text x="28" y="70" font-size="20" textLength="45"><tspan fill="#F8FAFC" font-weight="700">Aura</tspan></text>
   <path d="M84 67l9-9m-6.75 0h6.75v6.75" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="28" y="95" font-size="12.5"><tspan fill="#94A3B8">Streaming voice agent with real-time barge-in.</tspan></text>
-  <text x="28" y="114" font-size="12.5"><tspan fill="#94A3B8">Sub-500 ms first audio, 100 concurrent sessions.</tspan></text>
-  <rect x="28" y="131" width="62.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="59.4" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="42"><tspan fill="#94A3B8">FastAPI</tspan></text>
-  <rect x="98.8" y="131" width="69.2" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="133.4" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="48"><tspan fill="#94A3B8">Deepgram</tspan></text>
-  <rect x="176" y="131" width="62.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="207.4" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="42"><tspan fill="#94A3B8">Llama 3</tspan></text>
-  <rect x="246.8" y="131" width="69.2" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="281.4" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="48"><tspan fill="#94A3B8">Cartesia</tspan></text>
-  <path class="bar" style="animation-delay:-0s" d="M330 41v14" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round"/>
-  <path class="bar" style="animation-delay:-0.37s" d="M342 35v26" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round"/>
-  <path class="bar" style="animation-delay:-0.74s" d="M354 29v38" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round"/>
-  <path class="bar" style="animation-delay:-1.11s" d="M366 25v46" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round"/>
-  <path class="bar" style="animation-delay:-0.18s" d="M378 31v34" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round"/>
-  <path class="bar" style="animation-delay:-0.55s" d="M390 36v24" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round"/>
-  <path class="bar" style="animation-delay:-0.92s" d="M402 42v12" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="28" y="101" font-size="17" class="mono" textLength="71.4"><tspan fill="#F8FAFC" font-weight="700">&lt;500 ms</tspan></text>
+  <text x="108.4" y="101" font-size="11.5"><tspan fill="#94A3B8">to first audio</tspan></text>
+  <text x="28" y="131" font-size="12.5"><tspan fill="#94A3B8">A voice agent you can interrupt mid-sentence.</tspan></text>
+  <rect x="28" y="146" width="62.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="59.4" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="42"><tspan fill="#94A3B8">FastAPI</tspan></text>
+  <rect x="98.8" y="146" width="69.2" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="133.4" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="48"><tspan fill="#94A3B8">Deepgram</tspan></text>
+  <rect x="176" y="146" width="62.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="207.4" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="42"><tspan fill="#94A3B8">Llama 3</tspan></text>
+  <rect x="246.8" y="146" width="69.2" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="281.4" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="48"><tspan fill="#94A3B8">Cartesia</tspan></text>
 </svg>

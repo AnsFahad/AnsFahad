@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="288" viewBox="0 0 880 288" role="img" aria-label="QWERTY pipeline: Video, YOLO-World, ByteTrack, Depth, Fast rules, VLM check. Results: 30 FPS 1080p on an RTX 3050 laptop; 6 / 6 CCTV incidents found, 8 clips; IN TRAINING Dashcam search, not reliable yet">
+  <style><![CDATA[
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .lit { animation: lit 8s linear infinite; }
+    @keyframes lit { 0% { opacity: 0.9; } 14%, 100% { opacity: 0; } }
+    .hop { animation: hop 8s ease-in-out infinite; }
+    @keyframes hop { 0% { transform: translate(0, 0); opacity: 1; } 6% { transform: translate(0px, 0px); } 11% { transform: translate(70px, -27.5px); } 22% { transform: translate(140px, -7px); } 27% { transform: translate(210px, -34.5px); } 38% { transform: translate(280px, -14px); } 43% { transform: translate(350px, -41.5px); } 54% { transform: translate(420px, -21px); } 59% { transform: translate(490px, -48.5px); } 70% { transform: translate(560px, -28px); } 75% { transform: translate(630px, -55.5px); } 80% { transform: translate(700px, -35px); } 92% { transform: translate(700px, -35px); opacity: 1; } 98%, 100% { transform: translate(700px, -35px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#94A3B8"/></pattern></defs>
+  <rect x="1" y="1" width="878" height="286" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <rect x="1.5" y="1.5" width="877" height="285" rx="9.5" fill="url(#grid)" opacity="0.10"/>
+  <text x="28" y="36" font-size="11" class="mono" textLength="144.4"><tspan fill="#38BDF8" font-weight="700">MISSION 01 · QWERTY</tspan></text>
+  <path d="M90 126L230 119L370 112L510 105L650 98L790 91" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="4 6" opacity="0.4"/>
+  <path d="M90 104.4L133.2 126L90 147.6L46.8 126z" fill="#475569"/>
+  <path d="M46.8 126L90 147.6L90 156L46.8 134.4z" fill="#1E293B"/>
+  <path d="M90 147.6L133.2 126L133.2 134.4L90 156z" fill="#2B384A"/>
+  <path d="M90 104.4L133.2 126L90 147.6L46.8 126z" fill="#38BDF8" class="lit" opacity="0" style="animation-delay:0s"/>
+  <text x="90" y="176" font-size="12.5" text-anchor="middle"><tspan fill="#F8FAFC" font-weight="700">Video</tspan></text>
+  <text x="90" y="192" font-size="9.5" text-anchor="middle" class="mono" textLength="79.8"><tspan fill="#94A3B8">file or stream</tspan></text>
+  <path d="M230 97.4L273.2 119L230 140.6L186.8 119z" fill="#475569"/>
+  <path d="M186.8 119L230 140.6L230 149L186.8 127.4z" fill="#1E293B"/>
+  <path d="M230 140.6L273.2 119L273.2 127.4L230 149z" fill="#2B384A"/>
+  <path d="M230 97.4L273.2 119L230 140.6L186.8 119z" fill="#38BDF8" class="lit" opacity="0" style="animation-delay:1.28s"/>
+  <text x="230" y="169" font-size="12.5" text-anchor="middle"><tspan fill="#F8FAFC" font-weight="700">YOLO-World</tspan></text>
+  <text x="230" y="185" font-size="9.5" text-anchor="middle" class="mono" textLength="34.2"><tspan fill="#94A3B8">detect</tspan></text>
+  <path d="M370 90.4L413.2 112L370 133.6L326.8 112z" fill="#475569"/>
+  <path d="M326.8 112L370 133.6L370 142L326.8 120.4z" fill="#1E293B"/>
+  <path d="M370 133.6L413.2 112L413.2 120.4L370 142z" fill="#2B384A"/>
+  <path d="M370 90.4L413.2 112L370 133.6L326.8 112z" fill="#38BDF8" class="lit" opacity="0" style="animation-delay:2.56s"/>
+  <text x="370" y="162" font-size="12.5" text-anchor="middle"><tspan fill="#F8FAFC" font-weight="700">ByteTrack</tspan></text>
+  <text x="370" y="178" font-size="9.5" text-anchor="middle" class="mono" textLength="28.5"><tspan fill="#94A3B8">track</tspan></text>
+  <path d="M510 83.4L553.2 105L510 126.6L466.8 105z" fill="#475569"/>
+  <path d="M466.8 105L510 126.6L510 135L466.8 113.4z" fill="#1E293B"/>
+  <path d="M510 126.6L553.2 105L553.2 113.4L510 135z" fill="#2B384A"/>
+  <path d="M510 83.4L553.2 105L510 126.6L466.8 105z" fill="#38BDF8" class="lit" opacity="0" style="animation-delay:3.84s"/>
+  <text x="510" y="155" font-size="12.5" text-anchor="middle"><tspan fill="#F8FAFC" font-weight="700">Depth</tspan></text>
+  <text x="510" y="171" font-size="9.5" text-anchor="middle" class="mono" textLength="79.8"><tspan fill="#94A3B8">metres per box</tspan></text>
+  <path d="M650 76.4L693.2 98L650 119.6L606.8 98z" fill="#475569"/>
+  <path d="M606.8 98L650 119.6L650 128L606.8 106.4z" fill="#1E293B"/>
+  <path d="M650 119.6L693.2 98L693.2 106.4L650 128z" fill="#2B384A"/>
+  <path d="M650 76.4L693.2 98L650 119.6L606.8 98z" fill="#38BDF8" class="lit" opacity="0" style="animation-delay:5.12s"/>
+  <text x="650" y="148" font-size="12.5" text-anchor="middle"><tspan fill="#F8FAFC" font-weight="700">Fast rules</tspan></text>
+  <text x="650" y="164" font-size="9.5" text-anchor="middle" class="mono" textLength="62.7"><tspan fill="#94A3B8">every frame</tspan></text>
+  <path d="M790 69.4L833.2 91L790 112.6L746.8 91z" fill="#0EA5E9"/>
+  <path d="M746.8 91L790 112.6L790 121L746.8 99.4z" fill="#0C4A6E"/>
+  <path d="M790 112.6L833.2 91L833.2 99.4L790 121z" fill="#0369A1"/>
+  <path d="M790 69.4L833.2 91L790 112.6L746.8 91z" fill="#38BDF8" class="lit" opacity="0" style="animation-delay:6.4s"/>
+  <text x="790" y="141" font-size="12.5" text-anchor="middle"><tspan fill="#F8FAFC" font-weight="700">VLM check</tspan></text>
+  <text x="790" y="157" font-size="9.5" text-anchor="middle" class="mono" textLength="85.5"><tspan fill="#94A3B8">optional, async</tspan></text>
+  <g class="hop">
+  <path d="M90 106.2L103.2 112.8L90 119.4L76.8 112.8z" fill="#F8FAFC"/>
+  <path d="M76.8 112.8L90 119.4L90 132.6L76.8 126z" fill="#94A3B8"/>
+  <path d="M90 119.4L103.2 112.8L103.2 126L90 132.6z" fill="#CBD5E1"/>
+  </g>
+  <rect x="28" y="208" width="264" height="56" rx="6" fill="#0D1117" stroke="#1B222C"/>
+  <text x="42" y="232" font-size="17" class="mono" textLength="61.2"><tspan fill="#38BDF8" font-weight="700">30 FPS</tspan></text>
+  <text x="42" y="251" font-size="11.5"><tspan fill="#94A3B8">1080p on an RTX 3050 laptop</tspan></text>
+  <rect x="308" y="208" width="264" height="56" rx="6" fill="#0D1117" stroke="#1B222C"/>
+  <text x="322" y="232" font-size="17" class="mono" textLength="51"><tspan fill="#38BDF8" font-weight="700">6 / 6</tspan></text>
+  <text x="322" y="251" font-size="11.5"><tspan fill="#94A3B8">CCTV incidents found, 8 clips</tspan></text>
+  <rect x="588" y="208" width="264" height="56" rx="6" fill="#0D1117" stroke="#1B222C"/>
+  <text x="602" y="232" font-size="17" class="mono" textLength="112.2"><tspan fill="#38BDF8" font-weight="700">IN TRAINING</tspan></text>
+  <text x="602" y="251" font-size="11.5"><tspan fill="#94A3B8">Dashcam search, not reliable yet</tspan></text>
+</svg>

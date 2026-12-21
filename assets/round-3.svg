@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="62" viewBox="0 0 880 62" role="img" aria-label="ROUND 3. Video arrives at 30 FPS. The smart model is slow. Your move?">
+  <style><![CDATA[
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .float { animation: float 1.6s ease-in-out infinite alternate; }
+    @keyframes float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
+    .press { animation: press 2.4s ease-in-out infinite; }
+    @keyframes press { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(3px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1" y="1" width="878" height="60" rx="8" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <g class="float">
+  <path d="M44 19L56 25L44 31L32 25z" fill="#BAE6FD"/>
+  <path d="M32 25L44 31L44 43L32 37z" fill="#0284C7"/>
+  <path d="M44 31L56 25L56 37L44 43z" fill="#38BDF8"/>
+  </g>
+  <text x="72" y="35.5" font-size="11" class="mono" textLength="53.2"><tspan fill="#38BDF8" font-weight="700">ROUND 3</tspan></text>
+  <text x="172" y="36" font-size="14"><tspan fill="#F8FAFC" font-weight="700">Video arrives at 30 FPS. The smart model is slow. Your move?</tspan></text>
+  <rect x="802.4" width="49.6" height="26" rx="6" y="20" fill="#0284C7"/>
+  <g class="press"><rect x="802.4" width="49.6" height="26" rx="6" y="16" fill="#38BDF8"/>
+  <text x="827.2" y="32.6" font-size="10" text-anchor="middle" class="mono" textLength="24"><tspan fill="#090B0E" font-weight="700">PLAY</tspan></text>
+  </g>
+</svg>

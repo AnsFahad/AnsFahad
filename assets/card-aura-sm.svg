@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="330" viewBox="0 0 432 330" role="img" aria-label="Aura: A voice agent you can interrupt mid-sentence.">
+  <style><![CDATA[
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .piston { animation: piston 1.1s ease-in-out infinite alternate both; }
+    @keyframes piston { from { transform: translateY(0); } to { transform: translateY(18px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <defs><clipPath id="bar0"><path d="M180.72 4.14V94.14L190.8 99.18L200.88 94.14V4.14z"/></clipPath><clipPath id="bar1"><path d="M194.04 10.8V100.8L204.12 105.84L214.2 100.8V10.8z"/></clipPath><clipPath id="bar2"><path d="M207.36 17.46V107.46L217.44 112.5L227.52 107.46V17.46z"/></clipPath><clipPath id="bar3"><path d="M220.68 24.12V114.12L230.76 119.16L240.84 114.12V24.12z"/></clipPath><clipPath id="bar4"><path d="M234 30.78V120.78L244.08 125.82L254.16 120.78V30.78z"/></clipPath></defs>
+  <rect x="1" y="1" width="430" height="328" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <path d="M216 72L288 108L216 144L144 108z" fill="#151C25"/>
+  <path d="M144 108L216 144L216 152.1L144 116.1z" fill="#0B1016"/>
+  <path d="M216 144L288 108L288 116.1L216 152.1z" fill="#10161E"/>
+  <g clip-path="url(#bar0)"><g class="piston" style="animation-delay:-0s">
+  <path d="M190.8 62.1L200.88 67.14L190.8 72.18L180.72 67.14z" fill="#0EA5E9"/>
+  <path d="M180.72 67.14L190.8 72.18L190.8 99.18L180.72 94.14z" fill="#0C4A6E"/>
+  <path d="M190.8 72.18L200.88 67.14L200.88 94.14L190.8 99.18z" fill="#0369A1"/>
+  </g></g>
+  <g clip-path="url(#bar1)"><g class="piston" style="animation-delay:-0.43s">
+  <path d="M204.12 52.56L214.2 57.6L204.12 62.64L194.04 57.6z" fill="#0EA5E9"/>
+  <path d="M194.04 57.6L204.12 62.64L204.12 105.84L194.04 100.8z" fill="#0C4A6E"/>
+  <path d="M204.12 62.64L214.2 57.6L214.2 100.8L204.12 105.84z" fill="#0369A1"/>
+  </g></g>
+  <g clip-path="url(#bar2)"><g class="piston" style="animation-delay:-0.86s">
+  <path d="M217.44 44.82L227.52 49.86L217.44 54.9L207.36 49.86z" fill="#BAE6FD"/>
+  <path d="M207.36 49.86L217.44 54.9L217.44 112.5L207.36 107.46z" fill="#0284C7"/>
+  <path d="M217.44 54.9L227.52 49.86L227.52 107.46L217.44 112.5z" fill="#38BDF8"/>
+  </g></g>
+  <g clip-path="url(#bar3)"><g class="piston" style="animation-delay:-1.29s">
+  <path d="M230.76 69.48L240.84 74.52L230.76 79.56L220.68 74.52z" fill="#0EA5E9"/>
+  <path d="M220.68 74.52L230.76 79.56L230.76 119.16L220.68 114.12z" fill="#0C4A6E"/>
+  <path d="M230.76 79.56L240.84 74.52L240.84 114.12L230.76 119.16z" fill="#0369A1"/>
+  </g></g>
+  <g clip-path="url(#bar4)"><g class="piston" style="animation-delay:-1.72s">
+  <path d="M244.08 90.54L254.16 95.58L244.08 100.62L234 95.58z" fill="#0EA5E9"/>
+  <path d="M234 95.58L244.08 100.62L244.08 125.82L234 120.78z" fill="#0C4A6E"/>
+  <path d="M244.08 100.62L254.16 95.58L254.16 120.78L244.08 125.82z" fill="#0369A1"/>
+  </g></g>
+  <text x="28" y="192" font-size="22" class="mono" textLength="113.6"><tspan fill="#38BDF8" font-weight="700">VOICE AI</tspan></text>
+  <text x="28" y="236" font-size="42"><tspan fill="#F8FAFC" font-weight="700">Aura</tspan></text>
+  <text x="28" y="280" font-size="34" class="mono" textLength="142.8"><tspan fill="#38BDF8" font-weight="700">&lt;500 ms</tspan></text>
+  <text x="28" y="309" font-size="24"><tspan fill="#94A3B8">to first audio</tspan></text>
+</svg>

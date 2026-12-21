@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="128" viewBox="0 0 880 128" role="img" aria-label="THINK LIKE AN ENGINEER. Four real problems from these projects. Pick what you would do.">
+  <style><![CDATA[
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .float { animation: float 1.6s ease-in-out infinite alternate; }
+    @keyframes float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#94A3B8"/></pattern></defs>
+  <rect x="1" y="1" width="878" height="126" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <rect x="1.5" y="1.5" width="877" height="125" rx="9.5" fill="url(#grid)" opacity="0.10"/>
+  <text x="28" y="40" font-size="10" class="mono" textLength="147"><tspan fill="#38BDF8" font-weight="700">PLAYABLE · NO SIGN-IN</tspan></text>
+  <text x="28" y="74" font-size="24" class="mono" textLength="316.8"><tspan fill="#F8FAFC" font-weight="700">THINK LIKE AN ENGINEER</tspan></text>
+  <text x="28" y="100" font-size="13.5"><tspan fill="#94A3B8">Four real problems from these projects. Pick what you would do.</tspan></text>
+  <g class="float" style="animation-delay:-0s">
+  <path d="M658.75 44L677.75 53.5L658.75 63L639.75 53.5z" fill="#0EA5E9"/>
+  <path d="M639.75 53.5L658.75 63L658.75 82L639.75 72.5z" fill="#0C4A6E"/>
+  <path d="M658.75 63L677.75 53.5L677.75 72.5L658.75 82z" fill="#0369A1"/>
+  <text x="658.75" y="58.44" font-size="15.2" text-anchor="middle" class="mono" textLength="9.12"><tspan fill="#090B0E" font-weight="700">A</tspan></text>
+  </g>
+  <g class="float" style="animation-delay:-0.7s">
+  <path d="M706.25 44L725.25 53.5L706.25 63L687.25 53.5z" fill="#0EA5E9"/>
+  <path d="M687.25 53.5L706.25 63L706.25 82L687.25 72.5z" fill="#0C4A6E"/>
+  <path d="M706.25 63L725.25 53.5L725.25 72.5L706.25 82z" fill="#0369A1"/>
+  <text x="706.25" y="58.44" font-size="15.2" text-anchor="middle" class="mono" textLength="9.12"><tspan fill="#090B0E" font-weight="700">B</tspan></text>
+  </g>
+  <g class="float" style="animation-delay:-1.4s">
+  <path d="M753.75 44L772.75 53.5L753.75 63L734.75 53.5z" fill="#0EA5E9"/>
+  <path d="M734.75 53.5L753.75 63L753.75 82L734.75 72.5z" fill="#0C4A6E"/>
+  <path d="M753.75 63L772.75 53.5L772.75 72.5L753.75 82z" fill="#0369A1"/>
+  <text x="753.75" y="58.44" font-size="15.2" text-anchor="middle" class="mono" textLength="9.12"><tspan fill="#090B0E" font-weight="700">C</tspan></text>
+  </g>
+  <g class="float" style="animation-delay:-2.1s">
+  <path d="M801.25 44L820.25 53.5L801.25 63L782.25 53.5z" fill="#BAE6FD"/>
+  <path d="M782.25 53.5L801.25 63L801.25 82L782.25 72.5z" fill="#0284C7"/>
+  <path d="M801.25 63L820.25 53.5L820.25 72.5L801.25 82z" fill="#38BDF8"/>
+  <text x="801.25" y="58.44" font-size="15.2" text-anchor="middle" class="mono" textLength="9.12"><tspan fill="#090B0E" font-weight="700">?</tspan></text>
+  </g>
+</svg>

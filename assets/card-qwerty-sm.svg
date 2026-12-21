@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="330" viewBox="0 0 432 330" role="img" aria-label="QWERTY: Finds incidents in video from a prompt or a photo.">
+  <style><![CDATA[
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .beam { animation: beam 2.6s ease-in-out infinite alternate; }
+    @keyframes beam { from { opacity: 0.12; } to { opacity: 0.42; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1" y="1" width="430" height="328" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <path d="M216 72L288 108L216 144L144 108z" fill="#151C25"/>
+  <path d="M144 108L216 144L216 152.1L144 116.1z" fill="#0B1016"/>
+  <path d="M216 144L288 108L288 116.1L216 152.1z" fill="#10161E"/>
+  <path d="M216 34.2L232.2 42.3L216 50.4L199.8 42.3z" fill="#475569"/>
+  <path d="M199.8 42.3L216 50.4L216 99L199.8 90.9z" fill="#1E293B"/>
+  <path d="M216 50.4L232.2 42.3L232.2 90.9L216 99z" fill="#2B384A"/>
+  <path d="M216 14.4L243 27.9L216 41.4L189 27.9z" fill="#BAE6FD"/>
+  <path d="M189 27.9L216 41.4L216 55.8L189 42.3z" fill="#0284C7"/>
+  <path d="M216 41.4L243 27.9L243 42.3L216 55.8z" fill="#38BDF8"/>
+  <path d="M228.6 42.3L261 117.9L214.2 137.7L176.4 118.8z" fill="#38BDF8" class="beam"/>
+  <path d="M219.6 105.3L239.4 115.2L226.8 121.5L207 111.6z" fill="#F8FAFC"/>
+  <path d="M207 111.6L226.8 121.5L226.8 127.8L207 117.9z" fill="#94A3B8"/>
+  <path d="M226.8 121.5L239.4 115.2L239.4 121.5L226.8 127.8z" fill="#CBD5E1"/>
+  <path d="M222.3 103.05L233.1 108.45L222.3 113.85L211.5 108.45z" fill="#475569"/>
+  <path d="M211.5 108.45L222.3 113.85L222.3 118.35L211.5 112.95z" fill="#1E293B"/>
+  <path d="M222.3 113.85L233.1 108.45L233.1 112.95L222.3 118.35z" fill="#2B384A"/>
+  <text x="28" y="192" font-size="22" class="mono" textLength="213"><tspan fill="#38BDF8" font-weight="700">COMPUTER VISION</tspan></text>
+  <text x="28" y="236" font-size="42"><tspan fill="#F8FAFC" font-weight="700">QWERTY</tspan></text>
+  <text x="28" y="280" font-size="34" class="mono" textLength="122.4"><tspan fill="#38BDF8" font-weight="700">30 FPS</tspan></text>
+  <text x="28" y="309" font-size="24"><tspan fill="#94A3B8">1080p on a laptop GPU</tspan></text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="330" viewBox="0 0 432 330" role="img" aria-label="AutoQuest: Vision-language-action stack for a 6-DoF arm.">
+  <style><![CDATA[
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .arm { animation: arm 3.2s ease-in-out infinite alternate; }
+    @keyframes arm { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1" y="1" width="430" height="328" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <path d="M216 72L288 108L216 144L144 108z" fill="#151C25"/>
+  <path d="M144 108L216 144L216 152.1L144 116.1z" fill="#0B1016"/>
+  <path d="M216 144L288 108L288 116.1L216 152.1z" fill="#10161E"/>
+  <path d="M262.8 86.4L277.2 93.6L262.8 100.8L248.4 93.6z" fill="#0EA5E9"/>
+  <path d="M248.4 93.6L262.8 100.8L262.8 115.2L248.4 108z" fill="#0C4A6E"/>
+  <path d="M262.8 100.8L277.2 93.6L277.2 108L262.8 115.2z" fill="#0369A1"/>
+  <path d="M216 80.1L252 98.1L216 116.1L180 98.1z" fill="#475569"/>
+  <path d="M180 98.1L216 116.1L216 124.2L180 106.2z" fill="#1E293B"/>
+  <path d="M216 116.1L252 98.1L252 106.2L216 124.2z" fill="#2B384A"/>
+  <path d="M216 76.5L234 85.5L216 94.5L198 85.5z" fill="#F8FAFC"/>
+  <path d="M198 85.5L216 94.5L216 107.1L198 98.1z" fill="#94A3B8"/>
+  <path d="M216 94.5L234 85.5L234 98.1L216 107.1z" fill="#CBD5E1"/>
+  <g transform="translate(216 81.9)"><g class="arm">
+  <path d="M0 0L-12.6 -34.2L27 -41.4" fill="none" stroke="#475569" stroke-width="9.36" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M0 0L-12.6 -34.2L27 -41.4M27 -41.4v9.9" fill="none" stroke="#38BDF8" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 -36.45L36.9 -31.5L27 -26.55L17.1 -31.5z" fill="#BAE6FD"/>
+  <path d="M17.1 -31.5L27 -26.55L27 -16.65L17.1 -21.6z" fill="#0284C7"/>
+  <path d="M27 -26.55L36.9 -31.5L36.9 -21.6L27 -16.65z" fill="#38BDF8"/>
+  </g></g>
+  <text x="28" y="192" font-size="22" class="mono" textLength="113.6"><tspan fill="#38BDF8" font-weight="700">ROBOTICS</tspan></text>
+  <text x="28" y="236" font-size="42"><tspan fill="#F8FAFC" font-weight="700">AutoQuest</tspan></text>
+  <text x="28" y="280" font-size="34" class="mono" textLength="122.4"><tspan fill="#38BDF8" font-weight="700">30 FPS</tspan></text>
+  <text x="28" y="309" font-size="24"><tspan fill="#94A3B8">arm control over UDP</tspan></text>
+</svg>

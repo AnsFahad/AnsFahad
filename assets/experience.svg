@@ -1,48 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="224" viewBox="0 0 880 224" role="img" aria-label="Experience, honors and current focus">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="232" viewBox="0 0 880 232" role="img" aria-label="Experience, honors and current focus">
   <style><![CDATA[
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
-    .enter { animation: enter 0.45s ease-out both; }
-    @keyframes enter { from { opacity: 0; transform: translateY(6px); } }
     .live { animation: pulse 1.8s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
-  <rect x="1" y="1" width="878" height="222" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
-  <path d="M456 1.5v221" stroke="#1F242D"/>
-  <text x="28" y="35" font-size="10" class="mono" textLength="70"><tspan fill="#64748B" font-weight="700">EXPERIENCE</tspan></text>
-  <path d="M34 66v108" stroke="#38BDF8" stroke-width="1.4" opacity="0.4"/>
-  <g class="enter" style="animation-delay:0.15s">
-  <circle cx="34" cy="66" r="4.5" fill="#090B0E" stroke="#38BDF8" stroke-width="1.6"/>
-  <text x="54" y="70" font-size="13"><tspan fill="#F8FAFC" font-weight="700">AVEVA</tspan><tspan fill="#94A3B8"> · AI/ML Intern</tspan></text>
-  <text x="432" y="70" font-size="10.5" text-anchor="end" class="mono" textLength="25.2"><tspan fill="#64748B">2026</tspan></text>
-  <text x="54" y="89" font-size="11.5"><tspan fill="#94A3B8">6-signal memory decay engine, GDPR cleanup &amp; DAG dedup</tspan></text>
-  </g>
-  <g class="enter" style="animation-delay:0.27s">
-  <circle cx="34" cy="120" r="4.5" fill="#090B0E" stroke="#38BDF8" stroke-width="1.6"/>
-  <text x="54" y="124" font-size="13"><tspan fill="#F8FAFC" font-weight="700">Amazon MLSS</tspan><tspan fill="#94A3B8"> · ML Summer School Fellow</tspan></text>
-  <text x="432" y="124" font-size="10.5" text-anchor="end" class="mono" textLength="25.2"><tspan fill="#64748B">2025</tspan></text>
-  <text x="54" y="143" font-size="11.5"><tspan fill="#94A3B8">Selected top 3,000 nationwide</tspan></text>
-  </g>
-  <g class="enter" style="animation-delay:0.39s">
-  <circle cx="34" cy="174" r="4.5" fill="#090B0E" stroke="#38BDF8" stroke-width="1.6"/>
-  <text x="54" y="178" font-size="13"><tspan fill="#F8FAFC" font-weight="700">SDC NITW</tspan><tspan fill="#94A3B8"> · Executive Member</tspan></text>
-  <text x="432" y="178" font-size="10.5" text-anchor="end" class="mono" textLength="75.6"><tspan fill="#64748B">2024–Present</tspan></text>
-  <text x="54" y="197" font-size="11.5"><tspan fill="#94A3B8">Software Development Club, NIT Warangal</tspan></text>
-  </g>
-  <text x="480" y="35" font-size="10" class="mono" textLength="154"><tspan fill="#64748B" font-weight="700">HONORS &amp; CURRENT FOCUS</tspan></text>
-  <polygon transform="translate(486 60)" points="0,-5.5 1.5,-1.8 5.4,-1.7 2.3,0.8 3.3,4.6 0,2.4 -3.3,4.6 -2.3,0.8 -5.4,-1.7 -1.5,-1.8" fill="#38BDF8"/>
-  <text x="500" y="64" font-size="11.5"><tspan fill="#F8FAFC" font-weight="700">JEE Main 2023</tspan><tspan fill="#94A3B8"> · AIR 2,415 (Top 0.2% of 1.2M+)</tspan></text>
-  <polygon transform="translate(486 82)" points="0,-5.5 1.5,-1.8 5.4,-1.7 2.3,0.8 3.3,4.6 0,2.4 -3.3,4.6 -2.3,0.8 -5.4,-1.7 -1.5,-1.8" fill="#38BDF8"/>
-  <text x="500" y="86" font-size="11.5"><tspan fill="#F8FAFC" font-weight="700">JEE Advanced 2023</tspan><tspan fill="#94A3B8"> · AIR 9,684</tspan></text>
-  <polygon transform="translate(486 104)" points="0,-5.5 1.5,-1.8 5.4,-1.7 2.3,0.8 3.3,4.6 0,2.4 -3.3,4.6 -2.3,0.8 -5.4,-1.7 -1.5,-1.8" fill="#38BDF8"/>
-  <text x="500" y="108" font-size="11.5"><tspan fill="#F8FAFC" font-weight="700">GS India Hackathon</tspan><tspan fill="#94A3B8"> · All India Rank 231</tspan></text>
-  <polygon transform="translate(486 126)" points="0,-5.5 1.5,-1.8 5.4,-1.7 2.3,0.8 3.3,4.6 0,2.4 -3.3,4.6 -2.3,0.8 -5.4,-1.7 -1.5,-1.8" fill="#38BDF8"/>
-  <text x="500" y="130" font-size="11.5"><tspan fill="#F8FAFC" font-weight="700">HackOn With Amazon</tspan><tspan fill="#94A3B8"> · Cleared S5 &amp; S6 Coding Rounds</tspan></text>
-  <polygon transform="translate(486 148)" points="0,-5.5 1.5,-1.8 5.4,-1.7 2.3,0.8 3.3,4.6 0,2.4 -3.3,4.6 -2.3,0.8 -5.4,-1.7 -1.5,-1.8" fill="#38BDF8"/>
-  <text x="500" y="152" font-size="11.5"><tspan fill="#F8FAFC" font-weight="700">IGNITW 2025</tspan><tspan fill="#94A3B8"> · Runner-up</tspan></text>
-  <path d="M480 167h372" stroke="#1F242D"/>
-  <circle class="live" cx="486" cy="183" r="3" fill="#10B981"/>
-  <text x="500" y="187" font-size="11.5"><tspan fill="#F8FAFC" font-weight="700">NOW</tspan><tspan fill="#94A3B8"> · Training de-biased BADAS-Open crash models</tspan></text>
-  <text x="500" y="204" font-size="11"><tspan fill="#64748B">NIT Warangal</tspan></text>
+  <rect x="1" y="1" width="878" height="230" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <path d="M456 1.5v229" stroke="#1F242D"/>
+  <text x="28" y="36" font-size="10" class="mono" textLength="154"><tspan fill="#38BDF8" font-weight="700">EXPERIENCE · QUEST LOG</tspan></text>
+  <path d="M37 68v112" stroke="#38BDF8" stroke-width="1.4" opacity="0.4"/>
+  <path d="M37 61L45 65L37 69L29 65z" fill="#BAE6FD"/>
+  <path d="M29 65L37 69L37 77L29 73z" fill="#0284C7"/>
+  <path d="M37 69L45 65L45 73L37 77z" fill="#38BDF8"/>
+  <text x="58" y="74" font-size="13"><tspan fill="#F8FAFC" font-weight="700">AVEVA</tspan><tspan fill="#94A3B8"> · AI/ML Intern</tspan></text>
+  <text x="432" y="74" font-size="10.5" text-anchor="end" class="mono" textLength="25.2"><tspan fill="#64748B">2026</tspan></text>
+  <text x="58" y="93" font-size="11.5"><tspan fill="#94A3B8">6-signal memory decay engine, GDPR cleanup &amp; DAG dedup</tspan></text>
+  <path d="M37 115L45 119L37 123L29 119z" fill="#0EA5E9"/>
+  <path d="M29 119L37 123L37 131L29 127z" fill="#0C4A6E"/>
+  <path d="M37 123L45 119L45 127L37 131z" fill="#0369A1"/>
+  <text x="58" y="128" font-size="13"><tspan fill="#F8FAFC" font-weight="700">Amazon MLSS</tspan><tspan fill="#94A3B8"> · ML Summer School Fellow</tspan></text>
+  <text x="432" y="128" font-size="10.5" text-anchor="end" class="mono" textLength="25.2"><tspan fill="#64748B">2025</tspan></text>
+  <text x="58" y="147" font-size="11.5"><tspan fill="#94A3B8">Selected top 3,000 nationwide</tspan></text>
+  <path d="M37 169L45 173L37 177L29 173z" fill="#0EA5E9"/>
+  <path d="M29 173L37 177L37 185L29 181z" fill="#0C4A6E"/>
+  <path d="M37 177L45 173L45 181L37 185z" fill="#0369A1"/>
+  <text x="58" y="182" font-size="13"><tspan fill="#F8FAFC" font-weight="700">SDC NITW</tspan><tspan fill="#94A3B8"> · Executive Member</tspan></text>
+  <text x="432" y="182" font-size="10.5" text-anchor="end" class="mono" textLength="75.6"><tspan fill="#64748B">2024–Present</tspan></text>
+  <text x="58" y="201" font-size="11.5"><tspan fill="#94A3B8">Software Development Club, NIT Warangal</tspan></text>
+  <text x="480" y="36" font-size="10" class="mono" textLength="210"><tspan fill="#38BDF8" font-weight="700">HONORS · ACHIEVEMENTS UNLOCKED</tspan></text>
+  <path d="M487 56.5L492.5 59.25L487 62L481.5 59.25z" fill="#BAE6FD"/>
+  <path d="M481.5 59.25L487 62L487 67.5L481.5 64.75z" fill="#0284C7"/>
+  <path d="M487 62L492.5 59.25L492.5 64.75L487 67.5z" fill="#38BDF8"/>
+  <text x="504" y="66" font-size="11.5"><tspan fill="#F8FAFC" font-weight="700">JEE Main 2023</tspan><tspan fill="#94A3B8"> · AIR 2,415 (Top 0.2% of 1.2M+)</tspan></text>
+  <path d="M487 78.5L492.5 81.25L487 84L481.5 81.25z" fill="#BAE6FD"/>
+  <path d="M481.5 81.25L487 84L487 89.5L481.5 86.75z" fill="#0284C7"/>
+  <path d="M487 84L492.5 81.25L492.5 86.75L487 89.5z" fill="#38BDF8"/>
+  <text x="504" y="88" font-size="11.5"><tspan fill="#F8FAFC" font-weight="700">JEE Advanced 2023</tspan><tspan fill="#94A3B8"> · AIR 9,684</tspan></text>
+  <path d="M487 100.5L492.5 103.25L487 106L481.5 103.25z" fill="#BAE6FD"/>
+  <path d="M481.5 103.25L487 106L487 111.5L481.5 108.75z" fill="#0284C7"/>
+  <path d="M487 106L492.5 103.25L492.5 108.75L487 111.5z" fill="#38BDF8"/>
+  <text x="504" y="110" font-size="11.5"><tspan fill="#F8FAFC" font-weight="700">GS India Hackathon</tspan><tspan fill="#94A3B8"> · All India Rank 231</tspan></text>
+  <path d="M487 122.5L492.5 125.25L487 128L481.5 125.25z" fill="#BAE6FD"/>
+  <path d="M481.5 125.25L487 128L487 133.5L481.5 130.75z" fill="#0284C7"/>
+  <path d="M487 128L492.5 125.25L492.5 130.75L487 133.5z" fill="#38BDF8"/>
+  <text x="504" y="132" font-size="11.5"><tspan fill="#F8FAFC" font-weight="700">HackOn With Amazon</tspan><tspan fill="#94A3B8"> · Cleared S5 &amp; S6 Coding Rounds</tspan></text>
+  <path d="M487 144.5L492.5 147.25L487 150L481.5 147.25z" fill="#BAE6FD"/>
+  <path d="M481.5 147.25L487 150L487 155.5L481.5 152.75z" fill="#0284C7"/>
+  <path d="M487 150L492.5 147.25L492.5 152.75L487 155.5z" fill="#38BDF8"/>
+  <text x="504" y="154" font-size="11.5"><tspan fill="#F8FAFC" font-weight="700">IGNITW 2025</tspan><tspan fill="#94A3B8"> · Runner-up</tspan></text>
+  <path d="M480 171h372" stroke="#1F242D"/>
+  <circle class="live" cx="487" cy="189" r="3" fill="#10B981"/>
+  <text x="504" y="192.5" font-size="10" class="mono" textLength="78"><tspan fill="#F8FAFC" font-weight="700">CURRENT QUEST</tspan></text>
+  <text x="504" y="211" font-size="11.5"><tspan fill="#94A3B8">Training de-biased BADAS-Open crash models</tspan></text>
 </svg>

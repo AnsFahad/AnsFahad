@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="330" viewBox="0 0 432 330" role="img" aria-label="PulseStack CDP: Customer data platform with an 11M-row warehouse.">
+  <style><![CDATA[
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .led { animation: led 1.6s steps(1, end) infinite both; }
+    @keyframes led { 0% { opacity: 1; } 45% { opacity: 0.15; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1" y="1" width="430" height="328" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <path d="M216 72L288 108L216 144L144 108z" fill="#151C25"/>
+  <path d="M144 108L216 144L216 152.1L144 116.1z" fill="#0B1016"/>
+  <path d="M216 144L288 108L288 116.1L216 152.1z" fill="#10161E"/>
+  <path d="M216 69.84L243 83.34L216 96.84L189 83.34z" fill="#475569"/>
+  <path d="M189 83.34L216 96.84L216 104.4L189 90.9z" fill="#1E293B"/>
+  <path d="M216 96.84L243 83.34L243 90.9L216 104.4z" fill="#2B384A"/>
+  <path d="M221.4 96.66L230.4 92.16L230.4 94.68L221.4 99.18z" fill="#38BDF8" class="led" style="animation-delay:-0s"/>
+  <path d="M216 60.48L243 73.98L216 87.48L189 73.98z" fill="#475569"/>
+  <path d="M189 73.98L216 87.48L216 95.04L189 81.54z" fill="#1E293B"/>
+  <path d="M216 87.48L243 73.98L243 81.54L216 95.04z" fill="#2B384A"/>
+  <path d="M221.4 87.3L230.4 82.8L230.4 85.32L221.4 89.82z" fill="#38BDF8" class="led" style="animation-delay:-0.6s"/>
+  <path d="M216 51.12L243 64.62L216 78.12L189 64.62z" fill="#475569"/>
+  <path d="M189 64.62L216 78.12L216 85.68L189 72.18z" fill="#1E293B"/>
+  <path d="M216 78.12L243 64.62L243 72.18L216 85.68z" fill="#2B384A"/>
+  <path d="M221.4 77.94L230.4 73.44L230.4 75.96L221.4 80.46z" fill="#38BDF8" class="led" style="animation-delay:-1.2s"/>
+  <path d="M216 41.76L243 55.26L216 68.76L189 55.26z" fill="#475569"/>
+  <path d="M189 55.26L216 68.76L216 76.32L189 62.82z" fill="#1E293B"/>
+  <path d="M216 68.76L243 55.26L243 62.82L216 76.32z" fill="#2B384A"/>
+  <path d="M221.4 68.58L230.4 64.08L230.4 66.6L221.4 71.1z" fill="#38BDF8" class="led" style="animation-delay:-0.2s"/>
+  <path d="M216 32.4L243 45.9L216 59.4L189 45.9z" fill="#475569"/>
+  <path d="M189 45.9L216 59.4L216 66.96L189 53.46z" fill="#1E293B"/>
+  <path d="M216 59.4L243 45.9L243 53.46L216 66.96z" fill="#2B384A"/>
+  <path d="M221.4 59.22L230.4 54.72L230.4 57.24L221.4 61.74z" fill="#38BDF8" class="led" style="animation-delay:-0.8s"/>
+  <path d="M216 23.04L243 36.54L216 50.04L189 36.54z" fill="#BAE6FD"/>
+  <path d="M189 36.54L216 50.04L216 57.6L189 44.1z" fill="#0284C7"/>
+  <path d="M216 50.04L243 36.54L243 44.1L216 57.6z" fill="#38BDF8"/>
+  <path d="M221.4 49.86L230.4 45.36L230.4 47.88L221.4 52.38z" fill="#38BDF8" class="led" style="animation-delay:-1.4s"/>
+  <path d="M250.2 86.94L277.2 100.44L250.2 113.94L223.2 100.44z" fill="#475569"/>
+  <path d="M223.2 100.44L250.2 113.94L250.2 121.5L223.2 108z" fill="#1E293B"/>
+  <path d="M250.2 113.94L277.2 100.44L277.2 108L250.2 121.5z" fill="#2B384A"/>
+  <path d="M255.6 113.76L264.6 109.26L264.6 111.78L255.6 116.28z" fill="#38BDF8" class="led" style="animation-delay:-1s"/>
+  <path d="M250.2 77.58L277.2 91.08L250.2 104.58L223.2 91.08z" fill="#475569"/>
+  <path d="M223.2 91.08L250.2 104.58L250.2 112.14L223.2 98.64z" fill="#1E293B"/>
+  <path d="M250.2 104.58L277.2 91.08L277.2 98.64L250.2 112.14z" fill="#2B384A"/>
+  <path d="M255.6 104.4L264.6 99.9L264.6 102.42L255.6 106.92z" fill="#38BDF8" class="led" style="animation-delay:-0s"/>
+  <path d="M250.2 68.22L277.2 81.72L250.2 95.22L223.2 81.72z" fill="#475569"/>
+  <path d="M223.2 81.72L250.2 95.22L250.2 102.78L223.2 89.28z" fill="#1E293B"/>
+  <path d="M250.2 95.22L277.2 81.72L277.2 89.28L250.2 102.78z" fill="#2B384A"/>
+  <path d="M255.6 95.04L264.6 90.54L264.6 93.06L255.6 97.56z" fill="#38BDF8" class="led" style="animation-delay:-0.6s"/>
+  <path d="M250.2 58.86L277.2 72.36L250.2 85.86L223.2 72.36z" fill="#475569"/>
+  <path d="M223.2 72.36L250.2 85.86L250.2 93.42L223.2 79.92z" fill="#1E293B"/>
+  <path d="M250.2 85.86L277.2 72.36L277.2 79.92L250.2 93.42z" fill="#2B384A"/>
+  <path d="M255.6 85.68L264.6 81.18L264.6 83.7L255.6 88.2z" fill="#38BDF8" class="led" style="animation-delay:-1.2s"/>
+  <path d="M181.8 86.94L208.8 100.44L181.8 113.94L154.8 100.44z" fill="#475569"/>
+  <path d="M154.8 100.44L181.8 113.94L181.8 121.5L154.8 108z" fill="#1E293B"/>
+  <path d="M181.8 113.94L208.8 100.44L208.8 108L181.8 121.5z" fill="#2B384A"/>
+  <path d="M187.2 113.76L196.2 109.26L196.2 111.78L187.2 116.28z" fill="#38BDF8" class="led" style="animation-delay:-0.4s"/>
+  <path d="M181.8 77.58L208.8 91.08L181.8 104.58L154.8 91.08z" fill="#475569"/>
+  <path d="M154.8 91.08L181.8 104.58L181.8 112.14L154.8 98.64z" fill="#1E293B"/>
+  <path d="M181.8 104.58L208.8 91.08L208.8 98.64L181.8 112.14z" fill="#2B384A"/>
+  <path d="M187.2 104.4L196.2 99.9L196.2 102.42L187.2 106.92z" fill="#38BDF8" class="led" style="animation-delay:-1s"/>
+  <path d="M181.8 68.22L208.8 81.72L181.8 95.22L154.8 81.72z" fill="#475569"/>
+  <path d="M154.8 81.72L181.8 95.22L181.8 102.78L154.8 89.28z" fill="#1E293B"/>
+  <path d="M181.8 95.22L208.8 81.72L208.8 89.28L181.8 102.78z" fill="#2B384A"/>
+  <path d="M187.2 95.04L196.2 90.54L196.2 93.06L187.2 97.56z" fill="#38BDF8" class="led" style="animation-delay:-0s"/>
+  <path d="M181.8 58.86L208.8 72.36L181.8 85.86L154.8 72.36z" fill="#475569"/>
+  <path d="M154.8 72.36L181.8 85.86L181.8 93.42L154.8 79.92z" fill="#1E293B"/>
+  <path d="M181.8 85.86L208.8 72.36L208.8 79.92L181.8 93.42z" fill="#2B384A"/>
+  <path d="M187.2 85.68L196.2 81.18L196.2 83.7L187.2 88.2z" fill="#38BDF8" class="led" style="animation-delay:-0.6s"/>
+  <path d="M216 104.04L243 117.54L216 131.04L189 117.54z" fill="#475569"/>
+  <path d="M189 117.54L216 131.04L216 138.6L189 125.1z" fill="#1E293B"/>
+  <path d="M216 131.04L243 117.54L243 125.1L216 138.6z" fill="#2B384A"/>
+  <path d="M221.4 130.86L230.4 126.36L230.4 128.88L221.4 133.38z" fill="#38BDF8" class="led" style="animation-delay:-1.4s"/>
+  <path d="M216 94.68L243 108.18L216 121.68L189 108.18z" fill="#475569"/>
+  <path d="M189 108.18L216 121.68L216 129.24L189 115.74z" fill="#1E293B"/>
+  <path d="M216 121.68L243 108.18L243 115.74L216 129.24z" fill="#2B384A"/>
+  <path d="M221.4 121.5L230.4 117L230.4 119.52L221.4 124.02z" fill="#38BDF8" class="led" style="animation-delay:-0.4s"/>
+  <text x="28" y="192" font-size="22" class="mono" textLength="170.4"><tspan fill="#38BDF8" font-weight="700">DATA SYSTEMS</tspan></text>
+  <text x="28" y="236" font-size="42"><tspan fill="#F8FAFC" font-weight="700">PulseStack</tspan></text>
+  <text x="28" y="280" font-size="34" class="mono" textLength="102"><tspan fill="#38BDF8" font-weight="700">41.8x</tspan></text>
+  <text x="28" y="309" font-size="24"><tspan fill="#94A3B8">faster audience query</tspan></text>
+</svg>

@@ -1,26 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="182" viewBox="0 0 432 182" role="img" aria-label="AutoQuest: sim-to-real vision-language-action stack for a robot arm">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="190" viewBox="0 0 432 190" role="img" aria-label="AutoQuest: Vision-language-action stack for a 6-DoF arm.">
   <style><![CDATA[
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
     .arm { animation: arm 3.2s ease-in-out infinite alternate; }
-    @keyframes arm { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }
+    @keyframes arm { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
-  <rect x="1" y="1" width="430" height="180" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
-  <text x="28" y="41" font-size="10.5" class="mono" textLength="58.4"><tspan fill="#38BDF8" font-weight="700">ROBOTICS</tspan></text>
+  <rect x="1" y="1" width="430" height="188" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <path d="M350 60L398 84L350 108L302 84z" fill="#151C25"/>
+  <path d="M302 84L350 108L350 113.4L302 89.4z" fill="#0B1016"/>
+  <path d="M350 108L398 84L398 89.4L350 113.4z" fill="#10161E"/>
+  <path d="M381.2 69.6L390.8 74.4L381.2 79.2L371.6 74.4z" fill="#0EA5E9"/>
+  <path d="M371.6 74.4L381.2 79.2L381.2 88.8L371.6 84z" fill="#0C4A6E"/>
+  <path d="M381.2 79.2L390.8 74.4L390.8 84L381.2 88.8z" fill="#0369A1"/>
+  <path d="M350 65.4L374 77.4L350 89.4L326 77.4z" fill="#475569"/>
+  <path d="M326 77.4L350 89.4L350 94.8L326 82.8z" fill="#1E293B"/>
+  <path d="M350 89.4L374 77.4L374 82.8L350 94.8z" fill="#2B384A"/>
+  <path d="M350 63L362 69L350 75L338 69z" fill="#F8FAFC"/>
+  <path d="M338 69L350 75L350 83.4L338 77.4z" fill="#94A3B8"/>
+  <path d="M350 75L362 69L362 77.4L350 83.4z" fill="#CBD5E1"/>
+  <g transform="translate(350 66.6)"><g class="arm">
+  <path d="M0 0L-8.4 -22.8L18 -27.6" fill="none" stroke="#475569" stroke-width="6.24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M0 0L-8.4 -22.8L18 -27.6M18 -27.6v6.6" fill="none" stroke="#38BDF8" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 -24.3L24.6 -21L18 -17.7L11.4 -21z" fill="#BAE6FD"/>
+  <path d="M11.4 -21L18 -17.7L18 -11.1L11.4 -14.4z" fill="#0284C7"/>
+  <path d="M18 -17.7L24.6 -21L24.6 -14.4L18 -11.1z" fill="#38BDF8"/>
+  </g></g>
+  <text x="28" y="40" font-size="10" class="mono" textLength="133"><tspan fill="#38BDF8" font-weight="700">LEVEL 04 · ROBOTICS</tspan></text>
   <text x="28" y="70" font-size="20" textLength="101"><tspan fill="#F8FAFC" font-weight="700">AutoQuest</tspan></text>
   <path d="M140 67l9-9m-6.75 0h6.75v6.75" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="28" y="95" font-size="12.5"><tspan fill="#94A3B8">Vision-language-action stack for a 6-DoF arm.</tspan></text>
-  <text x="28" y="114" font-size="12.5"><tspan fill="#94A3B8">30 FPS UDP control; ONNX matches PyTorch to 3e-8.</tspan></text>
-  <rect x="28" y="131" width="62.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="59.4" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="42"><tspan fill="#94A3B8">SmolVLA</tspan></text>
-  <rect x="98.8" y="131" width="94.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="146.2" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="72"><tspan fill="#94A3B8">ONNX Runtime</tspan></text>
-  <rect x="201.6" y="131" width="50" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="226.6" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="30"><tspan fill="#94A3B8">Unity</tspan></text>
-  <rect x="259.6" y="131" width="50" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="284.6" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="30"><tspan fill="#94A3B8">ESP32</tspan></text>
-  <path d="M322 72h28M328 72l3-9h10l3 9M336 60L350 34" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <g transform="translate(350 34)"><g class="arm"><path d="M0 0L32 9M32 9l5-6h7M32 9l2 8 7 2" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="9" r="2.6" fill="#090B0E" stroke="#38BDF8" stroke-width="1.4"/></g></g>
-  <circle cx="336" cy="60" r="3.4" fill="#090B0E" stroke="#38BDF8" stroke-width="1.4"/><circle cx="350" cy="34" r="3.4" fill="#090B0E" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="28" y="101" font-size="17" class="mono" textLength="61.2"><tspan fill="#F8FAFC" font-weight="700">30 FPS</tspan></text>
+  <text x="98.2" y="101" font-size="11.5"><tspan fill="#94A3B8">arm control over UDP</tspan></text>
+  <text x="28" y="131" font-size="12.5"><tspan fill="#94A3B8">Vision-language-action stack for a 6-DoF arm.</tspan></text>
+  <rect x="28" y="146" width="62.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="59.4" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="42"><tspan fill="#94A3B8">SmolVLA</tspan></text>
+  <rect x="98.8" y="146" width="94.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="146.2" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="72"><tspan fill="#94A3B8">ONNX Runtime</tspan></text>
+  <rect x="201.6" y="146" width="50" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="226.6" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="30"><tspan fill="#94A3B8">Unity</tspan></text>
+  <rect x="259.6" y="146" width="50" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="284.6" y="160.5" font-size="10" text-anchor="middle" class="mono" textLength="30"><tspan fill="#94A3B8">ESP32</tspan></text>
 </svg>

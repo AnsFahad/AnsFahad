@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="550" viewBox="0 0 432 550" role="img" aria-label="AutoQuest pipeline: Quest VR, Unity sim, SmolVLA, ONNX Runtime, Rollout filter, ESP32. Results: 30.06 FPS UDP control, 60/60 packets valid; 2.98e-8 max ONNX gap from PyTorch; CPU TEST small fallback policy, not SmolVLA">
+  <style><![CDATA[
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .drop { animation: drop 6s linear infinite; }
+    @keyframes drop { 0% { transform: translateY(0); } 90%, 100% { transform: translateY(190px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1" y="1" width="430" height="548" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <text x="28" y="42" font-size="16" class="mono" textLength="233.2"><tspan fill="#38BDF8" font-weight="700">MISSION 04 · AUTOQUEST</tspan></text>
+  <path d="M44 84v190" stroke="#38BDF8" stroke-width="2" opacity="0.35"/>
+  <path d="M44 73L55 78.5L44 84L33 78.5z" fill="#475569"/>
+  <path d="M33 78.5L44 84L44 95L33 89.5z" fill="#1E293B"/>
+  <path d="M44 84L55 78.5L55 89.5L44 95z" fill="#2B384A"/>
+  <text x="68" y="90" font-size="18"><tspan fill="#F8FAFC" font-weight="700">Quest VR</tspan></text>
+  <text x="404" y="90" font-size="14" text-anchor="end" class="mono" textLength="109.2"><tspan fill="#94A3B8">teleoperation</tspan></text>
+  <path d="M44 111L55 116.5L44 122L33 116.5z" fill="#475569"/>
+  <path d="M33 116.5L44 122L44 133L33 127.5z" fill="#1E293B"/>
+  <path d="M44 122L55 116.5L55 127.5L44 133z" fill="#2B384A"/>
+  <text x="68" y="128" font-size="18"><tspan fill="#F8FAFC" font-weight="700">Unity sim</tspan></text>
+  <text x="404" y="128" font-size="14" text-anchor="end" class="mono" textLength="84"><tspan fill="#94A3B8">randomized</tspan></text>
+  <path d="M44 149L55 154.5L44 160L33 154.5z" fill="#475569"/>
+  <path d="M33 154.5L44 160L44 171L33 165.5z" fill="#1E293B"/>
+  <path d="M44 160L55 154.5L55 165.5L44 171z" fill="#2B384A"/>
+  <text x="68" y="166" font-size="18"><tspan fill="#F8FAFC" font-weight="700">SmolVLA</tspan></text>
+  <text x="404" y="166" font-size="14" text-anchor="end" class="mono" textLength="117.6"><tspan fill="#94A3B8">LoRA fine-tune</tspan></text>
+  <path d="M44 187L55 192.5L44 198L33 192.5z" fill="#475569"/>
+  <path d="M33 192.5L44 198L44 209L33 203.5z" fill="#1E293B"/>
+  <path d="M44 198L55 192.5L55 203.5L44 209z" fill="#2B384A"/>
+  <text x="68" y="204" font-size="18"><tspan fill="#F8FAFC" font-weight="700">ONNX Runtime</tspan></text>
+  <text x="404" y="204" font-size="14" text-anchor="end" class="mono" textLength="75.6"><tspan fill="#94A3B8">inference</tspan></text>
+  <path d="M44 225L55 230.5L44 236L33 230.5z" fill="#475569"/>
+  <path d="M33 230.5L44 236L44 247L33 241.5z" fill="#1E293B"/>
+  <path d="M44 236L55 230.5L55 241.5L44 247z" fill="#2B384A"/>
+  <text x="68" y="242" font-size="18"><tspan fill="#F8FAFC" font-weight="700">Rollout filter</tspan></text>
+  <text x="404" y="242" font-size="14" text-anchor="end" class="mono" textLength="100.8"><tspan fill="#94A3B8">jerk, bounds</tspan></text>
+  <path d="M44 263L55 268.5L44 274L33 268.5z" fill="#475569"/>
+  <path d="M33 268.5L44 274L44 285L33 279.5z" fill="#1E293B"/>
+  <path d="M44 274L55 268.5L55 279.5L44 285z" fill="#2B384A"/>
+  <text x="68" y="280" font-size="18"><tspan fill="#F8FAFC" font-weight="700">ESP32</tspan></text>
+  <text x="404" y="280" font-size="14" text-anchor="end" class="mono" textLength="109.2"><tspan fill="#94A3B8">UDP at 30 FPS</tspan></text>
+  <circle class="drop" cx="44" cy="84" r="5" fill="#38BDF8"/>
+  <rect x="28" y="306" width="376" height="66" rx="6" fill="#0D1117" stroke="#1B222C"/>
+  <text x="42" y="335" font-size="22" class="mono" textLength="118.8"><tspan fill="#38BDF8" font-weight="700">30.06 FPS</tspan></text>
+  <text x="42" y="358" font-size="16"><tspan fill="#94A3B8">UDP control, 60/60 packets valid</tspan></text>
+  <rect x="28" y="382" width="376" height="66" rx="6" fill="#0D1117" stroke="#1B222C"/>
+  <text x="42" y="411" font-size="22" class="mono" textLength="92.4"><tspan fill="#38BDF8" font-weight="700">2.98e-8</tspan></text>
+  <text x="42" y="434" font-size="16"><tspan fill="#94A3B8">max ONNX gap from PyTorch</tspan></text>
+  <rect x="28" y="458" width="376" height="66" rx="6" fill="#0D1117" stroke="#1B222C"/>
+  <text x="42" y="487" font-size="22" class="mono" textLength="105.6"><tspan fill="#38BDF8" font-weight="700">CPU TEST</tspan></text>
+  <text x="42" y="510" font-size="16"><tspan fill="#94A3B8">small fallback policy, not SmolVLA</tspan></text>
+</svg>
