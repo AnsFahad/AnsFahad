@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="336" viewBox="0 0 432 336" role="img" aria-label="Honors" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace">
+  <style><![CDATA[
+    .typed { animation: type 0.8s both; }
+    @keyframes type { from { width: 0; } }
+    .fade { animation: fade 0.35s ease-out both; }
+    @keyframes fade { from { opacity: 0; } }
+    .star { animation: twinkle 3s ease-in-out infinite both; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <defs>
+    <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff"/></pattern>
+    <clipPath id="type0"><rect class="typed" x="44.4" y="46" width="100.8" height="20" style="animation-delay:0.1s;animation-duration:0.8s;animation-timing-function:steps(14,end)"/></clipPath>
+  </defs>
+  <rect x="6.5" y="0.5" width="425" height="335" rx="10" fill="#000000"/>
+  <path d="M6 32H432V326a10 10 0 0 1-10 10H16a10 10 0 0 1-10-10z" fill="url(#scan)" opacity="0.04"/>
+  
+  <path d="M7 32.5H431" stroke="#1f1f1f"/>
+  <circle cx="26" cy="16" r="4.5" fill="none" stroke="#555555"/><circle cx="42" cy="16" r="4.5" fill="none" stroke="#555555"/><circle cx="58" cy="16" r="4.5" fill="none" stroke="#555555"/>
+  <text x="219" y="20" font-size="11" fill="#666666" text-anchor="middle" textLength="66">honors.txt</text>
+  <text x="30" y="60" font-size="12" fill="#777777" textLength="7.2">$</text>
+  <text x="44.4" y="60" font-size="12" fill="#ffffff" clip-path="url(#type0)" textLength="100.8">cat honors.txt</text>
+  <g class="fade" style="animation-delay:0.95s">
+  <polygon class="star" style="animation-delay:0s" transform="translate(30 75.5)" points="6,0 7.6,4.2 12,4.4 8.5,7.2 9.7,11.5 6,9 2.3,11.5 3.5,7.2 0,4.4 4.4,4.2" fill="#ffffff"/>
+  <text x="50" y="86" font-size="12" fill="#ffffff" font-weight="700" textLength="93.6">JEE Main 2023</text>
+  <text x="50" y="104" font-size="12" fill="#cccccc" textLength="208.8">AIR 2,415 (top 0.2% of 1.2M+)</text>
+  </g>
+  <g class="fade" style="animation-delay:1.07s">
+  <polygon class="star" style="animation-delay:0.5s" transform="translate(30 117.5)" points="6,0 7.6,4.2 12,4.4 8.5,7.2 9.7,11.5 6,9 2.3,11.5 3.5,7.2 0,4.4 4.4,4.2" fill="#ffffff"/>
+  <text x="50" y="128" font-size="12" fill="#ffffff" font-weight="700" textLength="122.4">JEE Advanced 2023</text>
+  <text x="50" y="146" font-size="12" fill="#cccccc" textLength="64.8">AIR 9,684</text>
+  </g>
+  <g class="fade" style="animation-delay:1.19s">
+  <polygon class="star" style="animation-delay:1s" transform="translate(30 159.5)" points="6,0 7.6,4.2 12,4.4 8.5,7.2 9.7,11.5 6,9 2.3,11.5 3.5,7.2 0,4.4 4.4,4.2" fill="#ffffff"/>
+  <text x="50" y="170" font-size="12" fill="#ffffff" font-weight="700" textLength="108">Amazon MLSS '25</text>
+  <text x="50" y="188" font-size="12" fill="#cccccc" textLength="144">Top 3,000 nationwide</text>
+  </g>
+  <g class="fade" style="animation-delay:1.31s">
+  <polygon class="star" style="animation-delay:1.5s" transform="translate(30 201.5)" points="6,0 7.6,4.2 12,4.4 8.5,7.2 9.7,11.5 6,9 2.3,11.5 3.5,7.2 0,4.4 4.4,4.2" fill="#ffffff"/>
+  <text x="50" y="212" font-size="12" fill="#ffffff" font-weight="700" textLength="93.6">GS India Hack</text>
+  <text x="50" y="230" font-size="12" fill="#cccccc" textLength="129.6">All India Rank 231</text>
+  </g>
+  <g class="fade" style="animation-delay:1.43s">
+  <polygon class="star" style="animation-delay:2s" transform="translate(30 243.5)" points="6,0 7.6,4.2 12,4.4 8.5,7.2 9.7,11.5 6,9 2.3,11.5 3.5,7.2 0,4.4 4.4,4.2" fill="#ffffff"/>
+  <text x="50" y="254" font-size="12" fill="#ffffff" font-weight="700" textLength="93.6">HackOn Amazon</text>
+  <text x="50" y="272" font-size="12" fill="#cccccc" textLength="223.2">Cleared coding rounds (S5 &amp; S6)</text>
+  </g>
+  <g class="fade" style="animation-delay:1.55s">
+  <polygon class="star" style="animation-delay:2.5s" transform="translate(30 285.5)" points="6,0 7.6,4.2 12,4.4 8.5,7.2 9.7,11.5 6,9 2.3,11.5 3.5,7.2 0,4.4 4.4,4.2" fill="#ffffff"/>
+  <text x="50" y="296" font-size="12" fill="#ffffff" font-weight="700" textLength="79.2">IGNITW 2025</text>
+  <text x="50" y="314" font-size="12" fill="#cccccc" textLength="64.8">Runner-up</text>
+  </g>
+  <rect x="6.5" y="0.5" width="425" height="335" rx="10" fill="none" stroke="#262626"/>
+</svg>
