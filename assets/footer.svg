@@ -9,7 +9,7 @@
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
   <rect x="1" y="1" width="878" height="44" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
-  <circle class="live" cx="177.15" cy="23" r="3" fill="#10B981"/>
-  <text x="440" y="26.5" font-size="10.5" text-anchor="middle" class="mono" textLength="497.7"><tspan fill="#94A3B8">OPEN TO 2027 SWE / AI-ML ROLES · WARANGAL / HYDERABAD / REMOTE · SYSTEMS ACTIVE</tspan></text>
-  <rect class="cursor" x="696.85" y="16.5" width="7" height="13" fill="#F8FAFC"/>
+  <circle class="live" cx="196.05" cy="23" r="3" fill="#10B981"/>
+  <text x="440" y="26.5" font-size="10.5" text-anchor="middle" class="mono" textLength="459.9"><tspan fill="#94A3B8">OPEN TO 2027 SWE / AI-ML ROLES · WARANGAL / HYDERABAD / REMOTE · EMAIL ME</tspan></text>
+  <rect class="cursor" x="677.95" y="16.5" width="7" height="13" fill="#F8FAFC"/>
 </svg>

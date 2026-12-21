@@ -45,6 +45,8 @@ MOTION = {
     @keyframes bar { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }""",
     "arm": """.arm { animation: arm 3.2s ease-in-out infinite alternate; }
     @keyframes arm { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }""",
+    "flow": """.flow { animation: flow 2.4s ease-in-out infinite both; }
+    @keyframes flow { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 45% { transform: translateX(18px); opacity: 1; } 55%, 100% { transform: translateX(18px); opacity: 0; } }""",
     "halo": """.halo { transform-box: fill-box; transform-origin: center; animation: halo 2.2s ease-out infinite; }
     @keyframes halo { 0% { transform: scale(0.5); opacity: 0.55; } 100% { transform: scale(1.7); opacity: 0; } }""",
 }
@@ -178,7 +180,7 @@ def hero():
     svg.add(f'<rect x="{x}" y="32" width="{right - x}" height="24" rx="12" fill="{LIVE}" '
             f'fill-opacity="0.08" stroke="{LIVE}" stroke-opacity="0.35"/>')
     svg.dot(x + 14, 44)
-    svg.text(x + 24, 47.5, "ONLINE · NITW CSE '27 · EX-AVEVA AI/ML", 9.5, TEXT, MONO, limit=right - 5)
+    svg.text(x + 24, 47.5, "OPEN TO ROLES · NITW '27 · EX-AVEVA", 9.5, TEXT, MONO, limit=right - 5)
 
     svg.text(left, 100, "Abu Fahad Ansari", 26, TEXT, bold=True, limit=right)
     svg.text(left, 124, "Building real-time computer vision,", 13, limit=right)
@@ -196,9 +198,9 @@ def hero():
 
     svg.panel(474, 26, 378, 190, rx=8)
     svg.label_text(488, 47, "ACTIVE SYSTEMS")
-    svg.text(838, 47, "TELEMETRY v2.27", 10, MUTED, MONO, anchor="end")
+    svg.text(838, 47, "github.com/AnsFahad", 10, MUTED, MONO, anchor="end")
     for i, (name, what) in enumerate([
-        ("QWERTY", "Dashcam CV & 3D Depth"),
+        ("QWERTY", "Prompt-Based Video Search"),
         ("Aura", "Streaming Voice AI · 100 sessions"),
         ("PulseStack", "OLTP/OLAP · 11M rows"),
         ("AVEVA", "6-Signal Memory Engine"),
@@ -313,6 +315,40 @@ def card_autoquest():
     return svg
 
 
+# --- pipelines shown in the README's expandable sections ----------------------
+
+PIPELINES = {
+    "qwerty": ("QWERTY pipeline", [
+        ("Video", "file or stream"), ("YOLO-World", "detect"), ("ByteTrack", "track"),
+        ("Depth", "metres per box"), ("Fast rules", "every frame"), ("VLM check", "optional, async")]),
+    "aura": ("Aura pipeline", [
+        ("Microphone", "16 kHz PCM"), ("Silero VAD", "32 ms frames"), ("Deepgram", "streaming ASR"),
+        ("Llama 3", "token stream"), ("Clause buffer", "split early"), ("Cartesia", "streaming TTS")]),
+    "pulsestack": ("PulseStack CDP event path", [
+        ("Events", "SDK, webhooks"), ("PostgreSQL", "partitioned"), ("Outbox relay", "no dual writes"),
+        ("Redpanda", "event stream"), ("Apache Pinot", "real-time OLAP"), ("Next.js", "live funnels")]),
+    "autoquest": ("AutoQuest pipeline", [
+        ("Quest VR", "teleoperation"), ("Unity sim", "randomized"), ("SmolVLA", "LoRA fine-tune"),
+        ("ONNX Runtime", "inference"), ("Rollout filter", "jerk, bounds"), ("ESP32", "UDP at 30 FPS")]),
+}
+
+
+def pipeline(name):
+    label, steps = PIPELINES[name]
+    svg = Svg(880, 100, f"{label}: " + ", ".join(step for step, _ in steps))
+    width, gap = 117, 24.4
+    for i, (step, note) in enumerate(steps):
+        x = 28 + i * (width + gap)
+        svg.panel(x, 24, width, 52)
+        svg.text(x + width / 2, 46, step, 12, TEXT, bold=True, anchor="middle", limit=x + width - 4)
+        svg.text(x + width / 2, 63, note, 9.5, BODY, MONO, anchor="middle", limit=x + width - 4)
+        if i:
+            svg.add(f'<path d="M{num(x - gap + 2)} 50h{num(gap - 4)}" stroke="{SKY}" stroke-width="1.4" opacity="0.35"/>')
+            svg.add(f'<circle class="flow" style="animation-delay:{num(i * 0.22)}s" cx="{num(x - gap + 3)}" '
+                    f'cy="50" r="2.4" fill="{SKY}"/>')
+    return svg
+
+
 # --- experience, stack, footer ----------------------------------------------
 
 def experience():
@@ -373,7 +409,7 @@ def stack():
 
 def footer():
     svg = Svg(880, 46, "Open to 2027 SWE and AI/ML roles")
-    message = "OPEN TO 2027 SWE / AI-ML ROLES · WARANGAL / HYDERABAD / REMOTE · SYSTEMS ACTIVE"
+    message = "OPEN TO 2027 SWE / AI-ML ROLES · WARANGAL / HYDERABAD / REMOTE · EMAIL ME"
     half = len(message) * 10.5 * MONO_ADVANCE / 2
     svg.dot(440 - half - 14, 23)
     svg.text(440, 26.5, message, 10.5, BODY, MONO, anchor="middle")
@@ -393,6 +429,7 @@ BUILDERS = {
     "experience": experience,
     "stack": stack,
     "footer": footer,
+    **{f"flow-{name}": (lambda name=name: pipeline(name)) for name in PIPELINES},
 }
 
 
@@ -412,6 +449,13 @@ PREVIEW = """<!DOCTYPE html>
   main { max-width: 896px; margin: 0 auto; }
   p { margin: 0 0 16px; }
   img { max-width: 100%; vertical-align: middle; }
+  a { color: #4493f8; }
+  html[data-theme="light"] a { color: #0969da; }
+  details { margin: 0 0 16px; }
+  summary { cursor: pointer; }
+  table { display: block; width: max-content; max-width: 100%; overflow: auto; margin: 0 0 16px; border-collapse: collapse; }
+  th, td { padding: 6px 13px; border: 1px solid #8b949e55; text-align: left; }
+  pre { margin: 0 0 16px; padding: 16px; overflow: auto; font: 13.6px/1.45 Consolas, monospace; background: #8b949e22; border-radius: 6px; }
 </style>
 <button type="button">Switch to GitHub Light</button>
 <main>
