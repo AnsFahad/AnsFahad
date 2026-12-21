@@ -8,8 +8,8 @@
   ]]></style>
   <rect x="1" y="1" width="430" height="180" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
   <text x="28" y="41" font-size="10.5" class="mono" textLength="87.6"><tspan fill="#38BDF8" font-weight="700">DATA SYSTEMS</tspan></text>
-  <text x="28" y="70" font-size="20" textLength="150"><tspan fill="#F8FAFC" font-weight="700">PulseStack CDP</tspan></text>
-  <path d="M189 67l9-9m-6.75 0h6.75v6.75" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="28" y="70" font-size="20" textLength="145"><tspan fill="#F8FAFC" font-weight="700">PulseStack CDP</tspan></text>
+  <path d="M184 67l9-9m-6.75 0h6.75v6.75" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="28" y="95" font-size="12.5"><tspan fill="#94A3B8">Customer data platform with an 11M-row warehouse.</tspan></text>
   <text x="28" y="114" font-size="12.5"><tspan fill="#94A3B8">3.67 ms SQL over 1M events, 2.54 ms cache (p50).</tspan></text>
   <rect x="28" y="131" width="82" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>

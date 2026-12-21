@@ -40,9 +40,11 @@ MOTION = {
     "lock": """.lock { transform-box: fill-box; transform-origin: center; animation: lock 2.8s ease-in-out infinite; }
     @keyframes lock { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }""",
     "scan": """.scan { animation: scan 3.6s ease-in-out infinite alternate; }
-    @keyframes scan { from { transform: translateY(-22px); } to { transform: translateY(22px); } }""",
+    @keyframes scan { from { transform: translateY(-15px); } to { transform: translateY(15px); } }""",
     "bar": """.bar { transform-box: fill-box; transform-origin: center; animation: bar 1.3s ease-in-out infinite alternate both; }
     @keyframes bar { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }""",
+    "arm": """.arm { animation: arm 3.2s ease-in-out infinite alternate; }
+    @keyframes arm { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }""",
     "halo": """.halo { transform-box: fill-box; transform-origin: center; animation: halo 2.2s ease-out infinite; }
     @keyframes halo { 0% { transform: scale(0.5); opacity: 0.55; } 100% { transform: scale(1.7); opacity: 0; } }""",
 }
@@ -73,12 +75,13 @@ class Svg:
              limit=None, spacing=0, pin=None):
         """One line of text. `runs` is a string or [(text, fill, bold), ...].
 
-        Raises if the line could pass `limit` in the widest fallback font.
+        `pin` fixes the rendered width with textLength. Otherwise this raises if
+        the line could pass `limit` in the widest fallback font.
         """
         if isinstance(runs, str):
             runs = [(runs, fill, bold)]
         length = sum(len(t) for t, _, _ in runs)
-        budget = length * (BUDGET[font] * size + spacing)
+        budget = pin or length * (BUDGET[font] * size + spacing)
         left = {"start": x, "middle": x - budget / 2, "end": x - budget}[anchor]
         limit = self.limit if limit is None else limit
         if left + budget > limit + 0.01 or left < 0:
@@ -223,23 +226,24 @@ ICONS = {
 }
 
 
-def button(width, icon, label):
-    svg = Svg(width, 36, label, rx=8)
-    svg.add(ICONS[icon])
-    svg.text(37, 22.5, label, 12.5, TEXT)
-    svg.arrow(width - 21, 21.5, size=7, color=MUTED, width=1.4)
+def button(width, icon, label, label_width):
+    """Compact on purpose: all three fit on one line in GitHub's 278px phone column."""
+    svg = Svg(width, 36, label, rx=8, edge=8)
+    svg.add(f'<g transform="translate(-5 0)">{ICONS[icon]}</g>')
+    svg.text(28, 22.3, label, 12, TEXT, pin=label_width)
+    svg.arrow(width - 14, 21, size=6, color=MUTED, width=1.4)
     return svg
 
 
 # --- project cards ----------------------------------------------------------
 
-def card_text(svg, y, category, title, title_width, summary, tools, limit=None):
+def card_text(svg, y, category, title, title_width, summary, tools):
     """`title_width` is the title's rendered width, pinned so the arrow stays beside it."""
     svg.label_text(28, y, category, SKY, 10.5)
-    svg.text(28, y + 29, title, 20, TEXT, bold=True, pin=title_width, limit=limit)
+    svg.text(28, y + 29, title, 20, TEXT, bold=True, pin=title_width)
     svg.arrow(28 + title_width + 11, y + 26, size=9)
-    svg.text(28, y + 54, summary[0], 12.5, limit=limit)
-    svg.text(28, y + 73, summary[1], 12.5, limit=limit)
+    svg.text(28, y + 54, summary[0], 12.5)
+    svg.text(28, y + 73, summary[1], 12.5)
     svg.pills(28, y + 90, tools)
 
 
@@ -250,24 +254,19 @@ def brackets(x, y, w, h, arm):
 
 
 def card_qwerty():
-    svg = Svg(880, 164, "QWERTY: find incidents in video from a prompt or a photo. "
-                        "30 FPS at 1080p on a 4 GB laptop GPU.")
-    card_text(svg, 31, "COMPUTER VISION", "QWERTY", 87, [
-        "Finds incidents in video from a plain-English prompt or a reference photo.",
-        "30 FPS at 1080p on a 4 GB laptop GPU, with optional VLM verification.",
-    ], ["YOLO-World", "ByteTrack", "OpenCLIP", "PyTorch"], limit=628)
-
-    svg.panel(640, 20, 212, 124, rx=8)
-    cx, cy = 746, 68
+    svg = Svg(432, 182, "QWERTY: find incidents in video from a prompt or a photo")
+    card_text(svg, 41, "COMPUTER VISION", "QWERTY", 83, [
+        "Finds incidents in video from a prompt or a photo.",
+        "30 FPS at 1080p on a 4 GB laptop GPU.",
+    ], ["YOLO-World", "ByteTrack", "OpenCLIP", "PyTorch"])
+    cx, cy = 362, 50
     line = f'fill="none" stroke="{SKY}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"'
-    car = (f"M{cx - 25} {cy + 15}v-13l6-3 5-12h28l5 12 6 3v13zM{cx - 19} {cy - 1}h38"
-           f"M{cx - 20} {cy + 15}v5h7v-5M{cx + 13} {cy + 15}v5h7v-5M{cx - 20} {cy + 6}h7M{cx + 13} {cy + 6}h7")
+    car = (f"M{cx - 18} {cy + 10}v-9l4-2 4-9h20l4 9 4 2v9zM{cx - 14} {cy - 1}h28"
+           f"M{cx - 14} {cy + 10}v4h5v-4M{cx + 9} {cy + 10}v4h5v-4")
     svg.add(f'<path d="{car}" fill="none" stroke="{BODY}" stroke-width="1.4" stroke-linejoin="round"/>')
-    svg.add(f'<path d="M656 {cy}h34M{cx + 56} {cy}h34M{cx} 26v6M{cx} 104v6" {line} opacity="0.45"/>')
-    svg.add(f'<path class="scan" d="M{cx - 38} {cy}h76" {line} opacity="0.7"/>')
-    svg.add(f'<path class="lock" d="{brackets(cx - 42, cy - 30, 84, 60, 12)}" {line}/>')
-    svg.text(654, 134, "30 FPS · 1080p", 9.5, BODY, MONO)
-    svg.text(838, 134, "25 ms p50", 9.5, SKY, MONO, anchor="end")
+    svg.add(f'<path d="M{cx - 44} {cy}h8M{cx + 36} {cy}h8" {line} opacity="0.5"/>')
+    svg.add(f'<path class="scan" d="M{cx - 26} {cy}h52" {line} opacity="0.7"/>')
+    svg.add(f'<path class="lock" d="{brackets(cx - 30, cy - 22, 60, 44, 9)}" {line}/>')
     return svg
 
 
@@ -286,7 +285,7 @@ def card_aura():
 
 def card_pulsestack():
     svg = Svg(432, 182, "PulseStack CDP: real-time customer data platform")
-    card_text(svg, 41, "DATA SYSTEMS", "PulseStack CDP", 150, [
+    card_text(svg, 41, "DATA SYSTEMS", "PulseStack CDP", 145, [
         "Customer data platform with an 11M-row warehouse.",
         "3.67 ms SQL over 1M events, 2.54 ms cache (p50).",
     ], ["PostgreSQL", "Redis", "Apache Pinot", "DuckDB"])
@@ -295,6 +294,22 @@ def card_pulsestack():
             f'stroke="{SKY}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>')
     svg.add(f'<circle class="halo" cx="396" cy="61" r="6" fill="{SKY}" opacity="0.25"/>')
     svg.add(f'<circle cx="396" cy="61" r="2.6" fill="{SKY}"/>')
+    return svg
+
+
+def card_autoquest():
+    svg = Svg(432, 182, "AutoQuest: sim-to-real vision-language-action stack for a robot arm")
+    card_text(svg, 41, "ROBOTICS", "AutoQuest", 101, [
+        "Vision-language-action stack for a 6-DoF arm.",
+        "30 FPS UDP control; ONNX matches PyTorch to 3e-8.",
+    ], ["SmolVLA", "ONNX Runtime", "Unity", "ESP32"])
+    line = f'fill="none" stroke="{SKY}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"'
+    joint = f'fill="{CARD}" stroke="{SKY}" stroke-width="1.4"'
+    svg.add(f'<path d="M322 72h28M328 72l3-9h10l3 9M336 60L350 34" {line}/>')
+    # The forearm turns about its own origin, which sits on the elbow joint.
+    svg.add(f'<g transform="translate(350 34)"><g class="arm"><path d="M0 0L32 9M32 9l5-6h7M32 9l2 8 7 2" {line}/>'
+            f'<circle cx="32" cy="9" r="2.6" {joint}/></g></g>')
+    svg.add(f'<circle cx="336" cy="60" r="3.4" {joint}/><circle cx="350" cy="34" r="3.4" {joint}/>')
     return svg
 
 
@@ -343,9 +358,9 @@ def stack():
     svg.label_text(28, 35, "ARCHITECTURE STACK")
     for i, (title, lines) in enumerate([
         ("LANGUAGES", ["Python", "C++ · C#", "SQL", "TypeScript · JavaScript"]),
-        ("AI & VISION", ["PyTorch · ONNX Runtime", "YOLO-World · ByteTrack", "OpenCLIP · OpenCV", "Silero VAD"]),
-        ("BACKEND & REAL-TIME", ["FastAPI · Asyncio", "WebSockets", "Next.js", "Redpanda"]),
-        ("DATA & INFRA", ["PostgreSQL · Redis", "Apache Pinot", "DuckDB · Snowflake", "Docker"]),
+        ("AI & VISION", ["PyTorch · ONNX Runtime", "YOLO-World · ByteTrack", "OpenCLIP · OpenCV", "XGBoost · Silero VAD"]),
+        ("BACKEND & REAL-TIME", ["FastAPI · Asyncio", ".NET · Node.js", "WebSockets · Next.js", "Redpanda"]),
+        ("DATA & INFRA", ["PostgreSQL · Redis", "Apache Pinot · DuckDB", "Snowflake · Docker", "Azure AI Search"]),
     ]):
         x = 28 + i * 212
         if i:
@@ -368,12 +383,13 @@ def footer():
 
 BUILDERS = {
     "hero": hero,
-    "btn-linkedin": lambda: button(128, "linkedin", "LinkedIn"),
-    "btn-email": lambda: button(108, "email", "Email"),
-    "btn-resume": lambda: button(136, "resume", "Resume PDF"),
+    "btn-linkedin": lambda: button(92, "linkedin", "LinkedIn", 45),
+    "btn-email": lambda: button(75, "email", "Email", 28.5),
+    "btn-resume": lambda: button(88, "resume", "Resume", 42),
     "card-qwerty": card_qwerty,
     "card-aura": card_aura,
     "card-pulsestack": card_pulsestack,
+    "card-autoquest": card_autoquest,
     "experience": experience,
     "stack": stack,
     "footer": footer,
@@ -381,8 +397,6 @@ BUILDERS = {
 
 
 # --- local preview ----------------------------------------------------------
-
-GRAPH = "./profile-3d-contrib/profile-customize.svg"
 
 PREVIEW = """<!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -415,26 +429,8 @@ PREVIEW = """<!DOCTYPE html>
 """
 
 
-def placeholder():
-    """Stands in for the 3D graph until the workflow has produced it."""
-    svg = Svg(880, 200, "3D contribution graph placeholder")
-    levels = ["#161B22", "#0C4A6E", "#0284C7", "#38BDF8"]
-    for week in range(26):
-        for day in range(3):
-            level = (week * 7 + day * 5 + week * day) % 4
-            x, y, h = 180 + week * 20 + day * 10, 96 + day * 9 - week * 0.8, 4 + level * 9
-            svg.add(f'<path d="M{x} {num(y - h)}l9 4.5v{h}l-9-4.5zm18 0l-9 4.5v{h}l9-4.5zm-9-4.5l9 4.5-9 4.5-9-4.5z" '
-                    f'fill="{levels[level]}" stroke="{CARD}" stroke-width="0.6"/>')
-    svg.text(440, 158, "3D contribution graph", 13, TEXT, bold=True, anchor="middle")
-    svg.text(440, 177, "Placeholder. The real graph appears after the workflow's first run on main.", 11.5, anchor="middle")
-    return svg.render().replace('width="880" height="200"', 'width="100%"', 1)
-
-
 def write_preview():
     html = (ROOT / "README.md").read_text(encoding="utf-8")
-    if not (ROOT / GRAPH).exists():
-        start = html.index(f'<img src="{GRAPH}"')
-        html = html[:start] + placeholder() + html[html.index("/>", start) + 2:]
     (ROOT / "_preview.html").write_text(PREVIEW.replace("{{README}}", html), encoding="utf-8", newline="\n")
 
 

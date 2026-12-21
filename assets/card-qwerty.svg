@@ -1,32 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="164" viewBox="0 0 880 164" role="img" aria-label="QWERTY: find incidents in video from a prompt or a photo. 30 FPS at 1080p on a 4 GB laptop GPU.">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="182" viewBox="0 0 432 182" role="img" aria-label="QWERTY: find incidents in video from a prompt or a photo">
   <style><![CDATA[
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
     .lock { transform-box: fill-box; transform-origin: center; animation: lock 2.8s ease-in-out infinite; }
     @keyframes lock { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
     .scan { animation: scan 3.6s ease-in-out infinite alternate; }
-    @keyframes scan { from { transform: translateY(-22px); } to { transform: translateY(22px); } }
+    @keyframes scan { from { transform: translateY(-15px); } to { transform: translateY(15px); } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
-  <rect x="1" y="1" width="878" height="162" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
-  <text x="28" y="31" font-size="10.5" class="mono" textLength="109.5"><tspan fill="#38BDF8" font-weight="700">COMPUTER VISION</tspan></text>
-  <text x="28" y="60" font-size="20" textLength="87"><tspan fill="#F8FAFC" font-weight="700">QWERTY</tspan></text>
-  <path d="M126 57l9-9m-6.75 0h6.75v6.75" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="28" y="85" font-size="12.5"><tspan fill="#94A3B8">Finds incidents in video from a plain-English prompt or a reference photo.</tspan></text>
-  <text x="28" y="104" font-size="12.5"><tspan fill="#94A3B8">30 FPS at 1080p on a 4 GB laptop GPU, with optional VLM verification.</tspan></text>
-  <rect x="28" y="121" width="82" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="69" y="135.5" font-size="10" text-anchor="middle" class="mono" textLength="60"><tspan fill="#94A3B8">YOLO-World</tspan></text>
-  <rect x="118" y="121" width="75.6" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="155.8" y="135.5" font-size="10" text-anchor="middle" class="mono" textLength="54"><tspan fill="#94A3B8">ByteTrack</tspan></text>
-  <rect x="201.6" y="121" width="69.2" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="236.2" y="135.5" font-size="10" text-anchor="middle" class="mono" textLength="48"><tspan fill="#94A3B8">OpenCLIP</tspan></text>
-  <rect x="278.8" y="121" width="62.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
-  <text x="310.2" y="135.5" font-size="10" text-anchor="middle" class="mono" textLength="42"><tspan fill="#94A3B8">PyTorch</tspan></text>
-  <rect x="640" y="20" width="212" height="124" rx="8" fill="#0D1117" stroke="#1B222C"/>
-  <path d="M721 83v-13l6-3 5-12h28l5 12 6 3v13zM727 67h38M726 83v5h7v-5M759 83v5h7v-5M726 74h7M759 74h7" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M656 68h34M802 68h34M746 26v6M746 104v6" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
-  <path class="scan" d="M708 68h76" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-  <path class="lock" d="M704 50V38H716M776 38H788V50M788 86V98H776M716 98H704V86" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="654" y="134" font-size="9.5" class="mono" textLength="79.8"><tspan fill="#94A3B8">30 FPS · 1080p</tspan></text>
-  <text x="838" y="134" font-size="9.5" text-anchor="end" class="mono" textLength="51.3"><tspan fill="#38BDF8">25 ms p50</tspan></text>
+  <rect x="1" y="1" width="430" height="180" rx="10" fill="#090B0E" stroke="#1F242D" stroke-width="1"/>
+  <text x="28" y="41" font-size="10.5" class="mono" textLength="109.5"><tspan fill="#38BDF8" font-weight="700">COMPUTER VISION</tspan></text>
+  <text x="28" y="70" font-size="20" textLength="83"><tspan fill="#F8FAFC" font-weight="700">QWERTY</tspan></text>
+  <path d="M122 67l9-9m-6.75 0h6.75v6.75" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="28" y="95" font-size="12.5"><tspan fill="#94A3B8">Finds incidents in video from a prompt or a photo.</tspan></text>
+  <text x="28" y="114" font-size="12.5"><tspan fill="#94A3B8">30 FPS at 1080p on a 4 GB laptop GPU.</tspan></text>
+  <rect x="28" y="131" width="82" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="69" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="60"><tspan fill="#94A3B8">YOLO-World</tspan></text>
+  <rect x="118" y="131" width="75.6" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="155.8" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="54"><tspan fill="#94A3B8">ByteTrack</tspan></text>
+  <rect x="201.6" y="131" width="69.2" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="236.2" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="48"><tspan fill="#94A3B8">OpenCLIP</tspan></text>
+  <rect x="278.8" y="131" width="62.8" height="22" rx="5" fill="#0D1117" stroke="#1B222C"/>
+  <text x="310.2" y="145.5" font-size="10" text-anchor="middle" class="mono" textLength="42"><tspan fill="#94A3B8">PyTorch</tspan></text>
+  <path d="M344 60v-9l4-2 4-9h20l4 9 4 2v9zM348 49h28M348 60v4h5v-4M371 60v4h5v-4" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M318 50h8M398 50h8" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  <path class="scan" d="M336 50h52" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  <path class="lock" d="M332 37V28H341M383 28H392V37M392 63V72H383M341 72H332V63" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
