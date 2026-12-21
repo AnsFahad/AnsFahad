@@ -38,7 +38,7 @@ class Svg:
     def __init__(self, width, height, label, theme, pad=20):
         self.width, self.height, self.label, self.pad = width, height, label, pad
         self.c = THEMES[theme]
-        self.parts = []
+        self.parts, self.css = [], ""
 
     def add(self, markup):
         self.parts.append(markup)
@@ -62,7 +62,7 @@ class Svg:
         body = "\n  ".join(self.parts)
         label = escape(self.label, {'"': "&quot;"})
         return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">
-  <style>text {{ font-family: {SANS}; }}</style>
+  <style>text {{ font-family: {SANS}; }} {self.css}</style>
   {body}
 </svg>
 """
@@ -169,6 +169,55 @@ def card(key, theme):
         svg.add(f'<path d="M{left} 104v45" stroke="{svg.c["muted"]}"/>')
     svg.rule(20, 163, 398)
     svg.text(20, 185, p["tools"], 12)
+    return svg
+
+
+# --- how each project works -------------------------------------------------
+
+# name, the idea in one line, the steps, which step makes the difference, and where the card leads
+FLOWS = {
+    "qwerty": ("QWERTY", "The video loop never waits for the slow model",
+               [("Video", "file or stream"), ("YOLO-World", "finds objects"), ("ByteTrack", "follows them"),
+                ("Depth", "distance in metres"), ("Fast rules", "run on every frame"), ("VLM check", "optional, runs alongside")],
+               4, "Accuracy and limits"),
+    "aura": ("Aura", "It starts talking before the answer is done",
+             [("Microphone", "16 kHz audio"), ("Silero VAD", "hears you every 32 ms"), ("Deepgram", "speech to text"),
+              ("Llama 3", "writes the answer"), ("Clause buffer", "sends each phrase early"), ("Cartesia", "text to speech")],
+             4, "How it gets under 500 ms"),
+    "pulsestack": ("PulseStack CDP", "Queries read only the months they need",
+                   [("Events", "SDK and webhooks"), ("PostgreSQL", "partitioned by month"), ("Outbox relay", "no lost updates"),
+                    ("Redpanda", "event stream"), ("Apache Pinot", "real-time analytics"), ("Next.js", "live dashboard")],
+                   1, "Benchmark report"),
+    "autoquest": ("AutoQuest", "Every path is checked before the motors move",
+                  [("Quest VR", "record by hand"), ("Unity", "randomized scenes"), ("SmolVLA", "LoRA fine-tuning"),
+                   ("ONNX Runtime", "fast inference"), ("Safety filter", "jerk, bounds, grasp"), ("ESP32", "UDP at 30 FPS")],
+                  4, "Test results"),
+}
+
+
+def flow(key, theme):
+    """A pipeline from top to bottom. A point of light runs down it."""
+    title, idea, steps, star, source = FLOWS[key]
+    svg = Svg(418, 316, f"{title}: {idea}. " + ", then ".join(f"{step} ({note})" for step, note in steps) + ".", theme)
+    c, x, top, gap = svg.c, 30, 100, 31
+    end = top + gap * (len(steps) - 1)
+    svg.add(f'<rect x="0.5" y="0.5" width="417" height="315" rx="6" fill="none" stroke="{c["border"]}"/>')
+    svg.text(20, 34, title, 17, "text", bold=True)
+    svg.text(20, 58, idea, 13.5)
+    svg.add(f'<path d="M{x} {top}V{end}" stroke="{c["rest"]}" stroke-width="2"/>')
+    svg.add(f'<circle class="run" cx="{x}" cy="{top}" r="3.5" fill="{c["accent"]}" opacity="0"/>')
+    svg.css = (f".run {{ animation: run 4s linear infinite; }} @keyframes run {{ 0% {{ opacity: 1; }} 80% {{ opacity: 1; transform: translateY({end - top}px); }} "
+               f"90%, 100% {{ opacity: 0; transform: translateY({end - top}px); }} }} @media (prefers-reduced-motion: reduce) {{ .run {{ animation: none; }} }}")
+    for i, (step, note) in enumerate(steps):
+        y, hot = top + i * gap, i == star
+        if hot:
+            svg.add(f'<circle cx="{x}" cy="{y}" r="9.5" fill="none" stroke="{c["accent"]}" stroke-width="1.5"/>')
+        svg.add(f'<circle cx="{x}" cy="{y}" r="5" fill="{c["accent" if hot else "rest"]}"/>')
+        svg.text(54, y + 5, step, 14, "accent" if hot else "text", bold=True)
+        svg.text(398, y + 5, note, 12.5, "text" if hot else "muted", anchor="end")
+    svg.rule(20, end + 23, 398)
+    svg.text(20, end + 46, source, 13, "accent", bold=True)
+    svg.add(f'<path d="M389 {end + 46}l8-8m-6.5 0h6.5v6.5" fill="none" stroke="{c["accent"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>')
     return svg
 
 
@@ -283,6 +332,7 @@ for _theme in THEMES:
     BUILDERS[f"stack-backend-{_theme}"] = lambda t=_theme: stack("backend", t)
     BUILDERS[f"honors-{_theme}"] = lambda t=_theme: honors(t)
     for _key in PROJECTS:
+        BUILDERS[f"flow-{_key}-{_theme}"] = lambda k=_key, t=_theme: flow(k, t)
         BUILDERS[f"{_key}-{_theme}"] = lambda k=_key, t=_theme: card(k, t)
 
 
