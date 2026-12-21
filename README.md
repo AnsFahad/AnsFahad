@@ -2,6 +2,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intro-dark.svg" /><img src="./assets/intro-light.svg" width="418" alt="AI/ML and backend developer. Final-year computer science student at NIT Warangal. I build AI systems that respond in real time. Open to 2027 SWE and AI/ML roles." /></picture></p>
 
 <p><a href="https://drive.google.com/file/d/1eyxDJopOHC9DsTg4Q47BpZaAvSXJ8CPz/view?usp=drivesdk"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/resume-dark.svg" /><img src="./assets/resume-light.svg" width="96" alt="Resume" /></picture></a>
+<a href="https://ansfahad.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio-dark.svg" /><img src="./assets/portfolio-light.svg" width="111" alt="Portfolio" /></picture></a>
 <a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/linkedin-dark.svg" /><img src="./assets/linkedin-light.svg" width="103" alt="LinkedIn" /></picture></a>
 <a href="mailto:abufahad.sts@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/email-dark.svg" /><img src="./assets/email-light.svg" width="83" alt="Email" /></picture></a></p>
 
