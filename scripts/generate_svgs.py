@@ -316,10 +316,10 @@ def flows(theme, small=False):
 # Newest first: (year, lane, title, detail, optional line about the work). Lane 0 is the degree. The club branches off to its left, jobs to its right.
 ROLES = [
     ("Next", 0, "First full-time role", "Starting in 2027"),
-    ("2026", 2, "AVEVA", "AI/ML Intern", "RAG memory scoring, +20% context accuracy"),
-    ("2025", 2, "Amazon ML Summer School", "Selected, top 3,000 nationwide"),
-    ("2024", 1, "Software Development Club", "Executive Member, ongoing"),
-    ("2023", 0, "NIT Warangal", "Computer science, class of 2027"),
+    ("Jun–Jul 2026", 2, "AVEVA", "AI/ML intern", "RAG memory scoring, +20% context accuracy"),
+    ("Jul–Aug 2025", 2, "Amazon ML Summer School", "Selected, top 3,000 nationwide"),
+    ("2024–now", 1, "Software Development Club", "Executive member"),
+    ("2023–2027", 0, "NIT Warangal", "B.Tech, computer science"),
 ]
 
 
