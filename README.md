@@ -22,7 +22,7 @@
 
 <h3>Experience and honors</h3>
 
-<p><a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/experience-dark.svg" /><img src="./assets/experience-light.svg" width="418" alt="2026: AVEVA, AI/ML Intern, RAG memory scoring, 20% better contextual accuracy. 2025: Amazon ML Summer School, top 3,000 nationwide. Since 2024: Software Development Club, NIT Warangal, Executive Member. NIT Warangal computer science, class of 2027." /></picture></a>
+<p><a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/experience-dark.svg" /><img src="./assets/experience-light.svg" width="418" alt="June to July 2026: AVEVA, AI/ML intern, RAG memory scoring, 20% better contextual accuracy. July to August 2025: Amazon ML Summer School, top 3,000 nationwide. 2024 to now: Software Development Club, NIT Warangal, executive member. 2023 to 2027: NIT Warangal, B.Tech in computer science." /></picture></a>
 <a href="https://www.linkedin.com/in/abu-fahad-ansari-2a3a91278/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/honors-dark.svg" /><img src="./assets/honors-light.svg" width="418" alt="All India Ranks: JEE Main 2023 2,415 of 1.2M+, JEE Advanced 2023 9,684, GS India Hackathon 231." /></picture></a></p>
 
 <h3>Stack</h3>
